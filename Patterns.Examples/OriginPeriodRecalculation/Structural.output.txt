@@ -1,0 +1,4 @@
+Paid in October: 10
+Affected periods: 2026-10
+Origin-period recalculation: October 14, correction 4, November 14, payout 18
+Back pay in current period: November base 180, payout 15

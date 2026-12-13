@@ -1,0 +1,5 @@
+January run 1: Overtime 400.00
+January run 2 (overtime cancelled): Overtime 0.00
+March retro for January (3 hours confirmed): Overtime 120.00
+Without empty results: baseline 400.00, retro -280.00
+With empty results: baseline 0.00, retro 120.00

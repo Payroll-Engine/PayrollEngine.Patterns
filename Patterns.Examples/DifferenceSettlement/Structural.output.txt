@@ -1,0 +1,3 @@
+Retro results: P1 12 (was 10), P2 12 (was 10)
+Delta in the current run only: 4
+Delta also in retro runs: P1 2, P2 4, current 4; settled 10

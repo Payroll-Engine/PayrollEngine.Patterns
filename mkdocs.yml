@@ -69,7 +69,12 @@ nav:
     - Direct Target-Period Computation: patterns/DirectTargetPeriodComputation.md
     - Evaluation Context Echo: patterns/EvaluationContextEcho.md
   - Correction Patterns:
+    - Origin-Period Recalculation: patterns/OriginPeriodRecalculation.md
+    - Difference Settlement: patterns/DifferenceSettlement.md
     - Cancellation Strategy: patterns/CancellationStrategy.md
+    - Baseline Preservation: patterns/BaselinePreservation.md
+    - Latest-per-Period Aggregation: patterns/LatestPerPeriodAggregation.md
+    - Retro Boundary Guard: patterns/RetroBoundaryGuard.md
   - Data Entry Patterns:
     - Case Slot: patterns/CaseSlot.md
   - Governance Patterns:

@@ -1,0 +1,4 @@
+Correction recorded 2026-11-10: salary 5,200.00 from 2026-09 (paid: 4,600.00)
+Affected periods: 2026-09, 2026-10
+Origin-period recalculation: 2026-09 contribution 500.00 (paid 460.00), 2026-10 contribution 500.00 (paid 460.00), retro 80.00, November 500.00
+Back pay in November: contributory 6,400.00 capped at 5,000.00, contribution 500.00, retro 0.00; 80.00 not collected

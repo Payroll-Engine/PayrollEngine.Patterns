@@ -101,6 +101,11 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Self-Expiring Value](patterns/SelfExpiringValue.md) | Temporal | Proto-pattern |
 | [Direct Target-Period Computation](patterns/DirectTargetPeriodComputation.md) | Temporal | Proto-pattern |
 | [Evaluation Context Echo](patterns/EvaluationContextEcho.md) | Temporal | Proto-pattern |
+| [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | Correction | Proto-pattern |
+| [Difference Settlement](patterns/DifferenceSettlement.md) | Correction | Proto-pattern |
 | [Cancellation Strategy](patterns/CancellationStrategy.md) | Correction | Proto-pattern |
+| [Baseline Preservation](patterns/BaselinePreservation.md) | Correction | Proto-pattern |
+| [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) | Correction | Proto-pattern |
+| [Retro Boundary Guard](patterns/RetroBoundaryGuard.md) | Correction | Proto-pattern |
 | [Case Slot](patterns/CaseSlot.md) | Data Entry | Proto-pattern |
 | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | Governance | Proto-pattern |

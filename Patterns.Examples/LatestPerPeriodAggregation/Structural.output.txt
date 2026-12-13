@@ -1,0 +1,4 @@
+Results: P1 10, P2 10, P1 12 (correction)
+Naive sum: 32
+Latest per period: 22
+Latest per period as known before the correction: 20

@@ -1,0 +1,4 @@
+Retro run 2026-09: BaseSalary 5,200.00 (stored 4,600.00)
+Retro run 2026-10: BaseSalary 5,200.00 (stored 4,600.00)
+Payslip 2026-11: BaseSalary 5,200.00, BaseSalaryRetro 1,200.00, total 6,400.00
+Delta wage type in retro runs too: BaseSalaryRetro 600.00 + 1,200.00 + 1,200.00 = 3,000.00 paid

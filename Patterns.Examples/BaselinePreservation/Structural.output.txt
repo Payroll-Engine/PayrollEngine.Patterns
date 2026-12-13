@@ -1,0 +1,2 @@
+Without empty results: stored baseline 100, recalculated 30, delta -70
+With empty results: stored baseline 0, recalculated 30, delta 30
