@@ -2,6 +2,8 @@
 
 A pattern language for regulated periodic calculation, with payroll as its primary domain. Each pattern page shows the pattern with runnable C# examples: **structural code** with abstract role names and **real-world code** in a payroll scenario, each with its output.
 
+Start with the [overview](docs/index.md): why a pattern language, the pattern map and all patterns and anti-patterns by category.
+
 ## Repository Structure
 
 | Folder | Content |
