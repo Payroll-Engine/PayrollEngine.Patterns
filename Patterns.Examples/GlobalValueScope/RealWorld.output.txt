@@ -1,0 +1,4 @@
+XX payroll: Salary 7,000.00, EmploymentLevel 60%, BaseSalary 4,200.00
+YY payroll: Salary 7,000.00, EmploymentLevel 40%, BaseSalary 2,800.00
+Raise to 7,500.00 entered once: XX BaseSalary 4,500.00, YY BaseSalary 3,000.00
+Salary per division, raise entered in XX only: XX BaseSalary 4,500.00, YY BaseSalary 2,800.00

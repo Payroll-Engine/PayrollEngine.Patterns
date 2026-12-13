@@ -1,0 +1,5 @@
+R.2026 with source, reference and attestation: applied 0.1
+S.2026 without source: rejected, no source or legal reference
+T.2026 not attested: skipped, not attested
+U.2026 proposed as 0.4 without snapshot entry: rejected, no snapshot entry
+Lookup edited by hand, R.2026 = 0.12: finding, R.2026 differs from the snapshot value 0.1

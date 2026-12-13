@@ -1,0 +1,4 @@
+Pinned test, run on 2026-03-02: Jan26 as paid 5,000.00 passed, Jan26 recalculated 5,400.00 passed
+Pinned test, run on 2027-01-15: Jan26 as paid 5,000.00 passed, Jan26 recalculated 5,400.00 passed
+Without createdObjectDate, run on 2027-01-15: Jan26 as paid 0.00 failed, Jan26 recalculated 5,400.00 passed
+Without evaluation dates, run on 2026-03-02: Jan26 as paid 5,400.00 failed, Jan26 recalculated 5,400.00 passed

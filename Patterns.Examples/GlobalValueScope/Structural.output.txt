@@ -1,0 +1,4 @@
+D1: A 100, B 0.6, result 60
+D2: A 100, B 0.4, result 40
+A updated to 120 once: D1 72, D2 48
+A per division, update entered in D1 only: D1 72, D2 40

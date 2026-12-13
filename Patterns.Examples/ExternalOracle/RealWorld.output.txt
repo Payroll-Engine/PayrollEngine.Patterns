@@ -1,0 +1,5 @@
+Engine: 2,500.00 taxed 250.00, 6,000.00 taxed 1,500.00, 7,000.00 taxed 1,750.00
+Recorded from the engine: 3 of 3 passed
+Derived by hand from the tax table: 2 of 3 passed; 6,000.00 expected 1,200.00 (6,000 x 20%, bracket up to and including 6,000)
+Official calculator: 2 of 3 passed; 6,000.00 expected 1,200.00 (calculator result)
+After the fix: hand derivation 3 of 3 passed, official calculator 3 of 3 passed, recorded values 2 of 3 passed

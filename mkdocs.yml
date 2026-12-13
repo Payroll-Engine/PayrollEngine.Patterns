@@ -96,5 +96,12 @@ nav:
   - Simulation and Audit Patterns:
     - Named Scenario: patterns/NamedScenario.md
     - Audit Replay: patterns/AuditReplay.md
+  - Verification Patterns:
+    - Time-Pinned Test: patterns/TimePinnedTest.md
+    - External Oracle: patterns/ExternalOracle.md
+    - Double-Run Regression: patterns/DoubleRunRegression.md
   - Governance Patterns:
+    - Evidence-Backed Parameter: patterns/EvidenceBackedParameter.md
     - Deterministic Core, Intelligent Edge: patterns/DeterministicCoreIntelligentEdge.md
+  - Integration Patterns:
+    - Global Value Scope: patterns/GlobalValueScope.md

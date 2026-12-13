@@ -124,4 +124,9 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Derived Default](patterns/DerivedDefault.md) | Data Entry | Proto-pattern |
 | [Named Scenario](patterns/NamedScenario.md) | Simulation and Audit | Proto-pattern |
 | [Audit Replay](patterns/AuditReplay.md) | Simulation and Audit | Proto-pattern |
+| [Time-Pinned Test](patterns/TimePinnedTest.md) | Verification | Proto-pattern |
+| [External Oracle](patterns/ExternalOracle.md) | Verification | Proto-pattern |
+| [Double-Run Regression](patterns/DoubleRunRegression.md) | Verification | Proto-pattern |
+| [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) | Governance | Proto-pattern |
 | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | Governance | Proto-pattern |
+| [Global Value Scope](patterns/GlobalValueScope.md) | Integration | Proto-pattern |

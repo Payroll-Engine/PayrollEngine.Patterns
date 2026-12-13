@@ -1,0 +1,4 @@
+Apply ContributionRate.2026: applied 0.08 (Art. 12 Social Insurance Act, gazette.example.org/2025/412, manual verification on 2025-11-20)
+Apply ContributionCeiling.2026: skipped, open entry without verification
+Proposed MinimumWage.2026 from a model estimate: rejected, no lex entry
+Release check: 2 findings; EmployerRate.2026 has no lex entry; ContributionCeiling.2026 is not verified

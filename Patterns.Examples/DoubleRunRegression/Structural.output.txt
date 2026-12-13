@@ -1,0 +1,3 @@
+Single run per period, naive engine: total after P2 = 200, passed
+P1 run twice, naive engine: total after P2 = 300, failed
+P1 run twice, latest-per-period engine: total after P2 = 200, passed
