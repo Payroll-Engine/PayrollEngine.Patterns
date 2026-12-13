@@ -1,0 +1,4 @@
+Archived payslip 2026-01 (evaluated 2026-01-31): 20
+Audit replay as of 2026-01-31: 20, reproduced
+Rerun as of today: 36, differs
+Replay with data as of 2026-01-31 and the current rules: 30, differs

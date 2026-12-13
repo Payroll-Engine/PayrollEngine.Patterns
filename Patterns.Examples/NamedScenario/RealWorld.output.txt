@@ -1,0 +1,5 @@
+January production: BaseSalary 5,000.00, PlannedBonus 0.00, IncomeTax 1,000.00, SocialContribution 400.00, NetSalary 3,600.00
+January SalaryIncrease2026: BaseSalary 6,000.00, PlannedBonus 0.00, IncomeTax 1,200.00, SocialContribution 480.00, NetSalary 4,320.00
+January BonusScenario2026: BaseSalary 5,000.00, PlannedBonus 500.00, IncomeTax 1,100.00, SocialContribution 440.00, NetSalary 3,960.00
+Gross income January to March: production 15,000.00, SalaryIncrease2026 18,000.00, BonusScenario2026 16,500.00
+Production payslips 3, forecast payslips 6; production gross income still 15,000.00

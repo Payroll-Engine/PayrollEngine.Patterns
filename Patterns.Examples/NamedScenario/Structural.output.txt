@@ -1,0 +1,4 @@
+Production: A 10, B 2, result 20
+S1: A 12, B 2, result 24
+S2: A 10, B 3, result 30
+Production results after both scenarios: 20; scenario results stored apart: 2

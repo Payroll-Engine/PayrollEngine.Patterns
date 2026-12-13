@@ -1,0 +1,4 @@
+Archived payslip 2026-03 (evaluated 2026-03-31): gross 5,000.00, contribution 400.00, net 4,600.00
+Replay as of 2026-03-31: gross 5,000.00, contribution 400.00, net 4,600.00, reproduced
+Rerun as of 2026-12-13: gross 5,200.00, contribution 442.00, net 4,758.00, differs from the archived payslip
+Difference explained by: Salary 5,000.00 -> 5,200.00 (recorded 2026-04-10), ContributionRate 0.08 -> 0.085 (recorded 2026-05-04)

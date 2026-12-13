@@ -108,4 +108,6 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) | Correction | Proto-pattern |
 | [Retro Boundary Guard](patterns/RetroBoundaryGuard.md) | Correction | Proto-pattern |
 | [Case Slot](patterns/CaseSlot.md) | Data Entry | Proto-pattern |
+| [Named Scenario](patterns/NamedScenario.md) | Simulation and Audit | Proto-pattern |
+| [Audit Replay](patterns/AuditReplay.md) | Simulation and Audit | Proto-pattern |
 | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | Governance | Proto-pattern |

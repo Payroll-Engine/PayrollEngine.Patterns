@@ -77,5 +77,8 @@ nav:
     - Retro Boundary Guard: patterns/RetroBoundaryGuard.md
   - Data Entry Patterns:
     - Case Slot: patterns/CaseSlot.md
+  - Simulation and Audit Patterns:
+    - Named Scenario: patterns/NamedScenario.md
+    - Audit Replay: patterns/AuditReplay.md
   - Governance Patterns:
     - Deterministic Core, Intelligent Edge: patterns/DeterministicCoreIntelligentEdge.md
