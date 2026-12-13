@@ -123,9 +123,9 @@ Every output line names the period and the evaluation point it was computed unde
 
 ## Related Patterns
 
-- **Tritemporal Event Sourcing** — the root pattern; the evaluation point is its third time axis.
-- **Addressable Value**, **Case Change** — the data foundation whose values the evaluation point filters.
-- **Applicability vs. Knowledge** — refines the two filters for versioned rule sets.
-- **Origin-Period Recalculation**, **Named Scenario**, **Audit Replay** — build on the evaluation point.
-- **Evaluation Context Echo** — carries the evaluation point through every derived artifact.
+- **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — the root pattern; the evaluation point is its third time axis.
+- **[Addressable Value](AddressableValue.md)**, **[Case Change](CaseChange.md)** — the data foundation whose values the evaluation point filters.
+- **[Applicability vs. Knowledge](ApplicabilityVsKnowledge.md)** — refines the two filters for versioned rule sets.
+- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)**, **[Named Scenario](NamedScenario.md)**, **[Audit Replay](AuditReplay.md)** — build on the evaluation point.
+- **[Evaluation Context Echo](EvaluationContextEcho.md)** — carries the evaluation point through every derived artifact.
 - Fowler: *Event Sourcing*, *Temporal Object*.

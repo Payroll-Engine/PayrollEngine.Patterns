@@ -109,7 +109,7 @@ The real-world code defines the stub `PensionContribution` (2100) in a country r
 
 ## Related Patterns
 
-- **Layered Regulation** — provides the override mechanism.
-- **Ordinal Pipeline** — the number of the stub is its position in the calculation.
-- **Constrained Accumulator** — the collectors of the stub are fixed by the base.
+- **[Layered Regulation](LayeredRegulation.md)** — provides the override mechanism.
+- **[Ordinal Pipeline](OrdinalPipeline.md)** — the number of the stub is its position in the calculation.
+- **[Constrained Accumulator](ConstrainedAccumulator.md)** — the collectors of the stub are fixed by the base.
 - GoF: Template Method (hook operation).

@@ -104,7 +104,7 @@ The real-world code calculates a contribution on a salary of 5,400 up to a month
 
 ## Related Patterns
 
-- **Stepped vs. Continuous Validity** — data releases are stepped by valid-from date.
-- **Layered Regulation** — the data regulation is a layer beneath the rules.
-- **Evidence-Backed Parameter** — every value of a data release is traced to its source.
-- **Applicability vs. Knowledge** — the period selects the data release.
+- **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — data releases are stepped by valid-from date.
+- **[Layered Regulation](LayeredRegulation.md)** — the data regulation is a layer beneath the rules.
+- **[Evidence-Backed Parameter](EvidenceBackedParameter.md)** — every value of a data release is traced to its source.
+- **[Applicability vs. Knowledge](ApplicabilityVsKnowledge.md)** — the period selects the data release.

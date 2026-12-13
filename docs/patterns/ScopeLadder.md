@@ -113,6 +113,6 @@ The real-world code places the social contribution rate on the national level, t
 
 ## Related Patterns
 
-- **Addressable Value** — the scope is part of the value's address.
-- **Global Value Scope** — one value shared across the divisions of an employee.
-- **Rules/Data Separation** — statutory values that are the same for every tenant belong in a data regulation instead.
+- **[Addressable Value](AddressableValue.md)** — the scope is part of the value's address.
+- **[Global Value Scope](GlobalValueScope.md)** — one value shared across the divisions of an employee.
+- **[Rules/Data Separation](RulesDataSeparation.md)** — statutory values that are the same for every tenant belong in a data regulation instead.

@@ -96,7 +96,7 @@ The real-world code records an acting allowance of 300 per month from February t
 
 ## Related Patterns
 
-- **Stepped vs. Continuous Validity** — end-dated values are continuous time data.
-- **Temporal Value Semantics** — the time type decides how a partially covered period is valued.
-- **Cancellation Strategy** — shortens a value that has been recorded too long.
+- **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — end-dated values are continuous time data.
+- **[Temporal Value Semantics](TemporalValueSemantics.md)** — the time type decides how a partially covered period is valued.
+- **[Cancellation Strategy](CancellationStrategy.md)** — shortens a value that has been recorded too long.
 - Fowler: Temporal Property, Effectivity.

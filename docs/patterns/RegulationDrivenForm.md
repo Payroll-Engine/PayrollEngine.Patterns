@@ -103,6 +103,6 @@ The real-world code builds the employee entry form of three payrolls. Acme combi
 ## Related Patterns
 
 - **Model-Driven UI** — the classic approach; here the model is the composed regulation.
-- **Layered Regulation** — the layers the form is composed from.
-- **Progressive Availability** — decides which fields of the form are offered.
-- **Case Slot** — offers several instances of a case in the form.
+- **[Layered Regulation](LayeredRegulation.md)** — the layers the form is composed from.
+- **[Progressive Availability](ProgressiveAvailability.md)** — decides which fields of the form are offered.
+- **[Case Slot](CaseSlot.md)** — offers several instances of a case in the form.

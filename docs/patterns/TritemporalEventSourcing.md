@@ -124,7 +124,7 @@ The real-world code calculates a contribution from a salary (lifecycle data) and
 
 ## Related Patterns
 
-- **Addressable Value** and **Case Change** — the data foundation: the events are single values recorded in change sets.
-- **Supplement, Never Edit** — the append-only rule for the log.
-- **Evaluation Point**, **Stepped vs. Continuous Validity**, **Temporal Value Semantics** — the patterns that refine the three axes.
+- **[Addressable Value](AddressableValue.md)** and **[Case Change](CaseChange.md)** — the data foundation: the events are single values recorded in change sets.
+- **[Supplement, Never Edit](SupplementNeverEdit.md)** — the append-only rule for the log.
+- **[Evaluation Point](EvaluationPoint.md)**, **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)**, **[Temporal Value Semantics](TemporalValueSemantics.md)** — the patterns that refine the three axes.
 - Fowler: Event Sourcing, Temporal Property; Snodgrass: bitemporal data.

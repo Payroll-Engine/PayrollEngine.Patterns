@@ -102,6 +102,6 @@ The real-world code splits an employee between the payrolls of countries XX and 
 
 ## Related Patterns
 
-- **Scope Ladder** — the level of a value within one payroll; the value scope crosses payrolls.
-- **Addressable Value** — the division is part of the address of a division value.
-- **Layered Regulation** — country regulations on a shared base declare the global fields once.
+- **[Scope Ladder](ScopeLadder.md)** — the level of a value within one payroll; the value scope crosses payrolls.
+- **[Addressable Value](AddressableValue.md)** — the division is part of the address of a division value.
+- **[Layered Regulation](LayeredRegulation.md)** — country regulations on a shared base declare the global fields once.

@@ -108,7 +108,7 @@ The real-world code has a payroll bureau share its regulation `XX.Insurance` wit
 
 ## Related Patterns
 
-- **Layered Regulation** — the shared regulation is a layer of the consumer's payroll.
-- **Rules/Data Separation** — a shared data regulation updates the values of every consumer.
-- **Supplement, Never Edit** — updates are new versions with an effective date.
+- **[Layered Regulation](LayeredRegulation.md)** — the shared regulation is a layer of the consumer's payroll.
+- **[Rules/Data Separation](RulesDataSeparation.md)** — a shared data regulation updates the values of every consumer.
+- **[Supplement, Never Edit](SupplementNeverEdit.md)** — updates are new versions with an effective date.
 - DDD: Shared Kernel.

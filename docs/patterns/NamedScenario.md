@@ -116,8 +116,8 @@ The real-world code runs a salary planning beside production: a salary of 5,000;
 
 ## Related Patterns
 
-- **Evaluation Point** — the scenario name is an input of the whole calculation, like the evaluation time.
-- **Direct Target-Period Computation** — calculates a future period of a scenario without the periods in between.
-- **Case Change** — the scenario name travels on the change set.
-- **Supplement, Never Edit** — a scenario adds values; production values are never edited for a plan.
+- **[Evaluation Point](EvaluationPoint.md)** — the scenario name is an input of the whole calculation, like the evaluation time.
+- **[Direct Target-Period Computation](DirectTargetPeriodComputation.md)** — calculates a future period of a scenario without the periods in between.
+- **[Case Change](CaseChange.md)** — the scenario name travels on the change set.
+- **[Supplement, Never Edit](SupplementNeverEdit.md)** — a scenario adds values; production values are never edited for a plan.
 - Fowler: Parallel Model.

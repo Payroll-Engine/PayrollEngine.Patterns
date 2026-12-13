@@ -58,7 +58,7 @@ The real-world code stores the weekly hours `"40h"` of an employee as text: they
 
 ## Related Patterns
 
-- **Addressable Value** — the refactored solution.
-- **Validate at the Gate** — rejects malformed input before it is stored.
-- **Wide Effective-Dated Row** — the opposite mistake: a valid time, but per record instead of per value.
+- **[Addressable Value](../patterns/AddressableValue.md)** — the refactored solution.
+- **[Validate at the Gate](../patterns/ValidateAtTheGate.md)** — rejects malformed input before it is stored.
+- **[Wide Effective-Dated Row](WideEffectiveDatedRow.md)** — the opposite mistake: a valid time, but per record instead of per value.
 - Karwin's *SQL Antipatterns* describes Entity-Attribute-Value as a database anti-pattern; this page adds the payroll consequence of missing valid time.

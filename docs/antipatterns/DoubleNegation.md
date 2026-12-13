@@ -58,5 +58,5 @@ The real-world code deducts an income tax of 1,000.00 and a social contribution 
 
 ## Related Patterns
 
-- **Constrained Accumulator** — the refactored solution.
-- **Ordinal Pipeline** — the order in which the wage types feed the accumulator.
+- **[Constrained Accumulator](../patterns/ConstrainedAccumulator.md)** — the refactored solution.
+- **[Ordinal Pipeline](../patterns/OrdinalPipeline.md)** — the order in which the wage types feed the accumulator.

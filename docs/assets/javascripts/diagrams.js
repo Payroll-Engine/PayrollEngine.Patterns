@@ -64,7 +64,8 @@
       zoom.resize();
       zoom.fit();
       // never enlarge a diagram beyond its natural size
-      const realZoom = zoom.getSizes().realZoom;      if (realZoom > 1) {
+      const realZoom = zoom.getSizes().realZoom;
+      if (realZoom > 1) {
         zoom.zoomBy(1 / realZoom);
       }
       zoom.center();

@@ -103,8 +103,8 @@ The real-world code composes a country regulation (base salary, income tax, net 
 
 ## Related Patterns
 
-- **Stub Wage Type** — a lower layer reserves an override point on purpose.
-- **Rules/Data Separation** — the data regulation is a layer of its own.
-- **Regulation Share** — a shared regulation is used as a layer by other tenants.
-- **Regulation-Driven Form** — the entry form is derived from the same composition.
+- **[Stub Wage Type](StubWageType.md)** — a lower layer reserves an override point on purpose.
+- **[Rules/Data Separation](RulesDataSeparation.md)** — the data regulation is a layer of its own.
+- **[Regulation Share](RegulationShare.md)** — a shared regulation is used as a layer by other tenants.
+- **[Regulation-Driven Form](RegulationDrivenForm.md)** — the entry form is derived from the same composition.
 - GoF: Decorator, Chain of Responsibility.

@@ -103,7 +103,7 @@ The real-world code raises a salary from 5,000 to 5,500 in April; in May it turn
 
 ## Related Patterns
 
-- **Case Change** — groups the supplementing entries into change sets with context.
-- **Tritemporal Event Sourcing** — builds the time model on the append-only log.
-- **Evaluation Point** — reads the supplemented history under a chosen knowledge state.
+- **[Case Change](CaseChange.md)** — groups the supplementing entries into change sets with context.
+- **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — builds the time model on the append-only log.
+- **[Evaluation Point](EvaluationPoint.md)** — reads the supplemented history under a chosen knowledge state.
 - Fowler: Temporal Property, Audit Log; immutable record.

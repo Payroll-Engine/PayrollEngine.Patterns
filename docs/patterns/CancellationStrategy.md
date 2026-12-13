@@ -116,7 +116,7 @@ The real-world code cancels a change set entered for the wrong employee: a salar
 
 ## Related Patterns
 
-- **Case Change** — the cancellation that the strategy compensates.
-- **Temporal Value Semantics** — the time type selects the default strategy.
-- **Difference Settlement** — settles the effect of the compensation in the current period.
+- **[Case Change](CaseChange.md)** — the cancellation that the strategy compensates.
+- **[Temporal Value Semantics](TemporalValueSemantics.md)** — the time type selects the default strategy.
+- **[Difference Settlement](DifferenceSettlement.md)** — settles the effect of the compensation in the current period.
 - GoF: Strategy. Fowler: Reversal Adjustment.

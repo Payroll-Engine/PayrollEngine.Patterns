@@ -119,7 +119,8 @@ The real-world code has an agent draft a new employee contribution rate. A model
 
 ## Related Patterns
 
-- **Evidence-Backed Parameter** — the gate for parameter artifacts.
-- **External Oracle** — the expected values of the tests come from outside the system.
-- **Evaluation Context Echo** — makes the assumptions of the core visible to the edge.
-- **Evaluation Point** — a deterministic core can repeat any calculation under a given knowledge state.
+- **[Evidence-Backed Parameter](EvidenceBackedParameter.md)** — the gate for parameter artifacts.
+- **[External Oracle](ExternalOracle.md)** — the expected values of the tests come from outside the system.
+- **[Evaluation Context Echo](EvaluationContextEcho.md)** — makes the assumptions of the core visible to the edge.
+- **[Evaluation Point](EvaluationPoint.md)** — a deterministic core can repeat any calculation under a given knowledge state.
+- **[Model in the Calculation Path](../antipatterns/ModelInCalculationPath.md)** (anti-pattern) — a model call inside validation, calculation or reporting.

@@ -58,6 +58,6 @@ The real-world code calculates a base salary of 5,000.00, an income tax of 10% a
 
 ## Related Patterns
 
-- **Ordinal Pipeline** — the run whose steps are selected.
-- **Layered Regulation** — upper layers add wage types that lower-layer selections do not know.
-- **Stub Wage Type** — a placeholder that must not be skipped by a selection.
+- **[Ordinal Pipeline](../patterns/OrdinalPipeline.md)** — the run whose steps are selected.
+- **[Layered Regulation](../patterns/LayeredRegulation.md)** — upper layers add wage types that lower-layer selections do not know.
+- **[Stub Wage Type](../patterns/StubWageType.md)** — a placeholder that must not be skipped by a selection.

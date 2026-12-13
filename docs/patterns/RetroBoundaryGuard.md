@@ -110,6 +110,7 @@ The real-world code guards a payrun in March 2026: the tax year 2025 is closed, 
 
 ## Related Patterns
 
-- **Origin-Period Recalculation** — the recalculation that the guard limits.
-- **Period Guard** — the same fail-fast principle for the run context.
-- **Validate at the Gate** — rejects invalid data before it reaches the payrun.
+- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)** — the recalculation that the guard limits.
+- **[Period Guard](PeriodGuard.md)** — the same fail-fast principle for the run context.
+- **[Validate at the Gate](ValidateAtTheGate.md)** — rejects invalid data before it reaches the payrun.
+- **[Retro Switch-off as Workaround](../antipatterns/RetroSwitchOff.md)** (anti-pattern) — retro switched off instead of limited.

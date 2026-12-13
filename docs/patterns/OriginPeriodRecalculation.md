@@ -108,8 +108,10 @@ The real-world code applies a contribution of 10% up to a monthly ceiling of 5,0
 
 ## Related Patterns
 
-- **Evaluation Point** — the paid result and the recalculated result differ only in the evaluation time.
-- **Difference Settlement** — settles the difference in the current period.
-- **Baseline Preservation** — keeps the result as paid for the comparison.
-- **Latest-per-Period Aggregation** — keeps year-to-date values free of double counting after the recalculation.
+- **[Evaluation Point](EvaluationPoint.md)** — the paid result and the recalculated result differ only in the evaluation time.
+- **[Difference Settlement](DifferenceSettlement.md)** — settles the difference in the current period.
+- **[Baseline Preservation](BaselinePreservation.md)** — keeps the result as paid for the comparison.
+- **[Latest-per-Period Aggregation](LatestPerPeriodAggregation.md)** — keeps year-to-date values free of double counting after the recalculation.
 - Fowler: Retroactive Event.
+- **[Backpay Field](../antipatterns/BackpayField.md)** (anti-pattern) — the correction entered as an amount in the payment month.
+- **[Retro Switch-off as Workaround](../antipatterns/RetroSwitchOff.md)** (anti-pattern) — retro detection switched off, pending changes consumed.

@@ -17,18 +17,25 @@ graph LR
   AV --> CC
   CC --> CS["Cancellation Strategy"]
   AV --> SLOT["Case Slot"]
+  AV --> SL["Scope Ladder"]
+  SL --> GVS["Global Value Scope"]
   TES --> EP["Evaluation Point"]
   TES --> SCV["Stepped vs. Continuous Validity"]
   TES --> TVS["Temporal Value Semantics"]
+  SCV --> SEV["Self-Expiring Value"]
   EP --> AVK["Applicability vs. Knowledge"]
   EP --> OPR["Origin-Period Recalculation"]
   EP --> NS["Named Scenario"]
   EP --> AR["Audit Replay"]
   EP --> ECE["Evaluation Context Echo"]
+  EP --> TPT["Time-Pinned Test"]
+  TPT --> EO["External Oracle"]
   NS --> DTP["Direct Target-Period Computation"]
   OPR --> DS["Difference Settlement"]
   OPR --> BP["Baseline Preservation"]
   OPR --> LPA["Latest-per-Period Aggregation"]
+  OPR --> RBG["Retro Boundary Guard"]
+  LPA --> DRR["Double-Run Regression"]
   TVS --> SPA["Segment-Preserving Arithmetic"]
   TVS --> SP["Single Proration"]
   SCV --> RDS["Rules/Data Separation"]
@@ -36,8 +43,13 @@ graph LR
   LR["Layered Regulation"] --> STUB["Stub Wage Type"]
   LR --> RDF["Regulation-Driven Form"]
   LR --> RDS
+  LR --> RS["Regulation Share"]
+  RDF --> PA["Progressive Availability"]
+  RDF --> VG["Validate at the Gate"]
+  RDF --> DD["Derived Default"]
   OP["Ordinal Pipeline"] --> CA["Constrained Accumulator"]
   OP --> PG["Period Guard"]
+  OP --> PB["Payrun Blackboard"]
   DCIE["Deterministic Core, Intelligent Edge"] --> ECE
 
   classDef novel fill:#d9f2e1,stroke:#2f855a,stroke-width:3px,color:#1a202c
@@ -45,8 +57,49 @@ graph LR
   classDef classic fill:#e2ecf8,stroke:#2b6cb0,stroke-width:1px,stroke-dasharray:4 3,color:#1a202c
 
   class AV,TES,EP,SCV,TVS,AVK,ECE,DTP,SPA,DCIE novel
-  class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS payroll
-  class CC,SNE,NS,AR,BP,STUB,RDF,PG,EBP classic
+  class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS,SL,GVS,RBG,TPT,DRR payroll
+  class CC,SNE,NS,AR,BP,STUB,RDF,PG,EBP,SEV,RS,PB,PA,VG,DD,EO classic
+  click AV href "patterns/AddressableValue/"
+  click CC href "patterns/CaseChange/"
+  click TES href "patterns/TritemporalEventSourcing/"
+  click SNE href "patterns/SupplementNeverEdit/"
+  click CS href "patterns/CancellationStrategy/"
+  click SLOT href "patterns/CaseSlot/"
+  click SL href "patterns/ScopeLadder/"
+  click GVS href "patterns/GlobalValueScope/"
+  click EP href "patterns/EvaluationPoint/"
+  click SCV href "patterns/SteppedVsContinuousValidity/"
+  click TVS href "patterns/TemporalValueSemantics/"
+  click SEV href "patterns/SelfExpiringValue/"
+  click AVK href "patterns/ApplicabilityVsKnowledge/"
+  click OPR href "patterns/OriginPeriodRecalculation/"
+  click NS href "patterns/NamedScenario/"
+  click AR href "patterns/AuditReplay/"
+  click ECE href "patterns/EvaluationContextEcho/"
+  click TPT href "patterns/TimePinnedTest/"
+  click EO href "patterns/ExternalOracle/"
+  click DTP href "patterns/DirectTargetPeriodComputation/"
+  click DS href "patterns/DifferenceSettlement/"
+  click BP href "patterns/BaselinePreservation/"
+  click LPA href "patterns/LatestPerPeriodAggregation/"
+  click RBG href "patterns/RetroBoundaryGuard/"
+  click DRR href "patterns/DoubleRunRegression/"
+  click SPA href "patterns/SegmentPreservingArithmetic/"
+  click SP href "patterns/SingleProration/"
+  click RDS href "patterns/RulesDataSeparation/"
+  click EBP href "patterns/EvidenceBackedParameter/"
+  click LR href "patterns/LayeredRegulation/"
+  click STUB href "patterns/StubWageType/"
+  click RDF href "patterns/RegulationDrivenForm/"
+  click RS href "patterns/RegulationShare/"
+  click PA href "patterns/ProgressiveAvailability/"
+  click VG href "patterns/ValidateAtTheGate/"
+  click DD href "patterns/DerivedDefault/"
+  click OP href "patterns/OrdinalPipeline/"
+  click CA href "patterns/ConstrainedAccumulator/"
+  click PG href "patterns/PeriodGuard/"
+  click PB href "patterns/PayrunBlackboard/"
+  click DCIE href "patterns/DeterministicCoreIntelligentEdge/"
 ```
 
 | Marking | Meaning |
@@ -54,6 +107,8 @@ graph LR
 | Green, bold border | Novel — not covered by existing catalogs |
 | Amber | Established in payroll systems, described in its payroll form |
 | Blue, dashed border | Payroll application of a classic pattern |
+
+Select a pattern on the map to open its page.
 
 The language rests on a data foundation — the single value, not the record, is the unit of storage (Addressable Value), and every value enters the system through a change set that carries its history (Case Change) — and has three roots: **time** (Tritemporal Event Sourcing), **composition** (Layered Regulation) and **pipeline** (Ordinal Pipeline).
 

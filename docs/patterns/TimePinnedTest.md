@@ -109,7 +109,7 @@ The real-world code is an employee payrun test with a salary of 5,000 and a retr
 
 ## Related Patterns
 
-- **Tritemporal Event Sourcing** — the three times the test pins.
-- **Evaluation Point** — the evaluation time as an input of the calculation.
-- **Audit Replay** — the payslip as paid, reproduced by the same mechanism.
-- **External Oracle** — where the expected values of the test come from.
+- **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — the three times the test pins.
+- **[Evaluation Point](EvaluationPoint.md)** — the evaluation time as an input of the calculation.
+- **[Audit Replay](AuditReplay.md)** — the payslip as paid, reproduced by the same mechanism.
+- **[External Oracle](ExternalOracle.md)** — where the expected values of the test come from.

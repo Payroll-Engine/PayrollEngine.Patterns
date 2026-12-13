@@ -100,5 +100,5 @@ The real-world code feeds base salary and bonus into the GrossIncome and SocialB
 ## Related Patterns
 
 - **Account** (Fowler, Analysis Patterns) — the classic pattern of accumulated entries.
-- **Ordinal Pipeline** — the pipeline produces the contributions.
-- **Double Negation** (anti-pattern) — the deduction negated in the wage type and in the accumulator.
+- **[Ordinal Pipeline](OrdinalPipeline.md)** — the pipeline produces the contributions.
+- **[Double Negation](../antipatterns/DoubleNegation.md)** (anti-pattern) — the deduction negated in the wage type and in the accumulator.

@@ -95,6 +95,6 @@ The real-world code pays a child allowance of 200 per child below the age of 18;
 
 ## Related Patterns
 
-- **Addressable Value** — the slot is part of the address.
-- **Regulation-Driven Form** — offers the slots in the entry form.
+- **[Addressable Value](AddressableValue.md)** — the slot is part of the address.
+- **[Regulation-Driven Form](RegulationDrivenForm.md)** — offers the slots in the entry form.
 - Fowler: Temporal Property (one per slot).

@@ -58,6 +58,6 @@ The real-world code enters a raise of 300.00 from February in April. The retro r
 
 ## Related Patterns
 
-- **Origin-Period Recalculation** — what the switch-off suppresses.
-- **Retro Boundary Guard** — the deliberate way to limit retro, instead of switching it off.
-- **Period Guard** — finds missing data before the run, not in a retro sub-run.
+- **[Origin-Period Recalculation](../patterns/OriginPeriodRecalculation.md)** — what the switch-off suppresses.
+- **[Retro Boundary Guard](../patterns/RetroBoundaryGuard.md)** — the deliberate way to limit retro, instead of switching it off.
+- **[Period Guard](../patterns/PeriodGuard.md)** — finds missing data before the run, not in a retro sub-run.

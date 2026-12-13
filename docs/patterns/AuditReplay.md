@@ -124,9 +124,9 @@ The real-world code archives the March 2026 payslip, evaluated on 31 March: a sa
 
 ## Related Patterns
 
-- **Evaluation Point** — the evaluation time binds the whole calculation; the replay reuses the archived one.
-- **Tritemporal Event Sourcing** — the replay is a query on the transaction time axis.
-- **Applicability vs. Knowledge** — the period selects the rule version, the evaluation time limits which versions are known.
-- **Evaluation Context Echo** — the archived payslip carries its evaluation time.
-- **Supplement, Never Edit** — a replay is only possible if nothing was overwritten.
+- **[Evaluation Point](EvaluationPoint.md)** — the evaluation time binds the whole calculation; the replay reuses the archived one.
+- **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — the replay is a query on the transaction time axis.
+- **[Applicability vs. Knowledge](ApplicabilityVsKnowledge.md)** — the period selects the rule version, the evaluation time limits which versions are known.
+- **[Evaluation Context Echo](EvaluationContextEcho.md)** — the archived payslip carries its evaluation time.
+- **[Supplement, Never Edit](SupplementNeverEdit.md)** — a replay is only possible if nothing was overwritten.
 - Event Sourcing replay.

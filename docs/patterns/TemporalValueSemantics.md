@@ -131,8 +131,9 @@ The real-world code distributes four case fields of one employee over March. The
 
 ## Related Patterns
 
-- **Stepped vs. Continuous Validity** — the parent pattern: time types refine continuous validity.
-- **Segment-Preserving Arithmetic** — combines segmented values; correct only with matching time types.
-- **Single Proration** — one proration per amount, never two.
-- **Addressable Value** — the time type is part of the field definition in the schema.
+- **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — the parent pattern: time types refine continuous validity.
+- **[Segment-Preserving Arithmetic](SegmentPreservingArithmetic.md)** — combines segmented values; correct only with matching time types.
+- **[Single Proration](SingleProration.md)** — one proration per amount, never two.
+- **[Addressable Value](AddressableValue.md)** — the time type is part of the field definition in the schema.
 - GoF: *Strategy* — each time type is a distribution strategy of the field.
+- **[Double Proration](../antipatterns/DoubleProration.md)** (anti-pattern) — every value of a partial period distributed by days.

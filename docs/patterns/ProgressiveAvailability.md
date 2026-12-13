@@ -96,6 +96,6 @@ The real-world code offers the employment cases by employment type. A new employ
 ## Related Patterns
 
 - **Progressive Disclosure** — the interaction design principle; here the conditions are business rules.
-- **Regulation-Driven Form** — the form whose fields are filtered.
-- **Validate at the Gate** — availability decides what may be entered, validation whether the value is valid.
-- **Derived Default** — case relations transfer values along the same dependencies.
+- **[Regulation-Driven Form](RegulationDrivenForm.md)** — the form whose fields are filtered.
+- **[Validate at the Gate](ValidateAtTheGate.md)** — availability decides what may be entered, validation whether the value is valid.
+- **[Derived Default](DerivedDefault.md)** — case relations transfer values along the same dependencies.

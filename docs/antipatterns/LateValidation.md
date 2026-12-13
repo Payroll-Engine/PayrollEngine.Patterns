@@ -58,6 +58,6 @@ The real-world code stores a tax identification number with 5 digits instead of 
 
 ## Related Patterns
 
-- **Validate at the Gate** — the refactored solution.
-- **Untyped EAV** — the storage without a schema that invites late validation.
-- **Period Guard** — the run-time check that remains: preconditions of the whole run, not of single fields.
+- **[Validate at the Gate](../patterns/ValidateAtTheGate.md)** — the refactored solution.
+- **[Untyped EAV](UntypedEav.md)** — the storage without a schema that invites late validation.
+- **[Period Guard](../patterns/PeriodGuard.md)** — the run-time check that remains: preconditions of the whole run, not of single fields.

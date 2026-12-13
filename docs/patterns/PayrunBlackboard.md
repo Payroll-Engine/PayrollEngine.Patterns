@@ -108,5 +108,5 @@ The real-world code determines a contribution category in wage type 20: an emplo
 ## Related Patterns
 
 - **Blackboard** (POSA) — the classic pattern; here scoped to run and employee and discarded at the end.
-- **Ordinal Pipeline** — the order guarantees that producers run before consumers.
-- **Constrained Accumulator** — the alternative for amounts that belong in a total.
+- **[Ordinal Pipeline](OrdinalPipeline.md)** — the order guarantees that producers run before consumers.
+- **[Constrained Accumulator](ConstrainedAccumulator.md)** — the alternative for amounts that belong in a total.

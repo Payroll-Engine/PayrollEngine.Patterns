@@ -107,7 +107,7 @@ The real-world code calculates March for an employee who joins on 16 March: 16 o
 
 ## Related Patterns
 
-- **Temporal Value Semantics** — the time type that distributes a value over the period.
-- **Segment-Preserving Arithmetic** — arithmetic on values that change within the period.
-- **Ordinal Pipeline** — the factor is computed by an early step.
-- **Double Proration** (anti-pattern) — two amounts distributed by days are multiplied.
+- **[Temporal Value Semantics](TemporalValueSemantics.md)** — the time type that distributes a value over the period.
+- **[Segment-Preserving Arithmetic](SegmentPreservingArithmetic.md)** — arithmetic on values that change within the period.
+- **[Ordinal Pipeline](OrdinalPipeline.md)** — the factor is computed by an early step.
+- **[Double Proration](../antipatterns/DoubleProration.md)** (anti-pattern) — two amounts distributed by days are multiplied.

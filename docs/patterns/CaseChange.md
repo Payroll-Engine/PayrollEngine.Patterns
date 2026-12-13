@@ -133,10 +133,11 @@ The April payroll as known on 5 April still shows the raise and the bonus; as kn
 
 ## Related Patterns
 
-- **Addressable Value** — the partner pattern: case changes carry addressable values.
-- **Tritemporal Event Sourcing** — builds on the change history.
-- **Supplement, Never Edit** — enforced by case changes.
-- **Cancellation Strategy** — decides the compensating value per field; GoF *Strategy*.
-- **Named Scenario** — a scenario name on the change keeps what-if data out of the production history.
-- **Audit Replay** — replays the history up to an evaluation point.
+- **[Addressable Value](AddressableValue.md)** — the partner pattern: case changes carry addressable values.
+- **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — builds on the change history.
+- **[Supplement, Never Edit](SupplementNeverEdit.md)** — enforced by case changes.
+- **[Cancellation Strategy](CancellationStrategy.md)** — decides the compensating value per field; GoF *Strategy*.
+- **[Named Scenario](NamedScenario.md)** — a scenario name on the change keeps what-if data out of the production history.
+- **[Audit Replay](AuditReplay.md)** — replays the history up to an evaluation point.
 - Fowler: *Unit of Work*, *Audit Log*, *Reversal Adjustment*.
+- **[Delete as Undo](../antipatterns/DeleteAsUndo.md)** (anti-pattern) — a mistake removed from the store instead of cancelled.

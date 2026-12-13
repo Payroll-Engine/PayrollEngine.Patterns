@@ -58,8 +58,8 @@ The real-world code enters a salary of 50,000.00 instead of 5,000.00 before the 
 
 ## Related Patterns
 
-- **Case Change** and **Cancellation Strategy** — the refactored solution.
-- **Supplement, Never Edit** — the general rule behind it: append, never overwrite or remove.
-- **Audit Replay** — fails first when values are deleted.
-- **Difference Settlement** — needs the original value as baseline.
+- **[Case Change](../patterns/CaseChange.md)** and **[Cancellation Strategy](../patterns/CancellationStrategy.md)** — the refactored solution.
+- **[Supplement, Never Edit](../patterns/SupplementNeverEdit.md)** — the general rule behind it: append, never overwrite or remove.
+- **[Audit Replay](../patterns/AuditReplay.md)** — fails first when values are deleted.
+- **[Difference Settlement](../patterns/DifferenceSettlement.md)** — needs the original value as baseline.
 - Fowler's *Reversal Adjustment* and the compensating transaction of the Saga pattern are the classic counterparts.

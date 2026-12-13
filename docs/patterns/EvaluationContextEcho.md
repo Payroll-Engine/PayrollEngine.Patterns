@@ -115,7 +115,8 @@ The real-world code answers an agent asking for the March salary without an eval
 
 ## Related Patterns
 
-- **Evaluation Point** — the parent pattern: the evaluation time is an input of the whole calculation; this pattern keeps it attached to the output.
-- **Audit Replay** — uses the echoed evaluation time.
-- **Deterministic Core, Intelligent Edge** — agents at the edge rely on the echo to review what the core assumed.
-- **Time-Pinned Test** — the same discipline for test data.
+- **[Evaluation Point](EvaluationPoint.md)** — the parent pattern: the evaluation time is an input of the whole calculation; this pattern keeps it attached to the output.
+- **[Audit Replay](AuditReplay.md)** — uses the echoed evaluation time.
+- **[Deterministic Core, Intelligent Edge](DeterministicCoreIntelligentEdge.md)** — agents at the edge rely on the echo to review what the core assumed.
+- **[Time-Pinned Test](TimePinnedTest.md)** — the same discipline for test data.
+- **[Context Stripping](../antipatterns/ContextStripping.md)** (anti-pattern) — the evaluation time dropped at a boundary.

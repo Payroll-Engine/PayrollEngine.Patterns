@@ -134,7 +134,7 @@ The rates are illustrative and not taken from any statute.
 
 ## Related Patterns
 
-- **Evaluation Point** — refined by this pattern: the evaluation point is the knowledge filter.
-- **Stepped vs. Continuous Validity** — the two kinds of data both filters apply to.
-- **Origin-Period Recalculation** — relies on recalculating a past period with its own rules.
-- **Direct Target-Period Computation** — the same separation, applied to forecasts.
+- **[Evaluation Point](EvaluationPoint.md)** — refined by this pattern: the evaluation point is the knowledge filter.
+- **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — the two kinds of data both filters apply to.
+- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)** — relies on recalculating a past period with its own rules.
+- **[Direct Target-Period Computation](DirectTargetPeriodComputation.md)** — the same separation, applied to forecasts.

@@ -95,7 +95,8 @@ The real-world code stores a gross of 5,000 for January to March; the April payr
 
 ## Related Patterns
 
-- **Origin-Period Recalculation** — creates the newer results.
-- **Baseline Preservation** — the newest stored result is also the baseline of the next correction.
-- **Evaluation Point** — the aggregation as known at an evaluation time.
-- **Direct Target-Period Computation** — derives cumulative values from the log instead of results.
+- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)** — creates the newer results.
+- **[Baseline Preservation](BaselinePreservation.md)** — the newest stored result is also the baseline of the next correction.
+- **[Evaluation Point](EvaluationPoint.md)** — the aggregation as known at an evaluation time.
+- **[Direct Target-Period Computation](DirectTargetPeriodComputation.md)** — derives cumulative values from the log instead of results.
+- **[Naive Period Sum](../antipatterns/NaivePeriodSum.md)** (anti-pattern) — all results of a period summed after a correction.

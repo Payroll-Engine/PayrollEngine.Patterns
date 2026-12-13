@@ -96,7 +96,7 @@ The real-world code withholds a cumulative income tax of 20% on the year-to-date
 
 ## Related Patterns
 
-- **Latest-per-Period Aggregation** — the aggregation the test protects.
-- **Origin-Period Recalculation** — a retro correction runs past periods again.
-- **External Oracle** — the expected values of the following period are derived, not recorded.
-- **Naive Period Sum** (anti-pattern) — all results of a period summed after a correction.
+- **[Latest-per-Period Aggregation](LatestPerPeriodAggregation.md)** — the aggregation the test protects.
+- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)** — a retro correction runs past periods again.
+- **[External Oracle](ExternalOracle.md)** — the expected values of the following period are derived, not recorded.
+- **[Naive Period Sum](../antipatterns/NaivePeriodSum.md)** (anti-pattern) — all results of a period summed after a correction.

@@ -106,7 +106,7 @@ The real-world code recalculates September and October with a salary of 5,200 in
 
 ## Related Patterns
 
-- **Origin-Period Recalculation** — produces the differences.
-- **Baseline Preservation** — provides the stored value of every period.
-- **Cancellation Strategy** — a cancellation in a past period is settled the same way.
+- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)** — produces the differences.
+- **[Baseline Preservation](BaselinePreservation.md)** — provides the stored value of every period.
+- **[Cancellation Strategy](CancellationStrategy.md)** — a cancellation in a past period is settled the same way.
 - Fowler: Difference Adjustment.

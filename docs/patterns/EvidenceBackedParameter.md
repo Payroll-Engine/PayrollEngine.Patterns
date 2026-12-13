@@ -112,6 +112,6 @@ The real-world code applies values to the data regulation XX.Data.SocialInsuranc
 ## Related Patterns
 
 - **Data Provenance** — the general concept; here enforced at the boundary of the rules.
-- **Rules/Data Separation** — the data regulation whose values the snapshot backs.
-- **External Oracle** — the same independence for the expected values of tests.
-- **Deterministic Core, Intelligent Edge** — a parameter proposed by a model needs its evidence before it is accepted.
+- **[Rules/Data Separation](RulesDataSeparation.md)** — the data regulation whose values the snapshot backs.
+- **[External Oracle](ExternalOracle.md)** — the same independence for the expected values of tests.
+- **[Deterministic Core, Intelligent Edge](DeterministicCoreIntelligentEdge.md)** — a parameter proposed by a model needs its evidence before it is accepted.

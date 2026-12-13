@@ -58,6 +58,6 @@ The real-world code pays an employee who joins on 2026-01-16 with a monthly sala
 
 ## Related Patterns
 
-- **Temporal Value Semantics** and **Segment-Preserving Arithmetic** — the refactored solution.
-- **Single Proration** — distributes a result once, at the end.
-- **Stepped vs. Continuous Validity** — decides how a value changes within a period.
+- **[Temporal Value Semantics](../patterns/TemporalValueSemantics.md)** and **[Segment-Preserving Arithmetic](../patterns/SegmentPreservingArithmetic.md)** — the refactored solution.
+- **[Single Proration](../patterns/SingleProration.md)** — distributes a result once, at the end.
+- **[Stepped vs. Continuous Validity](../patterns/SteppedVsContinuousValidity.md)** — decides how a value changes within a period.

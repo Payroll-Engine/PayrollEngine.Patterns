@@ -58,7 +58,7 @@ The real-world code stores a January salary of 5,000.00 and enters a raise to 5,
 
 ## Related Patterns
 
-- **Evaluation Context Echo** — the refactored solution.
-- **Evaluation Point** — the knowledge state that must not be lost.
-- **Audit Replay** — produces wrong replays when the context is stripped.
-- **Deterministic Core, Intelligent Edge** — model-driven tools at the edge are a common stripping boundary.
+- **[Evaluation Context Echo](../patterns/EvaluationContextEcho.md)** — the refactored solution.
+- **[Evaluation Point](../patterns/EvaluationPoint.md)** — the knowledge state that must not be lost.
+- **[Audit Replay](../patterns/AuditReplay.md)** — produces wrong replays when the context is stripped.
+- **[Deterministic Core, Intelligent Edge](../patterns/DeterministicCoreIntelligentEdge.md)** — model-driven tools at the edge are a common stripping boundary.

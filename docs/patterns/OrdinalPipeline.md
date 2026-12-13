@@ -103,7 +103,8 @@ The real-world code registers five wage types in arbitrary order: base salary 10
 ## Related Patterns
 
 - **Pipes and Filters** (POSA) — the classic pattern; here the order is carried by the step identity.
-- **Constrained Accumulator** — accumulators consolidate the results of the pipeline.
-- **Period Guard** — guard steps run before the first step.
-- **Single Proration** — the proration factor is computed by an early step.
-- **Payrun Blackboard** — the exchange of intermediate state between steps, beyond results.
+- **[Constrained Accumulator](ConstrainedAccumulator.md)** — accumulators consolidate the results of the pipeline.
+- **[Period Guard](PeriodGuard.md)** — guard steps run before the first step.
+- **[Single Proration](SingleProration.md)** — the proration factor is computed by an early step.
+- **[Payrun Blackboard](PayrunBlackboard.md)** — the exchange of intermediate state between steps, beyond results.
+- **[Whitelist Selection](../antipatterns/WhitelistSelection.md)** (anti-pattern) — only tagged wage types run; a forgotten tag drops a step.

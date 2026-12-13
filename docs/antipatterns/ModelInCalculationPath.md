@@ -58,6 +58,6 @@ The real-world code taxes a salary of 5,000.00 and an allowance of 200.00 at 20%
 
 ## Related Patterns
 
-- **Deterministic Core, Intelligent Edge** — the refactored solution.
-- **Audit Replay** — fails first when a model decides inside the run.
-- **Context Stripping** — model-driven tools at the edge must still forward the evaluation context.
+- **[Deterministic Core, Intelligent Edge](../patterns/DeterministicCoreIntelligentEdge.md)** — the refactored solution.
+- **[Audit Replay](../patterns/AuditReplay.md)** — fails first when a model decides inside the run.
+- **[Context Stripping](ContextStripping.md)** — model-driven tools at the edge must still forward the evaluation context.

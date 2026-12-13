@@ -104,6 +104,6 @@ The real-world code tests an income tax with brackets up to and including 3,000 
 ## Related Patterns
 
 - **Test Oracle** — the general testing concept; here restricted to sources outside the system.
-- **Time-Pinned Test** — the test whose expected values the oracle provides.
-- **Evidence-Backed Parameter** — the same independence for the parameter values of the rules.
-- **Deterministic Core, Intelligent Edge** — tests with external expected values specify the steady state.
+- **[Time-Pinned Test](TimePinnedTest.md)** — the test whose expected values the oracle provides.
+- **[Evidence-Backed Parameter](EvidenceBackedParameter.md)** — the same independence for the parameter values of the rules.
+- **[Deterministic Core, Intelligent Edge](DeterministicCoreIntelligentEdge.md)** — tests with external expected values specify the steady state.

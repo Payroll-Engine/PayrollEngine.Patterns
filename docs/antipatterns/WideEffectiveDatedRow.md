@@ -58,7 +58,7 @@ The real-world code schedules a raise to 5,400.00 from April in January, and ent
 
 ## Related Patterns
 
-- **Addressable Value** — the refactored solution.
-- **Case Change** — groups the values entered together without merging their timelines.
-- **Untyped EAV** — the opposite mistake: a value per attribute, but without type and valid time.
+- **[Addressable Value](../patterns/AddressableValue.md)** — the refactored solution.
+- **[Case Change](../patterns/CaseChange.md)** — groups the values entered together without merging their timelines.
+- **[Untyped EAV](UntypedEav.md)** — the opposite mistake: a value per attribute, but without type and valid time.
 - Fowler's *Temporal Object* versions the whole object; *Temporal Property* versions a single property, which is the refactored form.

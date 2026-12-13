@@ -121,8 +121,8 @@ The real-world code forecasts December 2027 on 13 December 2026. The salary of 5
 
 ## Related Patterns
 
-- **Evaluation Point** — the target period and the evaluation time are inputs of the whole calculation.
-- **Stepped vs. Continuous Validity** — the period values are derived from time data.
-- **Named Scenario** — isolates the assumptions of a forecast.
-- **Evaluation Context Echo** — a cached aggregate is identified by its evaluation time.
+- **[Evaluation Point](EvaluationPoint.md)** — the target period and the evaluation time are inputs of the whole calculation.
+- **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — the period values are derived from time data.
+- **[Named Scenario](NamedScenario.md)** — isolates the assumptions of a forecast.
+- **[Evaluation Context Echo](EvaluationContextEcho.md)** — a cached aggregate is identified by its evaluation time.
 - Fowler: Parallel Model.

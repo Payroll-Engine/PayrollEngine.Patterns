@@ -128,8 +128,10 @@ For brevity a projection includes every value recorded so far; restricting it to
 
 ## Related Patterns
 
-- **Case Change** — the partner pattern: every value enters the store through a change set.
-- **Tritemporal Event Sourcing** — builds on addressable values as its unit of time.
-- **Case Slot**, **Stepped vs. Continuous Validity**, **Temporal Value Semantics** — depend on the value-level address and timeline.
-- **Validate at the Gate** — required, because the store cannot check consistency across fields.
+- **[Case Change](CaseChange.md)** — the partner pattern: every value enters the store through a change set.
+- **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — builds on addressable values as its unit of time.
+- **[Case Slot](CaseSlot.md)**, **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)**, **[Temporal Value Semantics](TemporalValueSemantics.md)** — depend on the value-level address and timeline.
+- **[Validate at the Gate](ValidateAtTheGate.md)** — required, because the store cannot check consistency across fields.
 - Fowler: *Temporal Property* (per property) as opposed to *Temporal Object* (per object).
+- **[Untyped EAV](../antipatterns/UntypedEav.md)** (anti-pattern) — values stored as text without schema and valid time.
+- **[Wide Effective-Dated Row](../antipatterns/WideEffectiveDatedRow.md)** (anti-pattern) — one valid time per record instead of per value.

@@ -102,6 +102,6 @@ The real-world code holds the lookups IncomeTaxRate and ContributionRate for 202
 ## Related Patterns
 
 - **Fail Fast** — the classic principle, applied to the run context.
-- **Ordinal Pipeline** — the guard runs before the first step.
-- **Rules/Data Separation** — the tables the guard checks are imported as a data regulation.
-- **Validate at the Gate** — the counterpart for employee data, checked at entry.
+- **[Ordinal Pipeline](OrdinalPipeline.md)** — the guard runs before the first step.
+- **[Rules/Data Separation](RulesDataSeparation.md)** — the tables the guard checks are imported as a data regulation.
+- **[Validate at the Gate](ValidateAtTheGate.md)** — the counterpart for employee data, checked at entry.

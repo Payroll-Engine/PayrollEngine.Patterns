@@ -114,6 +114,7 @@ The real-world code computes a risk bonus in March: the salary rises from 5,000 
 
 ## Related Patterns
 
-- **Temporal Value Semantics** — the parent pattern: the time types decide the value of each operand per segment.
-- **Stepped vs. Continuous Validity** — produces the segments of a single field.
-- **Single Proration** — the same rule at the level of a whole wage type: prorate once.
+- **[Temporal Value Semantics](TemporalValueSemantics.md)** — the parent pattern: the time types decide the value of each operand per segment.
+- **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — produces the segments of a single field.
+- **[Single Proration](SingleProration.md)** — the same rule at the level of a whole wage type: prorate once.
+- **[Double Proration](../antipatterns/DoubleProration.md)** (anti-pattern) — two operands distributed by days are multiplied.

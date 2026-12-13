@@ -58,7 +58,7 @@ The real-world code withholds a cumulative income tax of 20% of the year-to-date
 
 ## Related Patterns
 
-- **Latest-per-Period Aggregation** — the refactored solution.
-- **Origin-Period Recalculation** — creates the second result of a period.
-- **Baseline Preservation** — keeps the original result, which the naive sum then counts.
-- **Double-Run Regression** — detects the double counting.
+- **[Latest-per-Period Aggregation](../patterns/LatestPerPeriodAggregation.md)** — the refactored solution.
+- **[Origin-Period Recalculation](../patterns/OriginPeriodRecalculation.md)** — creates the second result of a period.
+- **[Baseline Preservation](../patterns/BaselinePreservation.md)** — keeps the original result, which the naive sum then counts.
+- **[Double-Run Regression](../patterns/DoubleRunRegression.md)** — detects the double counting.

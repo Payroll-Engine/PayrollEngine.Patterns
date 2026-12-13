@@ -93,7 +93,7 @@ The real-world code pays 10 overtime hours in January (400), then reruns January
 
 ## Related Patterns
 
-- **Difference Settlement** — consumes the baseline.
-- **Latest-per-Period Aggregation** — reads the newest result per period, the same rule as the baseline.
-- **Supplement, Never Edit** — results, like case values, are added, not replaced.
+- **[Difference Settlement](DifferenceSettlement.md)** — consumes the baseline.
+- **[Latest-per-Period Aggregation](LatestPerPeriodAggregation.md)** — reads the newest result per period, the same rule as the baseline.
+- **[Supplement, Never Edit](SupplementNeverEdit.md)** — results, like case values, are added, not replaced.
 - Fowler: Snapshot.

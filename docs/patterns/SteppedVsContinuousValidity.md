@@ -135,9 +135,9 @@ How the values of a segment are combined into an amount — a monthly salary is 
 
 ## Related Patterns
 
-- **Tritemporal Event Sourcing** — the parent pattern.
-- **Applicability vs. Knowledge** — the two filters applied to both kinds of data.
-- **Addressable Value** — the field-level unit that makes continuous validity per field possible.
-- **Rules/Data Separation** — keeps versioned values apart from the versioned rules.
-- **Temporal Value Semantics** — decides how a time value is distributed over its segments.
+- **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — the parent pattern.
+- **[Applicability vs. Knowledge](ApplicabilityVsKnowledge.md)** — the two filters applied to both kinds of data.
+- **[Addressable Value](AddressableValue.md)** — the field-level unit that makes continuous validity per field possible.
+- **[Rules/Data Separation](RulesDataSeparation.md)** — keeps versioned values apart from the versioned rules.
+- **[Temporal Value Semantics](TemporalValueSemantics.md)** — decides how a time value is distributed over its segments.
 - Fowler: *Effectivity*, *Temporal Property*.

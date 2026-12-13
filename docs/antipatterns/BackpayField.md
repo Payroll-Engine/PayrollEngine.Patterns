@@ -58,7 +58,7 @@ The real-world code pays 4,800.00 for January to March. In April, a raise of 300
 
 ## Related Patterns
 
-- **Origin-Period Recalculation** — the refactored solution.
-- **Difference Settlement** — pays only the difference in the current period.
-- **Retro Boundary Guard** — limits how far back the recalculation reaches.
+- **[Origin-Period Recalculation](../patterns/OriginPeriodRecalculation.md)** — the refactored solution.
+- **[Difference Settlement](../patterns/DifferenceSettlement.md)** — pays only the difference in the current period.
+- **[Retro Boundary Guard](../patterns/RetroBoundaryGuard.md)** — limits how far back the recalculation reaches.
 - Fowler's *Retroactive Event* and *Difference Adjustment* are the classic counterparts.
