@@ -1,0 +1,6 @@
+Query: A=10 [period 2026-01-03, evaluation 2026-01-04, defaulted]
+Fact A=12 recorded on 2026-01-05
+Cache by key and period: A=10 [period 2026-01-03, evaluation 2026-01-04, defaulted]
+Cache by key, period and evaluation time: miss
+Query: A=12 [period 2026-01-03, evaluation 2026-01-06, defaulted]
+Replay with echoed evaluation time: A=10 [period 2026-01-03, evaluation 2026-01-04]

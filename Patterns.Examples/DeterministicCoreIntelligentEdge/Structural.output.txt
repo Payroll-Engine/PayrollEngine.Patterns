@@ -1,0 +1,6 @@
+Proposal X=0.081 (no evidence): rejected, evidence required
+Proposal X=0.08 (evidence: Source S1): accepted
+Run 1: 400.00
+Run 2: 400.00
+Test input 5000, expected 400.00: passed
+Agent: result 400.00 = 5000 * 0.08

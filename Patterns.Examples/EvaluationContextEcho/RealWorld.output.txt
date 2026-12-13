@@ -1,0 +1,5 @@
+Agent question 'salary in March': Salary 5,000.00 | valueDate 2026-03-01, evaluationDate 2026-12-13 (default: today)
+Correction recorded 2027-01-15: salary from March 5,200.00
+Report cache by field and value date: Salary 5,000.00 | valueDate 2026-03-01, evaluationDate 2026-12-13 (default: today)
+Same question today: Salary 5,200.00 | valueDate 2026-03-01, evaluationDate 2027-02-01 (default: today)
+Audit replay of the first answer: Salary 5,000.00 | valueDate 2026-03-01, evaluationDate 2026-12-13 (requested)

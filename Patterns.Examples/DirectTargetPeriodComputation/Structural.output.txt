@@ -1,0 +1,2 @@
+Sequential replay: period 2027-11, result 10, calculations 11
+Direct target period: period 2027-11, result 10, calculations 1

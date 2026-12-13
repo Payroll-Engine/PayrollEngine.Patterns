@@ -96,3 +96,6 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) | Temporal | Proto-pattern |
 | [Temporal Value Semantics](patterns/TemporalValueSemantics.md) | Temporal | Proto-pattern |
 | [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) | Temporal | Proto-pattern |
+| [Direct Target-Period Computation](patterns/DirectTargetPeriodComputation.md) | Temporal | Proto-pattern |
+| [Evaluation Context Echo](patterns/EvaluationContextEcho.md) | Temporal | Proto-pattern |
+| [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | Governance | Proto-pattern |

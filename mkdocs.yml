@@ -63,3 +63,7 @@ nav:
     - Stepped vs. Continuous Validity: patterns/SteppedVsContinuousValidity.md
     - Temporal Value Semantics: patterns/TemporalValueSemantics.md
     - Segment-Preserving Arithmetic: patterns/SegmentPreservingArithmetic.md
+    - Direct Target-Period Computation: patterns/DirectTargetPeriodComputation.md
+    - Evaluation Context Echo: patterns/EvaluationContextEcho.md
+  - Governance Patterns:
+    - Deterministic Core, Intelligent Edge: patterns/DeterministicCoreIntelligentEdge.md

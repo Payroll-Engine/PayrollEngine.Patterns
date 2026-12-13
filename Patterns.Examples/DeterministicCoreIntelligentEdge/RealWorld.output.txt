@@ -1,0 +1,6 @@
+Agent proposal EmployeeContributionRate 8.10% (source: none): rejected, source and legal reference required
+Agent proposal EmployeeContributionRate 8.00% (source: Official Gazette 2026/45): accepted
+Payrun started by agent: E1001 400.00, E1002 520.00, E1003 288.00, total 1,208.00
+Payrun started by console: E1001 400.00, E1002 520.00, E1003 288.00, total 1,208.00
+Regression test E1002 (expected 520.00, derived by hand): passed
+Agent explanation: E1002 contribution 520.00 = salary 6,500.00 x rate 8.00%
