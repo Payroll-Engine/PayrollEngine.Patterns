@@ -75,7 +75,7 @@
   }
 }
 
-/* ── Navigation: pattern marking, same colors as the pattern map ── */
+/* ── Navigation: pattern marking, same colors as the pattern map (index.md classDef) ── */
 
 .md-nav__link .md-status--novel,
 .md-nav__link .md-status--payroll,
@@ -91,6 +91,7 @@
   width: 0.75em;
   height: 0.75em;
   border-radius: 50%;
+  box-sizing: border-box;
   vertical-align: middle;
   -webkit-mask-image: none;
   mask-image: none;
@@ -98,17 +99,20 @@
 
 .md-status--novel::after,
 .md-status--novel:hover::after {
-  background-color: #48bb78;
+  background-color: #2f855a;
+  border: 2px solid #9ae6b4;
 }
 
 .md-status--payroll::after,
 .md-status--payroll:hover::after {
-  background-color: #f6ad55;
+  background-color: #b7791f;
+  border: 1px solid #fbd38d;
 }
 
 .md-status--classic::after,
 .md-status--classic:hover::after {
-  background-color: #63b3ed;
+  background-color: #2b6cb0;
+  border: 1px solid #90cdf4;
 }
 /* lines and arrow heads must stay visible on the dark background */
 .pe-diagram svg .flowchart-link,

@@ -52,9 +52,9 @@ graph LR
   OP --> PB["Payrun Blackboard"]
   DCIE["Deterministic Core, Intelligent Edge"] --> ECE
 
-  classDef novel fill:#d9f2e1,stroke:#2f855a,stroke-width:3px,color:#1a202c
-  classDef payroll fill:#fdf0d5,stroke:#b7791f,stroke-width:1px,color:#1a202c
-  classDef classic fill:#e2ecf8,stroke:#2b6cb0,stroke-width:1px,stroke-dasharray:4 3,color:#1a202c
+  classDef novel fill:#2f855a,stroke:#9ae6b4,stroke-width:3px,color:#ffffff
+  classDef payroll fill:#b7791f,stroke:#fbd38d,stroke-width:1px,color:#ffffff
+  classDef classic fill:#2b6cb0,stroke:#90cdf4,stroke-width:1px,stroke-dasharray:4 3,color:#ffffff
 
   class AV,TES,EP,SCV,TVS,AVK,ECE,DTP,SPA,DCIE novel
   class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS,SL,GVS,RBG,TPT,DRR payroll
