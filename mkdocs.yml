@@ -54,5 +54,8 @@ extra_javascript:
 
 nav:
   - Home: index.md
+  - Data Foundation Patterns:
+    - Addressable Value: patterns/AddressableValue.md
+    - Case Change: patterns/CaseChange.md
   - Temporal Patterns:
     - Evaluation Point: patterns/EvaluationPoint.md

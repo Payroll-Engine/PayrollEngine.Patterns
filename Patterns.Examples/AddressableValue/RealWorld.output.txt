@@ -1,0 +1,20 @@
+Rejected Employment.WorkingTime = '80%': not a Decimal value
+Employee E1001 on 2026-01-31
+  Salary.MonthlySalary      5,000.00
+  Employment.WorkingTime    1.0
+  Address.City              Zurich
+  Child.BirthDate[1]        2019-05-12
+Employee E1001 on 2026-03-31
+  Salary.MonthlySalary      5,000.00
+  Employment.WorkingTime    0.8
+  Address.City              Basel
+  Child.BirthDate[1]        2019-05-12
+  Child.BirthDate[2]        2026-03-20
+Employee E1001 on 2026-04-30
+  Salary.MonthlySalary      5,000.00
+  Employment.WorkingTime    0.8
+  Address.City              Basel
+  Child.BirthDate[1]        2019-05-12
+  Child.BirthDate[2]        2026-03-20
+  Benefit.CompanyCarPrice   45,000.00
+Stored values: 8

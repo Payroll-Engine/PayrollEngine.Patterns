@@ -89,4 +89,6 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 
 | Pattern | Category | Maturity |
 |:---|:---|:---|
+| [Addressable Value](patterns/AddressableValue.md) | Data Foundation | Proto-pattern |
+| [Case Change](patterns/CaseChange.md) | Data Foundation | Proto-pattern |
 | [Evaluation Point](patterns/EvaluationPoint.md) | Temporal | Proto-pattern |

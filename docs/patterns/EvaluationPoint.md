@@ -124,6 +124,7 @@ Every output line names the period and the evaluation point it was computed unde
 ## Related Patterns
 
 - **Tritemporal Event Sourcing** — the root pattern; the evaluation point is its third time axis.
+- **Addressable Value**, **Case Change** — the data foundation whose values the evaluation point filters.
 - **Applicability vs. Knowledge** — refines the two filters for versioned rule sets.
 - **Origin-Period Recalculation**, **Named Scenario**, **Audit Replay** — build on the evaluation point.
 - **Evaluation Context Echo** — carries the evaluation point through every derived artifact.

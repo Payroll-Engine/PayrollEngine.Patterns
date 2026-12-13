@@ -1,0 +1,8 @@
+Rejected change 'Contract extension': WorkingTime 1.20 exceeds 1.00; no value stored
+Rejected cancellation of #3: a cancellation cannot be cancelled
+#1 2026-01-10 by hr.anna (Hire): Salary 5,000.00 from 2026-01-01, WorkingTime 1.00 from 2026-01-01
+#2 2026-04-03 by hr.anna (Annual review): Salary 5,500.00 from 2026-04-01, Bonus 800.00 from 2026-04-01 [cancelled by #3 on 2026-04-08]
+#3 2026-04-08 by hr.ben (Review not approved), cancels #2: Salary 5,000.00 from 2026-04-01, Bonus -800.00 from 2026-04-01
+April as known on 2026-04-05: salary 5,500.00, bonus 800.00
+April as known on 2026-04-30: salary 5,000.00, bonus 0.00
+Stored values: 6

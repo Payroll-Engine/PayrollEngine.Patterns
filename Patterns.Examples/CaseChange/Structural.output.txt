@@ -1,0 +1,7 @@
+Rejected: #3 is a cancellation and cannot be cancelled
+#1 2026-01-01 u1 initial: A=10, B=2
+#2 2026-01-03 u1 update: A=12, B=5 [cancelled by #3 on 2026-01-04]
+#3 2026-01-04 u2 mistake, cancels #2: A=10, B=0
+State 2026-01-03: A=12, B=5
+State 2026-01-05: A=10, B=0
+Stored values: 6
