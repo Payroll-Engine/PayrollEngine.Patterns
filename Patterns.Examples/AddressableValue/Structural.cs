@@ -51,7 +51,7 @@ public static class Structural
     /// <summary>
     /// The 'Address': scope, field and optional slot
     /// </summary>
-    private sealed record Address(string Scope, string Field, string? Slot = null)
+    internal sealed record Address(string Scope, string Field, string? Slot = null)
     {
         public override string ToString() =>
             Slot == null ? Field : $"{Field}[{Slot}]";
@@ -60,12 +60,12 @@ public static class Structural
     /// <summary>
     /// The 'Value': one typed value with its own coordinates; never modified
     /// </summary>
-    private sealed record Value(Address Address, object Content, DateTime Recorded, DateTime ValidFrom);
+    internal sealed record Value(Address Address, object Content, DateTime Recorded, DateTime ValidFrom);
 
     /// <summary>
     /// The 'Schema': the fields and their value types; extended without touching stored values
     /// </summary>
-    private sealed class Schema
+    internal sealed class Schema
     {
         private readonly OrderedDictionary<string, Type> fields = [];
 
@@ -88,7 +88,7 @@ public static class Structural
     /// <summary>
     /// The 'ValueStore': append-only store of addressable values, validated against the schema
     /// </summary>
-    private sealed class ValueStore(Schema schema)
+    internal sealed class ValueStore(Schema schema)
     {
         private readonly List<Value> values = [];
 
@@ -108,7 +108,7 @@ public static class Structural
     /// <summary>
     /// The 'Projection': assembles a record from the values valid on a date
     /// </summary>
-    private sealed class Projection(Schema schema, ValueStore store)
+    internal sealed class Projection(Schema schema, ValueStore store)
     {
         public IEnumerable<Value> Record(string scope, DateTime date) =>
             schema.Fields.SelectMany(field => store.Values

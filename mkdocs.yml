@@ -59,3 +59,5 @@ nav:
     - Case Change: patterns/CaseChange.md
   - Temporal Patterns:
     - Evaluation Point: patterns/EvaluationPoint.md
+    - Applicability vs. Knowledge: patterns/ApplicabilityVsKnowledge.md
+    - Stepped vs. Continuous Validity: patterns/SteppedVsContinuousValidity.md

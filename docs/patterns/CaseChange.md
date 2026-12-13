@@ -27,6 +27,8 @@ Record every entry as a **case change**: a change set that groups the values ent
 
 A **cancellation** is itself a new case change. It references the cancelled change and adds one compensating value per cancelled value; a **cancellation strategy** per field decides the compensating value. A cancellation cannot be cancelled itself. The cancelled change is marked as cancelled — the only update in the log — and its values stay in the store.
 
+A compensating value becomes visible when the cancellation is recorded, but it takes the **position** of the value it compensates in the history. Changes recorded between the cancelled change and the cancellation therefore keep their effect: cancelling a wrong raise from April must not undo a correct raise from June.
+
 The change history is the sequence of case changes; the current state is derived from it.
 
 ## Structure
@@ -44,6 +46,7 @@ classDiagram
     +Values
     +Cancels
     +CancelledBy
+    +Position
     +MarkCancelled(cancellation)
   }
   class ChangeLog {
@@ -125,7 +128,7 @@ The April payroll as known on 5 April still shows the raise and the bonus; as kn
 
 ## Known Uses
 
-- **Payroll Engine** — case values are recorded through case changes and never modified; a cancellation adds compensating values according to the cancellation mode of each case field: `Previous`, `Reset`, `Invert` or `Keep`, by default `Invert` for moment values and `Previous` otherwise ([Case Model](https://payrollengine.org/Concepts/CaseModel/#canceling-case-data), [Time Data](https://payrollengine.org/Concepts/TimeData/#cancel-time-values)).
+- **Payroll Engine** — case values are recorded through case changes and never modified; a cancellation adds compensating values according to the cancellation mode of each case field: `Previous`, `Reset`, `Invert` or `Keep`, by default `Invert` for moment values and `Previous` otherwise; the compensating value takes effect a fraction of a second after the cancelled value ([Case Model](https://payrollengine.org/Concepts/CaseModel/#canceling-case-data), [Time Data](https://payrollengine.org/Concepts/TimeData/#cancel-time-values)).
 - **Established general patterns:** Unit of Work, Audit Log and compensating transactions apply the same ideas outside payroll.
 
 ## Related Patterns

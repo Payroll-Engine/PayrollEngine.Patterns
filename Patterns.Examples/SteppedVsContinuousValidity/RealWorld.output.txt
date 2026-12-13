@@ -1,0 +1,13 @@
+March 2026 as known on 2026-03-31: Tax table 2026
+  2026-03-01..2026-03-10: Salary 6,000.00, WorkingTime 1.00, Allowance 300.00
+  2026-03-11..2026-03-14: Salary 6,000.00, WorkingTime 1.00
+  2026-03-15..2026-03-19: Salary 6,600.00, WorkingTime 1.00
+  2026-03-20..2026-03-31: Salary 6,600.00, WorkingTime 0.80
+March 2026 as known on 2026-03-16: Tax table 2026
+  2026-03-01..2026-03-10: Salary 6,000.00, WorkingTime 1.00, Allowance 300.00
+  2026-03-11..2026-03-14: Salary 6,000.00, WorkingTime 1.00
+  2026-03-15..2026-03-31: Salary 6,600.00, WorkingTime 1.00
+July 2026 as known on 2026-07-31: Tax table 2026 mid-year
+  2026-07-01..2026-07-31: Salary 6,600.00, WorkingTime 0.80
+July 2026 as known on 2026-05-31: Tax table 2026
+  2026-07-01..2026-07-31: Salary 6,600.00, WorkingTime 0.80

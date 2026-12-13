@@ -13,9 +13,13 @@ public static class ExampleCatalog
         {
             ["AddressableValue.Structural"] = AddressableValue.Structural.Run,
             ["AddressableValue.RealWorld"] = AddressableValue.RealWorld.Run,
+            ["ApplicabilityVsKnowledge.Structural"] = ApplicabilityVsKnowledge.Structural.Run,
+            ["ApplicabilityVsKnowledge.RealWorld"] = ApplicabilityVsKnowledge.RealWorld.Run,
             ["CaseChange.Structural"] = CaseChange.Structural.Run,
             ["CaseChange.RealWorld"] = CaseChange.RealWorld.Run,
             ["EvaluationPoint.Structural"] = EvaluationPoint.Structural.Run,
-            ["EvaluationPoint.RealWorld"] = EvaluationPoint.RealWorld.Run
+            ["EvaluationPoint.RealWorld"] = EvaluationPoint.RealWorld.Run,
+            ["SteppedVsContinuousValidity.Structural"] = SteppedVsContinuousValidity.Structural.Run,
+            ["SteppedVsContinuousValidity.RealWorld"] = SteppedVsContinuousValidity.RealWorld.Run
         };
 }

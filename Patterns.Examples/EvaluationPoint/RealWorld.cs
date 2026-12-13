@@ -51,17 +51,17 @@ public static class RealWorld
     /// <summary>
     /// The 'Fact': a field value with its creation date and start date
     /// </summary>
-    private sealed record TimeValue(string Field, decimal Value, DateTime Created, DateTime Start);
+    internal sealed record TimeValue(string Field, decimal Value, DateTime Created, DateTime Start);
 
     /// <summary>
     /// The 'EvaluationContext': the period to calculate and the knowledge state to calculate it with
     /// </summary>
-    private sealed record EvaluationContext(DateTime PeriodStart, DateTime EvaluationDate);
+    internal sealed record EvaluationContext(DateTime PeriodStart, DateTime EvaluationDate);
 
     /// <summary>
     /// The 'FactStore': append-only log of time values
     /// </summary>
-    private sealed class ValueLog
+    internal sealed class ValueLog
     {
         private readonly List<TimeValue> values = [];
 
@@ -73,7 +73,7 @@ public static class RealWorld
     /// <summary>
     /// The 'Resolver': the value of a field for the period, as known at the evaluation date
     /// </summary>
-    private sealed class ValueResolver(ValueLog log, EvaluationContext context)
+    internal sealed class ValueResolver(ValueLog log, EvaluationContext context)
     {
         public decimal Value(string field) =>
             log.Values
@@ -86,7 +86,7 @@ public static class RealWorld
     /// <summary>
     /// The 'Calculation': gross wage including risk bonus — no time logic
     /// </summary>
-    private sealed class GrossWage
+    internal sealed class GrossWage
     {
         public decimal Calculate(ValueResolver values) =>
             values.Value("Salary") * (1m + values.Value("RiskBonusRate"));

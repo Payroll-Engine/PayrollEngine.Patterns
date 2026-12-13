@@ -64,7 +64,7 @@ public static class RealWorld
 
     private static DateTime Date(int year, int month, int day) => new(year, month, day);
 
-    private enum ValueType
+    internal enum ValueType
     {
         Money,
         Decimal,
@@ -75,7 +75,7 @@ public static class RealWorld
     /// <summary>
     /// The 'Address': employee, case field and optional case slot
     /// </summary>
-    private sealed record CaseValueAddress(string EmployeeId, string CaseField, string? CaseSlot = null)
+    internal sealed record CaseValueAddress(string EmployeeId, string CaseField, string? CaseSlot = null)
     {
         public override string ToString() =>
             CaseSlot == null ? CaseField : $"{CaseField}[{CaseSlot}]";
@@ -84,12 +84,12 @@ public static class RealWorld
     /// <summary>
     /// The 'Value': one typed case value with its creation and start date; never modified
     /// </summary>
-    private sealed record CaseValue(CaseValueAddress Address, object Value, DateTime Created, DateTime Start);
+    internal sealed record CaseValue(CaseValueAddress Address, object Value, DateTime Created, DateTime Start);
 
     /// <summary>
     /// The 'Schema': case fields and their value types, defined by the regulation layers
     /// </summary>
-    private sealed class CaseFieldSchema
+    internal sealed class CaseFieldSchema
     {
         private readonly OrderedDictionary<string, ValueType> fields = [];
 
@@ -127,7 +127,7 @@ public static class RealWorld
     /// <summary>
     /// The 'ValueStore': append-only store of case values, validated at the gate
     /// </summary>
-    private sealed class CaseValueStore(CaseFieldSchema schema)
+    internal sealed class CaseValueStore(CaseFieldSchema schema)
     {
         private readonly List<CaseValue> values = [];
 
@@ -147,7 +147,7 @@ public static class RealWorld
     /// <summary>
     /// The 'Projection': the employee record on a date, assembled from the case values valid on that date
     /// </summary>
-    private sealed class EmployeeRecordProjection(CaseFieldSchema schema, CaseValueStore store)
+    internal sealed class EmployeeRecordProjection(CaseFieldSchema schema, CaseValueStore store)
     {
         public IEnumerable<CaseValue> Record(string employeeId, DateTime date) =>
             schema.Fields.SelectMany(field => store.Values

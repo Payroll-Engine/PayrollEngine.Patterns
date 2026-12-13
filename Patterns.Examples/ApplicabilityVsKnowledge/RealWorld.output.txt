@@ -1,0 +1,6 @@
+January as issued: period 2026-01, evaluation 2026-01-31, rate 5.00% (Rates 2026), salary 5,000.00, contribution 250.00
+January recalculated in September: period 2026-01, evaluation 2026-09-30, rate 5.00% (Rates 2026), salary 5,200.00, contribution 260.00
+Retro difference January: 10.00
+January with single as-of date 2026-09-30: rate 5.50% (Rates 2026-04), salary 5,200.00, contribution 286.00; wrong rate for January
+January with single as-of date 2026-01-31: rate 5.00% (Rates 2026), salary 5,000.00, contribution 250.00; correction missing
+Forecast April with February knowledge: period 2026-04, evaluation 2026-02-28, rate 5.00% (Rates 2026), salary 5,000.00, contribution 250.00

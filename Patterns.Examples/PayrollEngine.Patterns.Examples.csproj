@@ -6,4 +6,8 @@
 		<Description>Payroll Engine Patterns — code examples</Description>
 	</PropertyGroup>
 
+	<ItemGroup>
+		<InternalsVisibleTo Include="PayrollEngine.Patterns.Tests" />
+	</ItemGroup>
+
 </Project>

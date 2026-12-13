@@ -1,0 +1,4 @@
+Period 2026-01-02, evaluation 2026-01-02: rule v1, X=100, result 10.00
+Period 2026-01-02, evaluation 2026-01-09: rule v1, X=110, result 11.00
+Period 2026-01-05, evaluation 2026-01-02: rule v1, X=100, result 10.00
+Period 2026-01-05, evaluation 2026-01-09: rule v2, X=110, result 13.20

@@ -43,12 +43,12 @@ public static class Structural
     /// <summary>
     /// The 'Value': a value with its valid-from date; never modified
     /// </summary>
-    private sealed record Value(string Key, decimal Amount, DateTime ValidFrom);
+    internal sealed record Value(string Key, decimal Amount, DateTime ValidFrom);
 
     /// <summary>
     /// The 'ChangeSet': values entered together, with author, reason and recording time
     /// </summary>
-    private sealed class ChangeSet(int id, string author, string reason, DateTime recorded,
+    internal sealed class ChangeSet(int id, string author, string reason, DateTime recorded,
         IReadOnlyList<Value> values, ChangeSet? cancels = null)
     {
         public int Id { get; } = id;
@@ -56,6 +56,9 @@ public static class Structural
         public IReadOnlyList<Value> Values { get; } = values;
         public ChangeSet? Cancels { get; } = cancels;
         public ChangeSet? CancelledBy { get; private set; }
+
+        // compensating values take the position of the cancelled values, so later changes keep their effect
+        public DateTime Position => Cancels?.Recorded ?? Recorded;
 
         // the only update in the log: it marks the change set, never its values
         public void MarkCancelled(ChangeSet cancellation) => CancelledBy = cancellation;
@@ -71,7 +74,7 @@ public static class Structural
     /// <summary>
     /// The 'CancellationStrategy': the compensating value for a cancelled value
     /// </summary>
-    private interface ICancellationStrategy
+    internal interface ICancellationStrategy
     {
         Value Compensate(Value cancelled, Value? previous);
     }
@@ -79,7 +82,7 @@ public static class Structural
     /// <summary>
     /// A 'ConcreteStrategy': restore the value valid before the cancelled change
     /// </summary>
-    private sealed class RestorePrevious : ICancellationStrategy
+    internal sealed class RestorePrevious : ICancellationStrategy
     {
         public Value Compensate(Value cancelled, Value? previous) =>
             cancelled with { Amount = previous?.Amount ?? 0m };
@@ -88,7 +91,7 @@ public static class Structural
     /// <summary>
     /// A 'ConcreteStrategy': reset to the default value
     /// </summary>
-    private sealed class Reset : ICancellationStrategy
+    internal sealed class Reset : ICancellationStrategy
     {
         public Value Compensate(Value cancelled, Value? previous) =>
             cancelled with { Amount = 0m };
@@ -97,7 +100,7 @@ public static class Structural
     /// <summary>
     /// The 'ChangeLog': the only entry point for values; the history is the sequence of change sets
     /// </summary>
-    private sealed class ChangeLog(IReadOnlyDictionary<string, ICancellationStrategy> strategies)
+    internal sealed class ChangeLog(IReadOnlyDictionary<string, ICancellationStrategy> strategies)
     {
         private readonly List<ChangeSet> changes = [];
 
@@ -127,14 +130,15 @@ public static class Structural
             Latest(key, x => x.Change.Recorded <= date && x.Value.ValidFrom <= date)?.Amount ?? 0m;
 
         private Value? Previous(Value value, ChangeSet change) =>
-            Latest(value.Key, x => x.Change.Recorded < change.Recorded && x.Value.ValidFrom <= value.ValidFrom);
+            Latest(value.Key, x => x.Change.Position < change.Recorded && x.Value.ValidFrom <= value.ValidFrom);
 
         private Value? Latest(string key, Func<(ChangeSet Change, Value Value), bool> filter) =>
             changes.SelectMany(change => change.Values
                     .Where(value => value.Key == key)
                     .Select(value => (Change: change, Value: value)))
                 .Where(filter)
-                .OrderBy(x => x.Change.Recorded)
+                .OrderBy(x => x.Change.Position)
+                .ThenBy(x => x.Change.Id)
                 .Select(x => x.Value)
                 .LastOrDefault();
 

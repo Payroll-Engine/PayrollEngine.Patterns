@@ -38,17 +38,17 @@ public static class Structural
     /// <summary>
     /// The 'Fact': a value with its recording time and valid-from date
     /// </summary>
-    private sealed record Fact(string Key, decimal Value, DateTime Recorded, DateTime ValidFrom);
+    internal sealed record Fact(string Key, decimal Value, DateTime Recorded, DateTime ValidFrom);
 
     /// <summary>
     /// The 'EvaluationContext': the question — queried period and evaluation time, never stored
     /// </summary>
-    private sealed record EvaluationContext(DateTime Period, DateTime EvaluationTime);
+    internal sealed record EvaluationContext(DateTime Period, DateTime EvaluationTime);
 
     /// <summary>
     /// The 'FactStore': append-only log of facts
     /// </summary>
-    private sealed class FactStore
+    internal sealed class FactStore
     {
         private readonly List<Fact> facts = [];
 
@@ -60,7 +60,7 @@ public static class Structural
     /// <summary>
     /// The 'Resolver': resolves a value under the evaluation context
     /// </summary>
-    private sealed class Resolver(FactStore store, EvaluationContext context)
+    internal sealed class Resolver(FactStore store, EvaluationContext context)
     {
         public decimal Resolve(string key) =>
             store.Facts
@@ -73,7 +73,7 @@ public static class Structural
     /// <summary>
     /// The 'Calculation': a time-agnostic rule that sees only resolved values
     /// </summary>
-    private sealed class Calculation
+    internal sealed class Calculation
     {
         public decimal Evaluate(Resolver resolver) =>
             resolver.Resolve("A") * resolver.Resolve("B");

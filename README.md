@@ -9,7 +9,7 @@ A pattern language for regulated periodic calculation, with payroll as its prima
 | `docs` | Pattern pages (MkDocs Material) |
 | `Patterns.Examples` | Example code, one folder per pattern; `*.output.txt` holds the expected output |
 | `Patterns.Runner` | Console that runs a single example |
-| `Patterns.Tests` | Asserts that every example writes exactly its expected output |
+| `Patterns.Tests` | Asserts that every example writes exactly its expected output; unit tests per pattern cover the edge cases the examples do not show |
 
 The pages include the example code and the expected output from `Patterns.Examples` — there is one source for code, test and documentation.
 
@@ -32,9 +32,10 @@ The development server runs on http://localhost:8001.
 
 ## Adding a Pattern
 
-1. Add the folder `Patterns.Examples/<Pattern>` with `Structural.cs` and `RealWorld.cs` (one public static class each, with `Run(TextWriter)`), and the expected outputs `Structural.output.txt` and `RealWorld.output.txt`, derived by hand.
+1. Add the folder `Patterns.Examples/<Pattern>` with `Structural.cs` and `RealWorld.cs` (one public static class each, with `Run(TextWriter)`; the participants are internal nested types), and the expected outputs `Structural.output.txt` and `RealWorld.output.txt`, derived by hand.
 2. Register both examples in `ExampleCatalog`.
-3. Add the page `docs/patterns/<Pattern>.md` and its navigation entry in `mkdocs.yml`.
+3. Add `Patterns.Tests/<Pattern>Tests.cs` with unit tests for the edge cases the examples do not show.
+4. Add the page `docs/patterns/<Pattern>.md` and its navigation entry in `mkdocs.yml`.
 
 ## License
 

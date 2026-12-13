@@ -72,17 +72,17 @@ public static class RealWorld
     /// <summary>
     /// The 'Value': a case value with its start date; never modified
     /// </summary>
-    private sealed record CaseValue(string Field, decimal Value, DateTime Start);
+    internal sealed record CaseValue(string Field, decimal Value, DateTime Start);
 
     /// <summary>
     /// The case field definition: cancellation strategy, time behavior and validation
     /// </summary>
-    private sealed record CaseField(ICancellationStrategy Cancellation, bool Moment = false, decimal? Maximum = null);
+    internal sealed record CaseField(ICancellationStrategy Cancellation, bool Moment = false, decimal? Maximum = null);
 
     /// <summary>
     /// The 'ChangeSet': case values entered together, with user, reason and creation date
     /// </summary>
-    private sealed class CaseChange(int id, string userId, string reason, DateTime created,
+    internal sealed class CaseChange(int id, string userId, string reason, DateTime created,
         IReadOnlyList<CaseValue> values, CaseChange? cancellationOf = null)
     {
         public int Id { get; } = id;
@@ -90,6 +90,9 @@ public static class RealWorld
         public IReadOnlyList<CaseValue> Values { get; } = values;
         public CaseChange? CancellationOf { get; } = cancellationOf;
         public CaseChange? CancelledBy { get; private set; }
+
+        // compensating values take the position of the cancelled values, so later changes keep their effect
+        public DateTime Position => CancellationOf?.Created ?? Created;
 
         // the only update in the log: it marks the case change, never its values
         public void MarkCancelled(CaseChange cancellation) => CancelledBy = cancellation;
@@ -106,7 +109,7 @@ public static class RealWorld
     /// <summary>
     /// The 'CancellationStrategy': the compensating case value for a cancelled case value
     /// </summary>
-    private interface ICancellationStrategy
+    internal interface ICancellationStrategy
     {
         CaseValue Compensate(CaseValue cancelled, CaseValue? previous);
     }
@@ -114,7 +117,7 @@ public static class RealWorld
     /// <summary>
     /// A 'ConcreteStrategy': restore the value valid before the cancelled change
     /// </summary>
-    private sealed class RestorePrevious : ICancellationStrategy
+    internal sealed class RestorePrevious : ICancellationStrategy
     {
         public CaseValue Compensate(CaseValue cancelled, CaseValue? previous) =>
             cancelled with { Value = previous?.Value ?? 0m };
@@ -123,7 +126,7 @@ public static class RealWorld
     /// <summary>
     /// A 'ConcreteStrategy': offset the cancelled value
     /// </summary>
-    private sealed class Invert : ICancellationStrategy
+    internal sealed class Invert : ICancellationStrategy
     {
         public CaseValue Compensate(CaseValue cancelled, CaseValue? previous) =>
             cancelled with { Value = -cancelled.Value };
@@ -132,7 +135,7 @@ public static class RealWorld
     /// <summary>
     /// The 'ChangeLog': the only entry point for case values; the history is the sequence of case changes
     /// </summary>
-    private sealed class CaseChangeLog(IReadOnlyDictionary<string, CaseField> fields)
+    internal sealed class CaseChangeLog(IReadOnlyDictionary<string, CaseField> fields)
     {
         private readonly List<CaseChange> changes = [];
 
@@ -175,15 +178,17 @@ public static class RealWorld
             }
             return known
                 .Where(x => x.Value.Start <= periodStart)
-                .OrderBy(x => x.Change.Created)
+                .OrderBy(x => x.Change.Position)
+                .ThenBy(x => x.Change.Id)
                 .Select(x => x.Value.Value)
                 .LastOrDefault();
         }
 
         private CaseValue? Previous(CaseValue value, CaseChange change) =>
             Entries(value.Field)
-                .Where(x => x.Change.Created < change.Created && x.Value.Start <= value.Start)
-                .OrderBy(x => x.Change.Created)
+                .Where(x => x.Change.Position < change.Created && x.Value.Start <= value.Start)
+                .OrderBy(x => x.Change.Position)
+                .ThenBy(x => x.Change.Id)
                 .Select(x => x.Value)
                 .LastOrDefault();
 
