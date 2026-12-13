@@ -1,0 +1,2 @@
+Back pay field: April base 6,000.00 capped at 5,000.00, contribution 500.00, of which on the back pay 0.00; total January to April 1,940.00
+Origin-period recalculation: January to March contribution 500.00 instead of 480.00, back pay contribution 60.00, April contribution 500.00; total January to April 2,000.00

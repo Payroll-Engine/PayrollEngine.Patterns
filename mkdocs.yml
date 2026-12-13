@@ -105,3 +105,16 @@ nav:
     - Deterministic Core, Intelligent Edge: patterns/DeterministicCoreIntelligentEdge.md
   - Integration Patterns:
     - Global Value Scope: patterns/GlobalValueScope.md
+  - Anti-Patterns:
+    - Untyped EAV: antipatterns/UntypedEav.md
+    - Wide Effective-Dated Row: antipatterns/WideEffectiveDatedRow.md
+    - Delete as Undo: antipatterns/DeleteAsUndo.md
+    - Backpay Field: antipatterns/BackpayField.md
+    - Naive Period Sum: antipatterns/NaivePeriodSum.md
+    - Double Proration: antipatterns/DoubleProration.md
+    - Whitelist Selection: antipatterns/WhitelistSelection.md
+    - Late Validation: antipatterns/LateValidation.md
+    - Retro Switch-off as Workaround: antipatterns/RetroSwitchOff.md
+    - Context Stripping: antipatterns/ContextStripping.md
+    - Double Negation: antipatterns/DoubleNegation.md
+    - Model in the Calculation Path: antipatterns/ModelInCalculationPath.md

@@ -1,0 +1,2 @@
+Sign set twice, in the wage type and the collector: deduction -10, Deductions 10, net 110
+Sign set once, in the collector: deduction 10, Deductions -10, net 90

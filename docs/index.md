@@ -130,3 +130,33 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) | Governance | Proto-pattern |
 | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | Governance | Proto-pattern |
 | [Global Value Scope](patterns/GlobalValueScope.md) | Integration | Proto-pattern |
+
+## Anti-Patterns
+
+An anti-pattern is a recurring solution that looks reasonable and produces wrong results. Each anti-pattern page shows the mistake and its refactored solution side by side, in the same runnable code:
+
+| Section | Content |
+|:---|:---|
+| **Symptoms** | What shows in payslips, reports and runs |
+| **Causes** | The design decision that produces the symptoms |
+| **Consequences** | What the anti-pattern costs over time |
+| **Refactored Solution** | The pattern that removes the cause |
+| **Structural code** | Anti-pattern and refactored solution with abstract role names, runnable, with output |
+| **Real-world code** | Both in a payroll scenario, runnable, with output |
+| **Detection** | Tests, checks and reviews that find the anti-pattern |
+| **Related Patterns** | Patterns in this language and in established catalogs |
+
+| Anti-pattern | Symptom | Refactored solution |
+|:---|:---|:---|
+| [Untyped EAV](antipatterns/UntypedEav.md) | Silent conversion errors, values without valid time | [Addressable Value](patterns/AddressableValue.md) |
+| [Wide Effective-Dated Row](antipatterns/WideEffectiveDatedRow.md) | Independent changes overwrite each other's timelines | [Addressable Value](patterns/AddressableValue.md) |
+| [Delete as Undo](antipatterns/DeleteAsUndo.md) | Earlier payslips no longer reproducible | [Case Change](patterns/CaseChange.md) with a compensating cancellation |
+| [Backpay Field](antipatterns/BackpayField.md) | Contributions and tax attributed to the wrong period | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) |
+| [Naive Period Sum](antipatterns/NaivePeriodSum.md) | Year-to-date values double count corrections | [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) |
+| [Double Proration](antipatterns/DoubleProration.md) | The day ratio enters a partial period twice | [Temporal Value Semantics](patterns/TemporalValueSemantics.md), [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) |
+| [Whitelist Selection](antipatterns/WhitelistSelection.md) | Wage types silently missing in a run | Exception Blacklist (idiom) |
+| [Late Validation](antipatterns/LateValidation.md) | Missing results in the run, caused by input entered long before | [Validate at the Gate](patterns/ValidateAtTheGate.md) |
+| [Retro Switch-off as Workaround](antipatterns/RetroSwitchOff.md) | Pending retroactive changes are swallowed | Fix the cause, keep retro detection on |
+| [Context Stripping](antipatterns/ContextStripping.md) | A result silently reflects "now" instead of the requested knowledge state | [Evaluation Context Echo](patterns/EvaluationContextEcho.md) |
+| [Double Negation](antipatterns/DoubleNegation.md) | Net pay wrong by twice the deductions | [Constrained Accumulator](patterns/ConstrainedAccumulator.md) |
+| [Model in the Calculation Path](antipatterns/ModelInCalculationPath.md) | Results not reproducible, cost per payslip | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) |

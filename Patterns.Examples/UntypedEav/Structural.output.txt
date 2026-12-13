@@ -1,0 +1,4 @@
+Untyped: X = "12,5" stored, read as 125
+Untyped: Y = "abc" stored, read as 0
+Schema-governed: X = "12,5" rejected, X expects a decimal
+Schema-governed: X = 12.5 from 2026-01-01, read for 2025-12 as 0 and for 2026-02 as 12.5

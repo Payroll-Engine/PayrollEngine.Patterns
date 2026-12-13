@@ -1,0 +1,3 @@
+Paid on 2026-01-31: X 110
+Delete as undo: X as of 2026-01-31 replayed 100 instead of 110 paid; history entries 1
+Cancellation: X as of 2026-01-31 replayed 110, current 100; history entries 3

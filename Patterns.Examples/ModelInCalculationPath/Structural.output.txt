@@ -1,0 +1,2 @@
+Model in the calculation path: run 101, replay 99; model calls 2
+Deterministic core: run 100, replay 100; model calls 0

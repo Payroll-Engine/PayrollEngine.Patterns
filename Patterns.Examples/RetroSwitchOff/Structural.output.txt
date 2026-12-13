@@ -1,0 +1,3 @@
+Pending change: P1 +10
+Retro off: P3 settles 0, pending changes 0; P4 settles 0, the change is lost
+Retro on: P3 settles 10, pending changes 0

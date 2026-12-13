@@ -1,0 +1,3 @@
+Raise of 300.00 from February entered in April; April payrun: retro run of February fails, lookup missing
+Retro switched off in April: back pay 0.00, pending changes 0; May back pay 0.00, raise for February and March lost
+Cause fixed, retro kept on: April back pay 600.00

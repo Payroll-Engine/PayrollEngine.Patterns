@@ -1,0 +1,2 @@
+Wide row, March: A 2, B 1; rows 3, attribute values 6
+Value per attribute, March: A 2, B 2; values 4

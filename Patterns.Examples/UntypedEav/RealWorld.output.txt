@@ -1,0 +1,4 @@
+Attribute table: WeeklyHours "40h" read as 0, January BaseSalary 0.00
+Attribute table, July raise overwrites Salary: January recalculated 5,400.00
+Case fields: WeeklyHours "40h" rejected, WeeklyHours expects Decimal
+Case fields: January BaseSalary 5,000.00, July BaseSalary 5,400.00

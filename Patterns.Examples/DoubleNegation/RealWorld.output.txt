@@ -1,0 +1,2 @@
+Sign set twice: IncomeTax -1,000.00, SocialContribution -500.00, Deductions 1,500.00, NetSalary 6,500.00
+Sign set once: IncomeTax 1,000.00, SocialContribution 500.00, Deductions -1,500.00, NetSalary 3,500.00; difference 3,000.00, twice the deductions

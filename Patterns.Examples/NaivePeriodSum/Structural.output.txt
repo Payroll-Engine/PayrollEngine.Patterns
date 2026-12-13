@@ -1,0 +1,3 @@
+Stored results: P1 100, P1 120 (correction), P2 100
+Naive period sum: 320
+Latest per period: 220

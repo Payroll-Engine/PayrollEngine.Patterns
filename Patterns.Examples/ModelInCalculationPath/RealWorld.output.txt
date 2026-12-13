@@ -1,0 +1,2 @@
+Model classifies the allowance in the payrun: IncomeTax 1,040.00; audit replay 1,000.00; model calls 2
+Classification stored as a case value: IncomeTax 1,040.00; audit replay 1,040.00; model calls during calculation 0

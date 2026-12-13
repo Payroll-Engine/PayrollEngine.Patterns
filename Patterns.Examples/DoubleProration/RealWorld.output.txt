@@ -1,0 +1,2 @@
+Every value prorated: Salary 3,200.00 x level 0.4129 = 1,321.29
+Salary prorated once: 6,200.00 x 0.80 x 16/31 = 2,560.00

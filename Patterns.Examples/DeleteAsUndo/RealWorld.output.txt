@@ -1,0 +1,3 @@
+January paid: BaseSalary 50,000.00 (typo for 5,000.00)
+Typo deleted: January reproduced 5,000.00 instead of 50,000.00 paid; history entries 1
+Typo cancelled: January reproduced 50,000.00, recalculated 5,000.00, difference -45,000.00; history entries 3

@@ -1,0 +1,3 @@
+Stored without validation: X = -5 on 2026-01-05
+Run 2026-03: result missing, issue "X must not be negative" found 85 days after entry
+Validated at the gate: X = -5 on 2026-01-05 rejected, X must not be negative

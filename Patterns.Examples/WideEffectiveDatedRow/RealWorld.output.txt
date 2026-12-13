@@ -1,0 +1,2 @@
+Wide employee row, April: Salary 5,400.00, Department Finance; rows 3, attribute values 6
+Case value per field, April: Salary 5,400.00, Department Sales; values 4

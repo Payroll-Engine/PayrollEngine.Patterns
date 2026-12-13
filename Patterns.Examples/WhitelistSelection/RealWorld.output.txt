@@ -1,0 +1,2 @@
+Included cluster set Payslip: wage types 1000, 6000, 9000; NetSalary 4,500.00
+Excluded cluster set Statistic: wage types 1000, 6000, 6100, 9000; NetSalary 4,250.00
