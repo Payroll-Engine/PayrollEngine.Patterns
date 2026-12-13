@@ -30,6 +30,8 @@ mkdocs-serve.cmd
 
 The development server runs on http://localhost:8001.
 
+The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the site and publishes it. It runs on manual trigger only and requires the Pages source *GitHub Actions* in the repository settings.
+
 ## Adding a Pattern
 
 1. Add the folder `Patterns.Examples/<Pattern>` with `Structural.cs` and `RealWorld.cs` (one public static class each, with `Run(TextWriter)`; the participants are internal nested types), and the expected outputs `Structural.output.txt` and `RealWorld.output.txt`, derived by hand.

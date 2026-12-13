@@ -1,0 +1,2 @@
+Without slots: X = b (addresses 1)
+With slots: X[s1] = a, X[s2] = b (addresses 2)

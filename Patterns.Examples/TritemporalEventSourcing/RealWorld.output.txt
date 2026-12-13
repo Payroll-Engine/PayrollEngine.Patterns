@@ -1,0 +1,5 @@
+Current September (evaluation 2026-09-15): 5,500.00 x 12.00% = 660.00
+April payslip as calculated (evaluation 2026-04-30): 5,000.00 x 10.00% = 500.00
+April as known today (evaluation 2026-09-15): 5,500.00 x 10.00% = 550.00, retro correction 50.00
+September as predicted in February (evaluation 2026-02-28): 5,000.00 x 10.00% = 500.00
+Forecast December (evaluation 2026-12-31): 6,000.00 x 12.00% = 720.00

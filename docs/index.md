@@ -91,11 +91,16 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 |:---|:---|:---|
 | [Addressable Value](patterns/AddressableValue.md) | Data Foundation | Proto-pattern |
 | [Case Change](patterns/CaseChange.md) | Data Foundation | Proto-pattern |
+| [Supplement, Never Edit](patterns/SupplementNeverEdit.md) | Data Foundation | Proto-pattern |
+| [Tritemporal Event Sourcing](patterns/TritemporalEventSourcing.md) | Temporal | Proto-pattern |
 | [Evaluation Point](patterns/EvaluationPoint.md) | Temporal | Proto-pattern |
 | [Applicability vs. Knowledge](patterns/ApplicabilityVsKnowledge.md) | Temporal | Proto-pattern |
 | [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) | Temporal | Proto-pattern |
 | [Temporal Value Semantics](patterns/TemporalValueSemantics.md) | Temporal | Proto-pattern |
 | [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) | Temporal | Proto-pattern |
+| [Self-Expiring Value](patterns/SelfExpiringValue.md) | Temporal | Proto-pattern |
 | [Direct Target-Period Computation](patterns/DirectTargetPeriodComputation.md) | Temporal | Proto-pattern |
 | [Evaluation Context Echo](patterns/EvaluationContextEcho.md) | Temporal | Proto-pattern |
+| [Cancellation Strategy](patterns/CancellationStrategy.md) | Correction | Proto-pattern |
+| [Case Slot](patterns/CaseSlot.md) | Data Entry | Proto-pattern |
 | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | Governance | Proto-pattern |

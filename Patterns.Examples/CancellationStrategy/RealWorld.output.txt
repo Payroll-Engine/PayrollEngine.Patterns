@@ -1,0 +1,5 @@
+Cancelled change set 2026-03-10: entered for the wrong employee
+Salary (Period, Previous): compensating 5,000.00, March 5,000.00
+Bonus (Moment, Invert): compensating -1,000.00, March 500.00
+AdvancePayment (Period, Reset): compensating 0.00, March 0.00
+AdvancePayment with Previous: compensating 300.00, March 300.00 (settled January advance revived)

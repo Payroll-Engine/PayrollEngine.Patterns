@@ -1,0 +1,6 @@
+Current [period 2026-06, evaluation 2026-06-30]: 110
+Audit [period 2026-03, evaluation 2026-03-31]: 100
+Retro [period 2026-03, evaluation 2026-06-30]: 110
+Correction: 10
+Forecast [period 2026-09, evaluation 2026-09-30]: 130
+Rejected event: recording time 2026-04-10 not unique

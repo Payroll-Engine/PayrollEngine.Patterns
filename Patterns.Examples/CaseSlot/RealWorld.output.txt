@@ -1,0 +1,3 @@
+Without slots: ChildBirthDate = 2024-01-20; eligible children 1, allowance 200.00
+With slots: ChildBirthDate[Anna] = 2008-03-10, ChildBirthDate[Ben] = 2019-06-02, ChildBirthDate[Clara] = 2024-01-20
+Eligible children in 2026-04: 2 (Anna turned 18 on 2026-03-10), allowance 400.00

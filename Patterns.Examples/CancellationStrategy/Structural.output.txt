@@ -1,0 +1,6 @@
+X (latest) Previous: compensating 10, value 10
+X (latest) Reset: compensating 0, value 0
+X (latest) Keep: compensating 15, value 15
+M (sum) Invert: compensating -15, value 10
+Mismatch X (latest) Invert: compensating -15, value -15
+Mismatch M (sum) Previous: compensating 10, value 35

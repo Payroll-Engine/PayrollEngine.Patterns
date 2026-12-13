@@ -15,8 +15,12 @@ public static class ExampleCatalog
             ["AddressableValue.RealWorld"] = AddressableValue.RealWorld.Run,
             ["ApplicabilityVsKnowledge.Structural"] = ApplicabilityVsKnowledge.Structural.Run,
             ["ApplicabilityVsKnowledge.RealWorld"] = ApplicabilityVsKnowledge.RealWorld.Run,
+            ["CancellationStrategy.Structural"] = CancellationStrategy.Structural.Run,
+            ["CancellationStrategy.RealWorld"] = CancellationStrategy.RealWorld.Run,
             ["CaseChange.Structural"] = CaseChange.Structural.Run,
             ["CaseChange.RealWorld"] = CaseChange.RealWorld.Run,
+            ["CaseSlot.Structural"] = CaseSlot.Structural.Run,
+            ["CaseSlot.RealWorld"] = CaseSlot.RealWorld.Run,
             ["DeterministicCoreIntelligentEdge.Structural"] = DeterministicCoreIntelligentEdge.Structural.Run,
             ["DeterministicCoreIntelligentEdge.RealWorld"] = DeterministicCoreIntelligentEdge.RealWorld.Run,
             ["DirectTargetPeriodComputation.Structural"] = DirectTargetPeriodComputation.Structural.Run,
@@ -27,9 +31,15 @@ public static class ExampleCatalog
             ["EvaluationPoint.RealWorld"] = EvaluationPoint.RealWorld.Run,
             ["SegmentPreservingArithmetic.Structural"] = SegmentPreservingArithmetic.Structural.Run,
             ["SegmentPreservingArithmetic.RealWorld"] = SegmentPreservingArithmetic.RealWorld.Run,
+            ["SelfExpiringValue.Structural"] = SelfExpiringValue.Structural.Run,
+            ["SelfExpiringValue.RealWorld"] = SelfExpiringValue.RealWorld.Run,
             ["SteppedVsContinuousValidity.Structural"] = SteppedVsContinuousValidity.Structural.Run,
             ["SteppedVsContinuousValidity.RealWorld"] = SteppedVsContinuousValidity.RealWorld.Run,
+            ["SupplementNeverEdit.Structural"] = SupplementNeverEdit.Structural.Run,
+            ["SupplementNeverEdit.RealWorld"] = SupplementNeverEdit.RealWorld.Run,
             ["TemporalValueSemantics.Structural"] = TemporalValueSemantics.Structural.Run,
-            ["TemporalValueSemantics.RealWorld"] = TemporalValueSemantics.RealWorld.Run
+            ["TemporalValueSemantics.RealWorld"] = TemporalValueSemantics.RealWorld.Run,
+            ["TritemporalEventSourcing.Structural"] = TritemporalEventSourcing.Structural.Run,
+            ["TritemporalEventSourcing.RealWorld"] = TritemporalEventSourcing.RealWorld.Run
         };
 }

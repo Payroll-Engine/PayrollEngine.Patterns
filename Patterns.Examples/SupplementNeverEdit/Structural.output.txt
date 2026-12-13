@@ -1,0 +1,2 @@
+Editing store: day 5 = 0, day 15 = 120, entries 1
+Supplementing store: day 5 = 100, day 15 = 120, day 15 as known on day 11 = 100, entries 2

@@ -57,13 +57,20 @@ nav:
   - Data Foundation Patterns:
     - Addressable Value: patterns/AddressableValue.md
     - Case Change: patterns/CaseChange.md
+    - Supplement, Never Edit: patterns/SupplementNeverEdit.md
   - Temporal Patterns:
+    - Tritemporal Event Sourcing: patterns/TritemporalEventSourcing.md
     - Evaluation Point: patterns/EvaluationPoint.md
     - Applicability vs. Knowledge: patterns/ApplicabilityVsKnowledge.md
     - Stepped vs. Continuous Validity: patterns/SteppedVsContinuousValidity.md
     - Temporal Value Semantics: patterns/TemporalValueSemantics.md
     - Segment-Preserving Arithmetic: patterns/SegmentPreservingArithmetic.md
+    - Self-Expiring Value: patterns/SelfExpiringValue.md
     - Direct Target-Period Computation: patterns/DirectTargetPeriodComputation.md
     - Evaluation Context Echo: patterns/EvaluationContextEcho.md
+  - Correction Patterns:
+    - Cancellation Strategy: patterns/CancellationStrategy.md
+  - Data Entry Patterns:
+    - Case Slot: patterns/CaseSlot.md
   - Governance Patterns:
     - Deterministic Core, Intelligent Edge: patterns/DeterministicCoreIntelligentEdge.md
