@@ -4,6 +4,12 @@ A pattern language for **regulated periodic calculation**: applying effective-da
 
 The language complements the general catalogs — the Gang of Four, Fowler's *Patterns of Enterprise Application Architecture* and his temporal and accounting patterns — with the forces specific to this domain: rules that change by effective date, corrections that reach back into closed periods, values that change in the middle of a period, and calculations that must be repeated under an earlier or a later knowledge state.
 
+## Why a Pattern Language
+
+- **A shared vocabulary.** Payroll consultants, developers and auditors describe the same problems in different words. A pattern gives a recurring problem and its solution a name — [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md), [Evaluation Point](patterns/EvaluationPoint.md), [Single Proration](patterns/SingleProration.md) — so that a design discussion, a review or a specification can refer to it in one term instead of a paragraph.
+- **The Payroll Engine concepts, described and placed.** Case values and case changes, the evaluation date, layered regulations, collectors, retro runs: each concept of the Payroll Engine appears as a pattern with its problem, its forces and its consequences, and the *Known Uses* section of each page links the concept in the Payroll Engine documentation. The map shows how the concepts depend on each other.
+- **Applicable to your own solution.** The patterns describe the domain, not a product. The examples are plain C# without dependencies, and each pattern can be applied to any system that calculates periodic, regulated results. The anti-patterns serve as a checklist for reviewing an existing system.
+
 ## Pattern Map
 
 ```mermaid
