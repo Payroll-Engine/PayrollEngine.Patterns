@@ -1,0 +1,3 @@
+Execution order: 1000 BaseSalary, 1100 Overtime, 5000 GrossSalary, 5100 IncomeTax, 6500 NetSalary
+Results: BaseSalary 5,000.00, Overtime 400.00, GrossSalary 5,400.00, IncomeTax 1,080.00, NetSalary 4,320.00
+Bonus 1200 on 10% of GrossSalary: rejected, wage type 1200 reads 5000, which runs later

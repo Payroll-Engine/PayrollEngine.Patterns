@@ -1,0 +1,4 @@
+Capped accumulator: 60 + 50, cap 100 = 100
+Cap on each contribution: 60 + 50 = 110
+Floored accumulator: 20, floor 30 = 30
+Negated accumulator: 10 + 5 = -15; contributions negated as well: 15

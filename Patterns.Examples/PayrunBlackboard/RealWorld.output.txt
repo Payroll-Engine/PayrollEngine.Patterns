@@ -1,0 +1,4 @@
+lena.roth: category Exempt, SocialContribution 0.00, EmployerContribution 150.00
+anna.meyer: category Regular, SocialContribution 500.00, EmployerContribution 500.00
+Payrun result TotalEmployerCost: 6,150.00; wage type results stored: 4, runtime values stored: 0
+One runtime for all employees: anna.meyer: category Exempt, SocialContribution 0.00, EmployerContribution 1,500.00

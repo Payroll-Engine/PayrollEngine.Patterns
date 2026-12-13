@@ -1,0 +1,4 @@
+e1: consumer 1
+e2: consumer 0
+Run board: subjects 2, flagged 1; stored results 2
+One subject board for all subjects: e2 consumer 1

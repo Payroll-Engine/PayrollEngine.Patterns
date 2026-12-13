@@ -1,0 +1,4 @@
+ProrationFactor: 16/31 calendar days
+BaseSalary 2,400.00, MealAllowance 160.00, PensionContribution 120.00
+PensionContribution prorated again: 61.94
+MealAllowance with its own working-day factor 12/22: 169.09 instead of 160.00

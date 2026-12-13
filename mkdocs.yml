@@ -74,6 +74,12 @@ nav:
     - Stub Wage Type: patterns/StubWageType.md
     - Regulation Share: patterns/RegulationShare.md
     - Scope Ladder: patterns/ScopeLadder.md
+  - Calculation Patterns:
+    - Ordinal Pipeline: patterns/OrdinalPipeline.md
+    - Constrained Accumulator: patterns/ConstrainedAccumulator.md
+    - Period Guard: patterns/PeriodGuard.md
+    - Single Proration: patterns/SingleProration.md
+    - Payrun Blackboard: patterns/PayrunBlackboard.md
   - Correction Patterns:
     - Origin-Period Recalculation: patterns/OriginPeriodRecalculation.md
     - Difference Settlement: patterns/DifferenceSettlement.md

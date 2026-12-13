@@ -106,6 +106,11 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Stub Wage Type](patterns/StubWageType.md) | Structural | Proto-pattern |
 | [Regulation Share](patterns/RegulationShare.md) | Structural | Proto-pattern |
 | [Scope Ladder](patterns/ScopeLadder.md) | Structural | Proto-pattern |
+| [Ordinal Pipeline](patterns/OrdinalPipeline.md) | Calculation | Proto-pattern |
+| [Constrained Accumulator](patterns/ConstrainedAccumulator.md) | Calculation | Proto-pattern |
+| [Period Guard](patterns/PeriodGuard.md) | Calculation | Proto-pattern |
+| [Single Proration](patterns/SingleProration.md) | Calculation | Proto-pattern |
+| [Payrun Blackboard](patterns/PayrunBlackboard.md) | Calculation | Proto-pattern |
 | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | Correction | Proto-pattern |
 | [Difference Settlement](patterns/DifferenceSettlement.md) | Correction | Proto-pattern |
 | [Cancellation Strategy](patterns/CancellationStrategy.md) | Correction | Proto-pattern |

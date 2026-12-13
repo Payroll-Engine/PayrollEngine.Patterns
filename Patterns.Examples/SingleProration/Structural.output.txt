@@ -1,0 +1,4 @@
+Factor 15/30
+Single proration: A 50, B 5, C 10
+B prorated again: 2.5
+C prorated with its own factor 11/20: 11 instead of 10

@@ -1,0 +1,4 @@
+Full-time: GrossIncome 5,700.00, SocialBase 5,000.00 (capped from 5,700.00), SocialContribution 500.00, Deductions -1,640.00, NetSalary 4,060.00
+Part-time: GrossIncome 800.00, SocialBase 1,000.00 (floored from 800.00), SocialContribution 100.00, Deductions -260.00, NetSalary 540.00
+Ceiling on each wage type instead: SocialBase 5,700.00, SocialContribution 570.00
+Deduction wage types negated as well: Deductions 1,640.00, NetSalary 7,340.00
