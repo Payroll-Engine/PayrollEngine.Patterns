@@ -111,7 +111,7 @@ graph LR
 | Marking | Meaning |
 |:---|:---|
 | Green, bold border | Novel — not covered by existing catalogs |
-| Amber | Established in payroll systems, described in its payroll form |
+| Amber | Payroll-specific — a solution from payroll practice, described in its payroll form |
 | Blue, dashed border | Payroll application of a classic pattern |
 
 Select a pattern on the map to open its page. The navigation marks each pattern with the same color.
@@ -180,11 +180,11 @@ How a regulation is composed: layers, rules separated from data, extension point
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
-| [Layered Regulation](patterns/LayeredRegulation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
-| [Rules/Data Separation](patterns/RulesDataSeparation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Layered Regulation](patterns/LayeredRegulation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Rules/Data Separation](patterns/RulesDataSeparation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Stub Wage Type](patterns/StubWageType.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 | [Regulation Share](patterns/RegulationShare.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
-| [Scope Ladder](patterns/ScopeLadder.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Scope Ladder](patterns/ScopeLadder.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 
 ### Calculation
 
@@ -192,10 +192,10 @@ How a payrun calculates a period: ordered steps, accumulators, preconditions, pr
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
-| [Ordinal Pipeline](patterns/OrdinalPipeline.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
-| [Constrained Accumulator](patterns/ConstrainedAccumulator.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Ordinal Pipeline](patterns/OrdinalPipeline.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Constrained Accumulator](patterns/ConstrainedAccumulator.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Period Guard](patterns/PeriodGuard.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
-| [Single Proration](patterns/SingleProration.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Single Proration](patterns/SingleProration.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Payrun Blackboard](patterns/PayrunBlackboard.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 
 ### Correction
@@ -204,12 +204,12 @@ How earlier periods are corrected: recalculation in the origin period, settlemen
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
-| [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
-| [Difference Settlement](patterns/DifferenceSettlement.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
-| [Cancellation Strategy](patterns/CancellationStrategy.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Difference Settlement](patterns/DifferenceSettlement.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Cancellation Strategy](patterns/CancellationStrategy.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Baseline Preservation](patterns/BaselinePreservation.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
-| [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
-| [Retro Boundary Guard](patterns/RetroBoundaryGuard.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Retro Boundary Guard](patterns/RetroBoundaryGuard.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 
 ### Data Entry
 
@@ -220,7 +220,7 @@ How data enters the system: forms derived from the regulation, conditional field
 | [Regulation-Driven Form](patterns/RegulationDrivenForm.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 | [Progressive Availability](patterns/ProgressiveAvailability.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 | [Validate at the Gate](patterns/ValidateAtTheGate.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
-| [Case Slot](patterns/CaseSlot.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Case Slot](patterns/CaseSlot.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Derived Default](patterns/DerivedDefault.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 
 ### Simulation and Audit
@@ -238,9 +238,9 @@ How calculations are tested: pinned times, independent expected values, and runs
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
-| [Time-Pinned Test](patterns/TimePinnedTest.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Time-Pinned Test](patterns/TimePinnedTest.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [External Oracle](patterns/ExternalOracle.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
-| [Double-Run Regression](patterns/DoubleRunRegression.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Double-Run Regression](patterns/DoubleRunRegression.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 
 ### Governance
 
@@ -257,7 +257,7 @@ How payrolls work together: values shared across the payrolls of one employee.
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
-| [Global Value Scope](patterns/GlobalValueScope.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Global Value Scope](patterns/GlobalValueScope.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 
 ## Anti-Patterns
 

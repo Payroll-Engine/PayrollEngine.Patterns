@@ -2,7 +2,10 @@ site_name: Payroll Patterns
 site_description: >
   A pattern language for regulated periodic calculation — with payroll as its primary domain.
 site_author: Jani Giannoudis
-copyright: "&copy; Payroll Engine &mdash; MIT License"
+copyright: >
+  &copy; 2026 Software Consulting Giannoudis &mdash;
+  text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
+  code <a href="https://opensource.org/license/mit">MIT</a>
 
 docs_dir: docs
 site_dir: site
@@ -46,7 +49,7 @@ markdown_extensions:
 extra:
   status:
     novel: Novel — not covered by existing catalogs
-    payroll: Established in payroll systems, described in its payroll form
+    payroll: Payroll-specific — a solution from payroll practice, described in its payroll form
     classic: Payroll application of a classic pattern
 
 extra_css:

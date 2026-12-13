@@ -41,4 +41,7 @@ The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the 
 
 ## License
 
-[MIT](LICENSE)
+| Content | License |
+|:---|:---|
+| Code — `Patterns.Examples`, `Patterns.Runner`, `Patterns.Tests`, including the example code shown on the pages | [MIT](LICENSE) |
+| Text — the pages in `docs`, including diagrams, except the logo | [CC BY 4.0](LICENSE-docs) |
