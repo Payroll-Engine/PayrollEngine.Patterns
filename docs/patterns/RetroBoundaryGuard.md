@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Retro Boundary Guard
 
 *Also known as:* Retro Limit · *Category:* Correction · *Maturity:* Proto-pattern

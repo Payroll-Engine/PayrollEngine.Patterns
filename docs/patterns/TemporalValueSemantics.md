@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Temporal Value Semantics
 
 *Also known as:* Time Type · *Category:* Temporal · *Maturity:* Proto-pattern

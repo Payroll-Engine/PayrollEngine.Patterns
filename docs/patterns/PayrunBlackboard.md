@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Payrun Blackboard
 
 *Also known as:* Runtime Values · *Category:* Calculation · *Maturity:* Proto-pattern

@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Named Scenario
 
 *Also known as:* Forecast Scenario, What-If Overlay · *Category:* Simulation and Audit · *Maturity:* Proto-pattern

@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Double-Run Regression
 
 *Also known as:* Rerun Test · *Category:* Verification · *Maturity:* Proto-pattern

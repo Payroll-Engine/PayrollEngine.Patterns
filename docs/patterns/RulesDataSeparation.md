@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Rules/Data Separation
 
 *Also known as:* Data Regulation, Policy/Parameter Separation · *Category:* Structural · *Maturity:* Proto-pattern

@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Applicability vs. Knowledge
 
 *Also known as:* Chargeable Event Separation · *Category:* Temporal · *Maturity:* Proto-pattern

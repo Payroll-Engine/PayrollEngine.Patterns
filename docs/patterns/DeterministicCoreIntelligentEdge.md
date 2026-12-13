@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Deterministic Core, Intelligent Edge
 
 *Also known as:* Zero Token Architecture · *Category:* Governance · *Maturity:* Proto-pattern

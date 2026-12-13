@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Constrained Accumulator
 
 *Also known as:* Capped Collector · *Category:* Calculation · *Maturity:* Proto-pattern

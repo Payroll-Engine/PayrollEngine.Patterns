@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Layered Regulation
 
 *Also known as:* Regulation Inheritance, Payroll Layers · *Category:* Structural · *Maturity:* Proto-pattern

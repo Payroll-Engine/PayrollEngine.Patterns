@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Latest-per-Period Aggregation
 
 *Also known as:* Consolidated Results · *Category:* Correction · *Maturity:* Proto-pattern

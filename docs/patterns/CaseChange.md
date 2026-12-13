@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Case Change
 
 *Also known as:* Change Set, Business Transaction Record · *Category:* Data Foundation · *Maturity:* Proto-pattern

@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Time-Pinned Test
 
 *Also known as:* Clock-Free Test · *Category:* Verification · *Maturity:* Proto-pattern

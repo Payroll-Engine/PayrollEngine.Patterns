@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Stepped vs. Continuous Validity
 
 *Also known as:* Dual Valid Time · *Category:* Temporal · *Maturity:* Proto-pattern

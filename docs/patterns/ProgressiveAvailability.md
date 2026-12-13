@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Progressive Availability
 
 *Also known as:* Conditional Case · *Category:* Data Entry · *Maturity:* Proto-pattern

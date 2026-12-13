@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Validate at the Gate
 
 *Also known as:* Entry Validation · *Category:* Data Entry · *Maturity:* Proto-pattern

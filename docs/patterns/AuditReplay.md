@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Audit Replay
 
 *Also known as:* Payslip Reproduction, As-Of Rerun · *Category:* Simulation and Audit · *Maturity:* Proto-pattern

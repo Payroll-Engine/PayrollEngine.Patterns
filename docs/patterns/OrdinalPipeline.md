@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Ordinal Pipeline
 
 *Also known as:* Wage Type Numbering, Calculation Order by Number · *Category:* Calculation · *Maturity:* Proto-pattern

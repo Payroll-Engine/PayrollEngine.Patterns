@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Evaluation Context Echo
 
 *Also known as:* Propagation Discipline · *Category:* Temporal · *Maturity:* Proto-pattern

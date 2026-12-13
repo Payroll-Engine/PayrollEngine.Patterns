@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Single Proration
 
 *Also known as:* Pro-Rata Factor · *Category:* Calculation · *Maturity:* Proto-pattern

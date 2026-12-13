@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Regulation-Driven Form
 
 *Also known as:* Composed Entry Form · *Category:* Data Entry · *Maturity:* Proto-pattern

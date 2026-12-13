@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Origin-Period Recalculation
 
 *Also known as:* Retroactive Recalculation · *Category:* Correction · *Maturity:* Proto-pattern

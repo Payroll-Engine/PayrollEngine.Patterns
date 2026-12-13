@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Derived Default
 
 *Also known as:* Smart Default, Case Build · *Category:* Data Entry · *Maturity:* Proto-pattern

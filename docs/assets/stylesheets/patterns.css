@@ -64,31 +64,52 @@
 /* ── Navigation: pattern categories ──────────────────────────── */
 
 @media screen and (min-width: 76.25em) {
-  .md-nav--primary .md-nav__item--section {
-    margin-top: 1.1em;
+  .md-nav--primary .md-nav__link {
+    margin-top: 0.9em;
   }
 
-  .md-nav--primary .md-nav__item--section + .md-nav__item--section {
-    padding-top: 0.9em;
-    border-top: 1px solid var(--md-default-fg-color--lightest);
-  }
-
-  .md-nav--primary .md-nav__item--section > .md-nav__link {
-    margin-bottom: 0.3em;
-    color: var(--md-default-fg-color);
-    font-size: 0.62rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .md-nav--primary .md-nav__item--section > .md-nav > .md-nav__list {
+  .md-nav--primary .md-nav__item--nested > .md-nav > .md-nav__list {
     margin-left: 0.15rem;
     padding-left: 0.5rem;
     border-left: 2px solid var(--md-primary-fg-color);
   }
 }
 
+/* ── Navigation: pattern marking, same colors as the pattern map ── */
+
+.md-nav__link .md-status--novel,
+.md-nav__link .md-status--payroll,
+.md-nav__link .md-status--classic {
+  flex-shrink: 0;
+  order: -1;
+  margin: 0 0.5em 0 0;
+}
+
+.md-status--novel::after,
+.md-status--payroll::after,
+.md-status--classic::after {
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  vertical-align: middle;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+.md-status--novel::after,
+.md-status--novel:hover::after {
+  background-color: #48bb78;
+}
+
+.md-status--payroll::after,
+.md-status--payroll:hover::after {
+  background-color: #f6ad55;
+}
+
+.md-status--classic::after,
+.md-status--classic:hover::after {
+  background-color: #63b3ed;
+}
 /* lines and arrow heads must stay visible on the dark background */
 .pe-diagram svg .flowchart-link,
 .pe-diagram svg .relation {

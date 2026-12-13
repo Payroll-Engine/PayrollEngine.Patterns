@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Tritemporal Event Sourcing
 
 *Also known as:* Time Cube · *Category:* Temporal · *Maturity:* Proto-pattern

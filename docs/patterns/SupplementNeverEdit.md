@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Supplement, Never Edit
 
 *Also known as:* Immutable Record, Append-Only Correction · *Category:* Data Foundation · *Maturity:* Proto-pattern

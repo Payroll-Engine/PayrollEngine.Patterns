@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Scope Ladder
 
 *Also known as:* Case Type Levels · *Category:* Structural · *Maturity:* Proto-pattern

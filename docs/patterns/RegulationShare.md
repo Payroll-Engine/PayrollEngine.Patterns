@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Regulation Share
 
 *Also known as:* Shared Regulation · *Category:* Structural · *Maturity:* Proto-pattern

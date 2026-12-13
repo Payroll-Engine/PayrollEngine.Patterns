@@ -108,7 +108,7 @@ graph LR
 | Amber | Established in payroll systems, described in its payroll form |
 | Blue, dashed border | Payroll application of a classic pattern |
 
-Select a pattern on the map to open its page.
+Select a pattern on the map to open its page. The navigation marks each pattern with the same color.
 
 The language rests on a data foundation — the single value, not the record, is the unit of storage (Addressable Value), and every value enters the system through a change set that carries its history (Case Change) — and has three roots: **time** (Tritemporal Event Sourcing), **composition** (Layered Regulation) and **pipeline** (Ordinal Pipeline).
 

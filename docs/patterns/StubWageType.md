@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Stub Wage Type
 
 *Also known as:* Provider Stub, Wage Type Hook · *Category:* Structural · *Maturity:* Proto-pattern

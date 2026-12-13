@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Evidence-Backed Parameter
 
 *Also known as:* Source-Traced Value · *Category:* Governance · *Maturity:* Proto-pattern

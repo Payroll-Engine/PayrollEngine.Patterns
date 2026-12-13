@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Direct Target-Period Computation
 
 *Also known as:* Forecast without Replay · *Category:* Temporal · *Maturity:* Proto-pattern

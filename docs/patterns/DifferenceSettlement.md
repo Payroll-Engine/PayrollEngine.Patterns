@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Difference Settlement
 
 *Also known as:* Retro Delta · *Category:* Correction · *Maturity:* Proto-pattern

@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Period Guard
 
 *Also known as:* Payrun Start Check · *Category:* Calculation · *Maturity:* Proto-pattern

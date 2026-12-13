@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # External Oracle
 
 *Also known as:* Independent Expected Value · *Category:* Verification · *Maturity:* Proto-pattern

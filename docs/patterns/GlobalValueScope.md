@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Global Value Scope
 
 *Also known as:* Shared Employee Value · *Category:* Integration · *Maturity:* Proto-pattern

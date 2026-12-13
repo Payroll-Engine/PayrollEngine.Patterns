@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Segment-Preserving Arithmetic
 
 *Also known as:* Time-Split Operators · *Category:* Temporal · *Maturity:* Proto-pattern

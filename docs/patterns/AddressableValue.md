@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Addressable Value
 
 *Also known as:* Field-Level Fact, Schema-Governed EAV · *Category:* Data Foundation · *Maturity:* Proto-pattern

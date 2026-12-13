@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Baseline Preservation
 
 *Also known as:* Store Empty Results · *Category:* Correction · *Maturity:* Proto-pattern

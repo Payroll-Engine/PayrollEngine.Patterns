@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Cancellation Strategy
 
 *Also known as:* Cancellation Mode · *Category:* Correction · *Maturity:* Proto-pattern

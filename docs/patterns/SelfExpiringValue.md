@@ -1,3 +1,7 @@
+---
+status: classic
+---
+
 # Self-Expiring Value
 
 *Also known as:* End-Dated Value · *Category:* Temporal · *Maturity:* Proto-pattern

@@ -18,7 +18,6 @@ theme:
     text: DM Sans
     code: JetBrains Mono
   features:
-    - navigation.sections
     - navigation.top
     - navigation.footer
     - search.highlight
@@ -43,6 +42,12 @@ markdown_extensions:
         - name: mermaid
           class: pe-diagram
           format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra:
+  status:
+    novel: Novel — not covered by existing catalogs
+    payroll: Established in payroll systems, described in its payroll form
+    classic: Payroll application of a classic pattern
 
 extra_css:
   - assets/stylesheets/patterns.css

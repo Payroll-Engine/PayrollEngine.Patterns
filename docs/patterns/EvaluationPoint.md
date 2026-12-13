@@ -1,3 +1,7 @@
+---
+status: novel
+---
+
 # Evaluation Point
 
 *Also known as:* Observation as Input · *Category:* Temporal · *Maturity:* Proto-pattern

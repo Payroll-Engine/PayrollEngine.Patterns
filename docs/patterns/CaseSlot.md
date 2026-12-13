@@ -1,3 +1,7 @@
+---
+status: payroll
+---
+
 # Case Slot
 
 *Also known as:* Named Instance · *Category:* Data Entry · *Maturity:* Proto-pattern
