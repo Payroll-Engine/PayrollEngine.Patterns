@@ -1,0 +1,92 @@
+# Payroll Patterns
+
+A pattern language for **regulated periodic calculation**: applying effective-dated rules to effective-dated facts, period by period, with results that must be reproducible to the cent. Payroll is the primary domain; insurance premium rating, pension administration and utility billing face the same forces.
+
+The language complements the general catalogs — the Gang of Four, Fowler's *Patterns of Enterprise Application Architecture* and his temporal and accounting patterns — with the forces specific to this domain: rules that change by effective date, corrections that reach back into closed periods, values that change in the middle of a period, and calculations that must be repeated under an earlier or a later knowledge state.
+
+## Pattern Map
+
+```mermaid
+graph LR
+  AV["Addressable Value"]
+  CC["Case Change"]
+  TES["Tritemporal Event Sourcing"]
+  AV --> TES
+  CC --> TES
+  SNE["Supplement, Never Edit"] --> CC
+  AV --> CC
+  CC --> CS["Cancellation Strategy"]
+  AV --> SLOT["Case Slot"]
+  TES --> EP["Evaluation Point"]
+  TES --> SCV["Stepped vs. Continuous Validity"]
+  TES --> TVS["Temporal Value Semantics"]
+  EP --> AVK["Applicability vs. Knowledge"]
+  EP --> OPR["Origin-Period Recalculation"]
+  EP --> NS["Named Scenario"]
+  EP --> AR["Audit Replay"]
+  EP --> ECE["Evaluation Context Echo"]
+  NS --> DTP["Direct Target-Period Computation"]
+  OPR --> DS["Difference Settlement"]
+  OPR --> BP["Baseline Preservation"]
+  OPR --> LPA["Latest-per-Period Aggregation"]
+  TVS --> SPA["Segment-Preserving Arithmetic"]
+  TVS --> SP["Single Proration"]
+  SCV --> RDS["Rules/Data Separation"]
+  RDS --> EBP["Evidence-Backed Parameter"]
+  LR["Layered Regulation"] --> STUB["Stub Wage Type"]
+  LR --> RDF["Regulation-Driven Form"]
+  LR --> RDS
+  OP["Ordinal Pipeline"] --> CA["Constrained Accumulator"]
+  OP --> PG["Period Guard"]
+  DCIE["Deterministic Core, Intelligent Edge"] --> ECE
+
+  classDef novel fill:#d9f2e1,stroke:#2f855a,stroke-width:3px,color:#1a202c
+  classDef payroll fill:#fdf0d5,stroke:#b7791f,stroke-width:1px,color:#1a202c
+  classDef classic fill:#e2ecf8,stroke:#2b6cb0,stroke-width:1px,stroke-dasharray:4 3,color:#1a202c
+
+  class AV,TES,EP,SCV,TVS,AVK,ECE,DTP,SPA,DCIE novel
+  class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS payroll
+  class CC,SNE,NS,AR,BP,STUB,RDF,PG,EBP classic
+```
+
+| Marking | Meaning |
+|:---|:---|
+| Green, bold border | Novel — not covered by existing catalogs |
+| Amber | Established in payroll systems, described in its payroll form |
+| Blue, dashed border | Payroll application of a classic pattern |
+
+The language rests on a data foundation — the single value, not the record, is the unit of storage (Addressable Value), and every value enters the system through a change set that carries its history (Case Change) — and has three roots: **time** (Tritemporal Event Sourcing), **composition** (Layered Regulation) and **pipeline** (Ordinal Pipeline).
+
+## Page Structure
+
+Every pattern page follows the same structure:
+
+| Section | Content |
+|:---|:---|
+| **Intent** | The pattern in one sentence |
+| **Context, Problem, Forces** | When the pattern applies and which concerns it balances |
+| **Solution** | The resolution, independent of a specific implementation |
+| **Structure** | Class diagram of the participants |
+| **Participants** | The roles, with the class names of the real-world code in parentheses |
+| **Structural code** | The pattern with abstract role names, runnable, with output |
+| **Real-world code** | The pattern in a payroll scenario, runnable, with output |
+| **Consequences** | Benefits and liabilities |
+| **Known Uses** | Systems that apply the pattern |
+| **Related Patterns** | Patterns in this language and in established catalogs |
+
+## Maturity
+
+| Level | Meaning |
+|:---|:---|
+| **Pattern** | At least three independent known uses |
+| **Proto-pattern** | Fewer than three known uses — contributions of further known uses are welcome |
+
+## Code Examples
+
+All examples are plain C# (.NET 10) without dependencies. The code shown on a page is included from the compiled source, and a test asserts that each example writes exactly the output shown.
+
+## Patterns
+
+| Pattern | Category | Maturity |
+|:---|:---|:---|
+| [Evaluation Point](patterns/EvaluationPoint.md) | Temporal | Proto-pattern |

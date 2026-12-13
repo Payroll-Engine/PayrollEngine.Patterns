@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<AssemblyName>PayrollEngine.Patterns.Examples</AssemblyName>
+		<RootNamespace>PayrollEngine.Patterns</RootNamespace>
+		<Description>Payroll Engine Patterns — code examples</Description>
+	</PropertyGroup>
+
+</Project>

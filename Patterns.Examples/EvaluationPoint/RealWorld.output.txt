@@ -1,0 +1,5 @@
+Payslip April as issued: period 2026-04, evaluation 2026-04-30, salary 5,000.00, gross 5,500.00
+April with today's knowledge: period 2026-04, evaluation 2026-09-30, salary 5,500.00, gross 6,050.00
+Retro difference April: 550.00
+September with February knowledge: period 2026-09, evaluation 2026-02-28, salary 5,000.00, gross 5,500.00
+Forecast January 2027: period 2027-01, evaluation 2026-09-30, salary 6,000.00, gross 6,600.00

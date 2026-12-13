@@ -1,0 +1,68 @@
+/* ── Zoomable Mermaid diagrams (diagrams.js) ─────────────────── */
+
+.pe-diagram {
+  position: relative;
+  margin: 1em 0;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+}
+
+.pe-diagram-canvas {
+  overflow: hidden;
+  cursor: grab;
+}
+
+/* Material sizes content SVGs with height: auto, which collapses to 150px once svg-pan-zoom removes the viewBox */
+.md-typeset .pe-diagram-canvas svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.pe-diagram-canvas:active {
+  cursor: grabbing;
+}
+
+.pe-diagram-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 0.3rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+
+.pe-diagram-toolbar button {
+  min-width: 1.8rem;
+  height: 1.8rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: 0.2rem;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.pe-diagram-toolbar button:hover {
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-fg-color);
+}
+
+.pe-diagram:fullscreen {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+}
+
+.pe-diagram:fullscreen .pe-diagram-canvas {
+  flex: 1;
+}
+
+/* lines and arrow heads must stay visible on the dark background */
+.pe-diagram svg .flowchart-link,
+.pe-diagram svg .relation {
+  stroke-width: 1.6px !important;
+}

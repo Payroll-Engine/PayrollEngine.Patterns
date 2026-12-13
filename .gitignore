@@ -1,0 +1,13 @@
+# build results
+[Bb]in/
+[Oo]bj/
+TestResults/
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# MkDocs output
+site/

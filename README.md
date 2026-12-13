@@ -1,0 +1,41 @@
+# Payroll Patterns
+
+A pattern language for regulated periodic calculation, with payroll as its primary domain. Each pattern page shows the pattern with runnable C# examples: **structural code** with abstract role names and **real-world code** in a payroll scenario, each with its output.
+
+## Repository Structure
+
+| Folder | Content |
+|:---|:---|
+| `docs` | Pattern pages (MkDocs Material) |
+| `Patterns.Examples` | Example code, one folder per pattern; `*.output.txt` holds the expected output |
+| `Patterns.Runner` | Console that runs a single example |
+| `Patterns.Tests` | Asserts that every example writes exactly its expected output |
+
+The pages include the example code and the expected output from `Patterns.Examples` — there is one source for code, test and documentation.
+
+## Build and Test
+
+```
+dotnet build PayrollEngine.Patterns.sln
+Patterns.Tests\bin\Debug\net10.0\PayrollEngine.Patterns.Tests.exe
+Patterns.Runner\bin\Debug\net10.0\PayrollEngine.Patterns.Runner.exe EvaluationPoint.RealWorld
+```
+
+## Documentation
+
+```
+pip install -r requirements.txt
+mkdocs-serve.cmd
+```
+
+The development server runs on http://localhost:8001.
+
+## Adding a Pattern
+
+1. Add the folder `Patterns.Examples/<Pattern>` with `Structural.cs` and `RealWorld.cs` (one public static class each, with `Run(TextWriter)`), and the expected outputs `Structural.output.txt` and `RealWorld.output.txt`, derived by hand.
+2. Register both examples in `ExampleCatalog`.
+3. Add the page `docs/patterns/<Pattern>.md` and its navigation entry in `mkdocs.yml`.
+
+## License
+
+[MIT](LICENSE)

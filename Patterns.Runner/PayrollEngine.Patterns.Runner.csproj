@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>Exe</OutputType>
+		<AssemblyName>PayrollEngine.Patterns.Runner</AssemblyName>
+		<RootNamespace>PayrollEngine.Patterns.Runner</RootNamespace>
+		<Description>Payroll Engine Patterns — example runner</Description>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="..\Patterns.Examples\PayrollEngine.Patterns.Examples.csproj" />
+	</ItemGroup>
+
+</Project>
