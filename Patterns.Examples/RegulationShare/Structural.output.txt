@@ -1,0 +1,4 @@
+Before the update: T1 10, T2/D1 10, copy in T3 10
+After one update of R: T1 12, T2/D1 12, copy in T3 10
+T2/D2: R is not shared with this division
+Sharing R2: rejected, R2 is not marked as shared

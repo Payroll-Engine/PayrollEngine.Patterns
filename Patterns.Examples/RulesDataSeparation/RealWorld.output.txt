@@ -1,0 +1,5 @@
+2026-01: contribution 500.00 (rules XX.Payroll 2026.1, data XX.Data.SocialInsurance 2026.1: ceiling 5,000.00, rate 0.1)
+2026-07: contribution 525.00 (rules XX.Payroll 2026.1, data XX.Data.SocialInsurance 2026.2: ceiling 5,000.00, rate 0.105)
+2027-01: contribution 546.00 (rules XX.Payroll 2026.1, data XX.Data.SocialInsurance 2027.1: ceiling 5,200.00, rate 0.105)
+Retro recalculation of 2026-03 in 2027: contribution 500.00 with data 2026.1
+Releases in two years: rules 1, data 3

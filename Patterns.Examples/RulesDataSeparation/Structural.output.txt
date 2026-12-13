@@ -1,0 +1,5 @@
+2026-01: rule 1, data 2026.1, result 10
+2026-07: rule 1, data 2026.2, result 12
+2027-01: rule 1, data 2027.1, result 11
+Releases: rules 1, data 3
+Hard-coded rate, current release: 2026-01 recalculated to 11 instead of 10

@@ -1,0 +1,2 @@
+Variant x: A 10 (Base), B 25 (Top), C 5 (Middle)
+Variant y: A 10 (Base), B 20 (Base), C 5 (Middle)

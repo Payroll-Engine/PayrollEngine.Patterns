@@ -1,0 +1,4 @@
+Ladder: e1 20, e2 40, e3 30
+Rate updated once on level National: e1 40, e2 80, e3 60
+Rate copied per employee, update missed e3: e1 40, e2 80, e3 30
+Factor set for e1: rejected, Factor lives on level Company

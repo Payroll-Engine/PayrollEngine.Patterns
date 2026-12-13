@@ -1,0 +1,4 @@
+Country regulation: pension 0.00, taxable income 5,000.00, income tax 1,000.00, net salary 4,000.00
+Acme overrides the stub: pension 250.00, taxable income 4,750.00, income tax 950.00, net salary 3,800.00
+Acme adds wage type 6100: pension 250.00, taxable income 5,000.00, income tax 1,000.00, net salary 3,750.00
+Income tax with own wage type 50.00 too high: the tax ran before the contribution existed

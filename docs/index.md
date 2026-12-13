@@ -101,6 +101,11 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Self-Expiring Value](patterns/SelfExpiringValue.md) | Temporal | Proto-pattern |
 | [Direct Target-Period Computation](patterns/DirectTargetPeriodComputation.md) | Temporal | Proto-pattern |
 | [Evaluation Context Echo](patterns/EvaluationContextEcho.md) | Temporal | Proto-pattern |
+| [Layered Regulation](patterns/LayeredRegulation.md) | Structural | Proto-pattern |
+| [Rules/Data Separation](patterns/RulesDataSeparation.md) | Structural | Proto-pattern |
+| [Stub Wage Type](patterns/StubWageType.md) | Structural | Proto-pattern |
+| [Regulation Share](patterns/RegulationShare.md) | Structural | Proto-pattern |
+| [Scope Ladder](patterns/ScopeLadder.md) | Structural | Proto-pattern |
 | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | Correction | Proto-pattern |
 | [Difference Settlement](patterns/DifferenceSettlement.md) | Correction | Proto-pattern |
 | [Cancellation Strategy](patterns/CancellationStrategy.md) | Correction | Proto-pattern |

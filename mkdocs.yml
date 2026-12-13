@@ -68,6 +68,12 @@ nav:
     - Self-Expiring Value: patterns/SelfExpiringValue.md
     - Direct Target-Period Computation: patterns/DirectTargetPeriodComputation.md
     - Evaluation Context Echo: patterns/EvaluationContextEcho.md
+  - Structural Patterns:
+    - Layered Regulation: patterns/LayeredRegulation.md
+    - Rules/Data Separation: patterns/RulesDataSeparation.md
+    - Stub Wage Type: patterns/StubWageType.md
+    - Regulation Share: patterns/RegulationShare.md
+    - Scope Ladder: patterns/ScopeLadder.md
   - Correction Patterns:
     - Origin-Period Recalculation: patterns/OriginPeriodRecalculation.md
     - Difference Settlement: patterns/DifferenceSettlement.md

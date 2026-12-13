@@ -1,0 +1,5 @@
+2027-01 Acme/HeadOffice: shared XX.Insurance, rate 0.013, contribution 65.00
+2027-01 Globex/Retail: shared XX.Insurance, rate 0.013, contribution 65.00
+2027-01 Globex/Logistics: XX.Insurance is not shared with this division
+2027-01 Initech/Main: own copy of XX.Insurance, rate 0.012, contribution 60.00
+Provider versions: 2, consumers served: 2; the copy needs its own update

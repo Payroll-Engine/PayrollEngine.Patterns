@@ -1,0 +1,4 @@
+June: anna.meyer 400.00 + 250.00, ben.keller 320.00 + 200.00, clara.vogt 360.00 + 180.00
+July, social rate updated once on the national level: anna.meyer 425.00 + 250.00, ben.keller 340.00 + 200.00, clara.vogt 382.50 + 180.00
+July, social rate copied per employee, clara.vogt missed: 360.00 + 180.00
+Pension rate entered for ben.keller: rejected, PensionRate lives on the Company level
