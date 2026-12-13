@@ -120,7 +120,7 @@ public static class RealWorld
             {
                 (ValueType.Money, decimal money) => money.ToString("N2", CultureInfo.InvariantCulture),
                 (ValueType.Date, DateTime date) => date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-                (_, var other) => Convert.ToString(other, CultureInfo.InvariantCulture) ?? string.Empty
+                var (_, other) => Convert.ToString(other, CultureInfo.InvariantCulture) ?? string.Empty
             };
     }
 

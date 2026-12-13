@@ -87,7 +87,7 @@ public static class RealWorld
             var earliest = values.Where(x => x.Created > lastEvaluation && x.Start < current).Select(x => (DateTime?)x.Start).Min();
             for (var period = earliest; period < current; period = period.Value.AddMonths(1))
             {
-                periods.Add(period!.Value);
+                periods.Add(period.Value);
             }
             return periods;
         }

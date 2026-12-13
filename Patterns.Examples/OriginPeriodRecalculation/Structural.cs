@@ -70,7 +70,7 @@ public static class Structural
             var periods = new List<DateTime>();
             for (var period = earliest; period < current; period = period.Value.AddMonths(1))
             {
-                periods.Add(period!.Value);
+                periods.Add(period.Value);
             }
             return periods;
         }

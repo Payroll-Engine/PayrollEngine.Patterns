@@ -27,7 +27,7 @@ public class OrdinalPipelineTests
     {
         var pipeline = new Structural.Pipeline([new Structural.Step(15, x => x.Result(20)), new Structural.Step(20, _ => 1m)]);
 
-        var exception = Assert.Throws<InvalidOperationException>(() => pipeline.Run());
+        var exception = Assert.Throws<InvalidOperationException>(pipeline.Run);
         Assert.Contains("reads 20", exception.Message);
     }
 

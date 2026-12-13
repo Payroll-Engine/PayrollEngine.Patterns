@@ -41,6 +41,7 @@ public static class RealWorld
         Write(output, "July, social rate updated once on the national level", employees,
             employee => calculation.Calculate(employee, Month(7)));
 
+        // ReSharper disable once CommentTypo
         // the counterpart: the social rate stored per employee, the July update missed clara.vogt
         var copied = employees.Last();
         var (_, pension) = calculation.Calculate(copied, Month(7));

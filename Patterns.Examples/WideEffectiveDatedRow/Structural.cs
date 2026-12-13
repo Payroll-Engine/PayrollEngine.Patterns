@@ -15,7 +15,7 @@ public static class Structural
         var february = new DateTime(2026, 2, 1);
         var march = new DateTime(2026, 3, 1);
 
-        // the change of A from March is entered first, the change of B from February afterwards
+        // the change of A from March is entered first, the change of B from February afterward
         var rows = new RowTable(january, new Dictionary<string, int> { ["A"] = 1, ["B"] = 1 });
         rows.Change("A", 2, march);
         rows.Change("B", 2, february);

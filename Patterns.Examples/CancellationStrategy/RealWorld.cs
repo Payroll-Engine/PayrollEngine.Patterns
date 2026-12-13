@@ -49,7 +49,7 @@ public static class RealWorld
     private static DateTime Date(int year, int month, int day) => new(year, month, day);
 
     /// <summary>
-    /// The time type of a case field
+    /// The time type of case field
     /// </summary>
     internal enum TimeType
     {

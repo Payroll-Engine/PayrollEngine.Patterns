@@ -21,7 +21,7 @@ public static class Structural
 
         var results = new ResultStore();
         var calculation = new Calculation(store, results);
-        foreach (var scenario in new string?[] { null, "S1", "S2" })
+        foreach (var scenario in new[] { null, "S1", "S2" })
         {
             var result = calculation.Run(scenario);
             output.WriteLine(string.Create(CultureInfo.InvariantCulture,
