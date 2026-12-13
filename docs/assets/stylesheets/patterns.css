@@ -87,7 +87,9 @@
 
 .md-status--novel::after,
 .md-status--payroll::after,
-.md-status--classic::after {
+.md-status--classic::after,
+.pe-marking {
+  display: inline-block;
   width: 0.75em;
   height: 0.75em;
   border-radius: 50%;
@@ -98,21 +100,28 @@
 }
 
 .md-status--novel::after,
-.md-status--novel:hover::after {
+.md-status--novel:hover::after,
+.pe-marking--novel {
   background-color: #2f855a;
   border: 2px solid #9ae6b4;
 }
 
 .md-status--payroll::after,
-.md-status--payroll:hover::after {
+.md-status--payroll:hover::after,
+.pe-marking--payroll {
   background-color: #b7791f;
   border: 1px solid #fbd38d;
 }
 
 .md-status--classic::after,
-.md-status--classic:hover::after {
+.md-status--classic:hover::after,
+.pe-marking--classic {
   background-color: #2b6cb0;
   border: 1px solid #90cdf4;
+}
+
+.pe-marking {
+  margin-right: 0.35em;
 }
 /* lines and arrow heads must stay visible on the dark background */
 .pe-diagram svg .flowchart-link,

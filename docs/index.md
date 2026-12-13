@@ -142,49 +142,116 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 
 ## Patterns
 
-| Pattern | Category | Maturity |
+### Data Foundation
+
+How values are stored and changed: the single value is the unit of storage, and every change is a new entry with its own history.
+
+| Pattern | Marking | Maturity |
 |:---|:---|:---|
-| [Addressable Value](patterns/AddressableValue.md) | Data Foundation | Proto-pattern |
-| [Case Change](patterns/CaseChange.md) | Data Foundation | Proto-pattern |
-| [Supplement, Never Edit](patterns/SupplementNeverEdit.md) | Data Foundation | Proto-pattern |
-| [Tritemporal Event Sourcing](patterns/TritemporalEventSourcing.md) | Temporal | Proto-pattern |
-| [Evaluation Point](patterns/EvaluationPoint.md) | Temporal | Proto-pattern |
-| [Applicability vs. Knowledge](patterns/ApplicabilityVsKnowledge.md) | Temporal | Proto-pattern |
-| [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) | Temporal | Proto-pattern |
-| [Temporal Value Semantics](patterns/TemporalValueSemantics.md) | Temporal | Proto-pattern |
-| [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) | Temporal | Proto-pattern |
-| [Self-Expiring Value](patterns/SelfExpiringValue.md) | Temporal | Proto-pattern |
-| [Direct Target-Period Computation](patterns/DirectTargetPeriodComputation.md) | Temporal | Proto-pattern |
-| [Evaluation Context Echo](patterns/EvaluationContextEcho.md) | Temporal | Proto-pattern |
-| [Layered Regulation](patterns/LayeredRegulation.md) | Structural | Proto-pattern |
-| [Rules/Data Separation](patterns/RulesDataSeparation.md) | Structural | Proto-pattern |
-| [Stub Wage Type](patterns/StubWageType.md) | Structural | Proto-pattern |
-| [Regulation Share](patterns/RegulationShare.md) | Structural | Proto-pattern |
-| [Scope Ladder](patterns/ScopeLadder.md) | Structural | Proto-pattern |
-| [Ordinal Pipeline](patterns/OrdinalPipeline.md) | Calculation | Proto-pattern |
-| [Constrained Accumulator](patterns/ConstrainedAccumulator.md) | Calculation | Proto-pattern |
-| [Period Guard](patterns/PeriodGuard.md) | Calculation | Proto-pattern |
-| [Single Proration](patterns/SingleProration.md) | Calculation | Proto-pattern |
-| [Payrun Blackboard](patterns/PayrunBlackboard.md) | Calculation | Proto-pattern |
-| [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | Correction | Proto-pattern |
-| [Difference Settlement](patterns/DifferenceSettlement.md) | Correction | Proto-pattern |
-| [Cancellation Strategy](patterns/CancellationStrategy.md) | Correction | Proto-pattern |
-| [Baseline Preservation](patterns/BaselinePreservation.md) | Correction | Proto-pattern |
-| [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) | Correction | Proto-pattern |
-| [Retro Boundary Guard](patterns/RetroBoundaryGuard.md) | Correction | Proto-pattern |
-| [Regulation-Driven Form](patterns/RegulationDrivenForm.md) | Data Entry | Proto-pattern |
-| [Progressive Availability](patterns/ProgressiveAvailability.md) | Data Entry | Proto-pattern |
-| [Validate at the Gate](patterns/ValidateAtTheGate.md) | Data Entry | Proto-pattern |
-| [Case Slot](patterns/CaseSlot.md) | Data Entry | Proto-pattern |
-| [Derived Default](patterns/DerivedDefault.md) | Data Entry | Proto-pattern |
-| [Named Scenario](patterns/NamedScenario.md) | Simulation and Audit | Proto-pattern |
-| [Audit Replay](patterns/AuditReplay.md) | Simulation and Audit | Proto-pattern |
-| [Time-Pinned Test](patterns/TimePinnedTest.md) | Verification | Proto-pattern |
-| [External Oracle](patterns/ExternalOracle.md) | Verification | Proto-pattern |
-| [Double-Run Regression](patterns/DoubleRunRegression.md) | Verification | Proto-pattern |
-| [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) | Governance | Proto-pattern |
-| [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | Governance | Proto-pattern |
-| [Global Value Scope](patterns/GlobalValueScope.md) | Integration | Proto-pattern |
+| [Addressable Value](patterns/AddressableValue.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Case Change](patterns/CaseChange.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Supplement, Never Edit](patterns/SupplementNeverEdit.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+
+### Temporal
+
+How values and rules behave over time: valid time, knowledge time and evaluation time, and values that change within a period.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Tritemporal Event Sourcing](patterns/TritemporalEventSourcing.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Evaluation Point](patterns/EvaluationPoint.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Applicability vs. Knowledge](patterns/ApplicabilityVsKnowledge.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Temporal Value Semantics](patterns/TemporalValueSemantics.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Self-Expiring Value](patterns/SelfExpiringValue.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Direct Target-Period Computation](patterns/DirectTargetPeriodComputation.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Evaluation Context Echo](patterns/EvaluationContextEcho.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+
+### Structural
+
+How a regulation is composed: layers, rules separated from data, extension points, sharing, and the level at which a value lives.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Layered Regulation](patterns/LayeredRegulation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Rules/Data Separation](patterns/RulesDataSeparation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Stub Wage Type](patterns/StubWageType.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Regulation Share](patterns/RegulationShare.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Scope Ladder](patterns/ScopeLadder.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+
+### Calculation
+
+How a payrun calculates a period: ordered steps, accumulators, preconditions, proration and shared intermediate state.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Ordinal Pipeline](patterns/OrdinalPipeline.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Constrained Accumulator](patterns/ConstrainedAccumulator.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Period Guard](patterns/PeriodGuard.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Single Proration](patterns/SingleProration.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Payrun Blackboard](patterns/PayrunBlackboard.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+
+### Correction
+
+How earlier periods are corrected: recalculation in the origin period, settlement of the difference, and protection against double counting.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Difference Settlement](patterns/DifferenceSettlement.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Cancellation Strategy](patterns/CancellationStrategy.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Baseline Preservation](patterns/BaselinePreservation.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Retro Boundary Guard](patterns/RetroBoundaryGuard.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+
+### Data Entry
+
+How data enters the system: forms derived from the regulation, conditional fields, validation at entry, multiple instances and derived values.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Regulation-Driven Form](patterns/RegulationDrivenForm.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Progressive Availability](patterns/ProgressiveAvailability.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Validate at the Gate](patterns/ValidateAtTheGate.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Case Slot](patterns/CaseSlot.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [Derived Default](patterns/DerivedDefault.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+
+### Simulation and Audit
+
+How a calculation is repeated under another knowledge state: what-if scenarios and the exact reproduction of an earlier payslip.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Named Scenario](patterns/NamedScenario.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Audit Replay](patterns/AuditReplay.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+
+### Verification
+
+How calculations are tested: pinned times, independent expected values, and runs repeated to expose double counting.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Time-Pinned Test](patterns/TimePinnedTest.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+| [External Oracle](patterns/ExternalOracle.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Double-Run Regression](patterns/DoubleRunRegression.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
+
+### Governance
+
+How values and results stay trustworthy: evidence for every statutory parameter, and models kept out of the calculation.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+
+### Integration
+
+How payrolls work together: values shared across the payrolls of one employee.
+
+| Pattern | Marking | Maturity |
+|:---|:---|:---|
+| [Global Value Scope](patterns/GlobalValueScope.md) | <span class="pe-marking pe-marking--payroll"></span> Established | Proto-pattern |
 
 ## Anti-Patterns
 
