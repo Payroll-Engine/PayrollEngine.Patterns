@@ -1,0 +1,3 @@
+Form P1 (L1, L2): A Text, B Number, C Date
+Form P2 (L1, L3): A Text, B Choice, D Number
+L2 adds E: form P1 A, B, C, E; hand-built screen for P1 A, B, C

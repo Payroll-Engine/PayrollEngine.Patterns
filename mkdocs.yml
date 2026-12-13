@@ -88,7 +88,11 @@ nav:
     - Latest-per-Period Aggregation: patterns/LatestPerPeriodAggregation.md
     - Retro Boundary Guard: patterns/RetroBoundaryGuard.md
   - Data Entry Patterns:
+    - Regulation-Driven Form: patterns/RegulationDrivenForm.md
+    - Progressive Availability: patterns/ProgressiveAvailability.md
+    - Validate at the Gate: patterns/ValidateAtTheGate.md
     - Case Slot: patterns/CaseSlot.md
+    - Derived Default: patterns/DerivedDefault.md
   - Simulation and Audit Patterns:
     - Named Scenario: patterns/NamedScenario.md
     - Audit Replay: patterns/AuditReplay.md

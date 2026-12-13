@@ -1,0 +1,5 @@
+anna.meyer: accepted
+ben.keller: rejected, ExitDate 2026-02-15 precedes EntryDate 2026-03-01
+clara.wolf: rejected, WeeklyHours 0 outside 1 to 42
+March payrun with the gate: anna.meyer 4,340.00
+March payrun without the gate: anna.meyer 4,340.00, ben.keller -910.00, clara.wolf 0.00

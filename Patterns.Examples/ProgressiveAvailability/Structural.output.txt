@@ -1,0 +1,6 @@
+No input: A
+A = 1: A, B, C
+A = 2: A, B
+A = 2, B = yes: A, B, D
+Flat form: A, B, C, D
+Entering C with A = 2: rejected, C is not available

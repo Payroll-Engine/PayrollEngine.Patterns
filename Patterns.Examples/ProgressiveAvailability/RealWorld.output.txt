@@ -1,0 +1,6 @@
+New employee: Employment
+FullTime: Employment, Salary
+PartTime: Employment, PartTime, Salary
+Apprentice: Employment, Apprenticeship
+Without availability: Employment, PartTime, Apprenticeship, Salary for every employee
+Salary for an apprentice: rejected, case Salary is not available

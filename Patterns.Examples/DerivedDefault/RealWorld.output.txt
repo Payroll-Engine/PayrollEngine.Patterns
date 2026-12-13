@@ -1,0 +1,6 @@
+WorkingDaysPerWeek 5: VacationDays 25 (derived)
+WorkingDaysPerWeek 4: VacationDays 20 (derived)
+VacationDays entered as 22, WorkingDaysPerWeek 3: VacationDays 22 (entered)
+Case relation PrivateAddress to TaxResidence, Region North: TaxRegion North (derived)
+After the move to South: TaxRegion South (derived)
+Default copied once at creation, WorkingDaysPerWeek 4: VacationDays 25

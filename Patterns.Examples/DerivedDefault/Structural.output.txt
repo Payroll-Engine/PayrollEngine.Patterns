@@ -1,0 +1,5 @@
+A = 5: B 10 (derived)
+A = 7: B 14 (derived)
+B = 12, A = 8: B 12 (entered)
+Relation S to T: T.A 5 (derived)
+Default copied once, A = 7: B 10

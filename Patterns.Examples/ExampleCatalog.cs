@@ -27,6 +27,8 @@ public static class ExampleCatalog
             ["CaseSlot.RealWorld"] = CaseSlot.RealWorld.Run,
             ["ConstrainedAccumulator.Structural"] = ConstrainedAccumulator.Structural.Run,
             ["ConstrainedAccumulator.RealWorld"] = ConstrainedAccumulator.RealWorld.Run,
+            ["DerivedDefault.Structural"] = DerivedDefault.Structural.Run,
+            ["DerivedDefault.RealWorld"] = DerivedDefault.RealWorld.Run,
             ["DeterministicCoreIntelligentEdge.Structural"] = DeterministicCoreIntelligentEdge.Structural.Run,
             ["DeterministicCoreIntelligentEdge.RealWorld"] = DeterministicCoreIntelligentEdge.RealWorld.Run,
             ["DifferenceSettlement.Structural"] = DifferenceSettlement.Structural.Run,
@@ -51,6 +53,10 @@ public static class ExampleCatalog
             ["PayrunBlackboard.RealWorld"] = PayrunBlackboard.RealWorld.Run,
             ["PeriodGuard.Structural"] = PeriodGuard.Structural.Run,
             ["PeriodGuard.RealWorld"] = PeriodGuard.RealWorld.Run,
+            ["ProgressiveAvailability.Structural"] = ProgressiveAvailability.Structural.Run,
+            ["ProgressiveAvailability.RealWorld"] = ProgressiveAvailability.RealWorld.Run,
+            ["RegulationDrivenForm.Structural"] = RegulationDrivenForm.Structural.Run,
+            ["RegulationDrivenForm.RealWorld"] = RegulationDrivenForm.RealWorld.Run,
             ["RegulationShare.Structural"] = RegulationShare.Structural.Run,
             ["RegulationShare.RealWorld"] = RegulationShare.RealWorld.Run,
             ["RetroBoundaryGuard.Structural"] = RetroBoundaryGuard.Structural.Run,
@@ -74,6 +80,8 @@ public static class ExampleCatalog
             ["TemporalValueSemantics.Structural"] = TemporalValueSemantics.Structural.Run,
             ["TemporalValueSemantics.RealWorld"] = TemporalValueSemantics.RealWorld.Run,
             ["TritemporalEventSourcing.Structural"] = TritemporalEventSourcing.Structural.Run,
-            ["TritemporalEventSourcing.RealWorld"] = TritemporalEventSourcing.RealWorld.Run
+            ["TritemporalEventSourcing.RealWorld"] = TritemporalEventSourcing.RealWorld.Run,
+            ["ValidateAtTheGate.Structural"] = ValidateAtTheGate.Structural.Run,
+            ["ValidateAtTheGate.RealWorld"] = ValidateAtTheGate.RealWorld.Run
         };
 }

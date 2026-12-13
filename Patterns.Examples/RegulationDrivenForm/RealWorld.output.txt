@@ -1,0 +1,4 @@
+Acme (XX, XX.Retail, XX.Retail.Acme): Salary [Money], TaxClass [Standard|Reduced], SundayHours [Hours], CompanyCarValue [Money]
+Globex (XX): Salary [Money], TaxClass [Standard|Reduced]
+Initech (YY): Salary [Money], ChurchMember [Boolean]
+XX.Retail adds NightHours: Acme form Salary, TaxClass, SundayHours, NightHours, CompanyCarValue; hand-built Acme screen Salary, TaxClass, SundayHours, CompanyCarValue

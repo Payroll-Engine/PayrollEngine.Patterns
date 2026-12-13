@@ -1,0 +1,4 @@
+Gate: X = 4 accepted
+Gate: X = 0 rejected, X must be greater than 0
+Run with gate: 100 / X = 25
+Without gate: X = 0 stored; run failed with DivideByZeroException
