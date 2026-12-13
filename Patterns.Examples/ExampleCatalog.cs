@@ -19,7 +19,11 @@ public static class ExampleCatalog
             ["CaseChange.RealWorld"] = CaseChange.RealWorld.Run,
             ["EvaluationPoint.Structural"] = EvaluationPoint.Structural.Run,
             ["EvaluationPoint.RealWorld"] = EvaluationPoint.RealWorld.Run,
+            ["SegmentPreservingArithmetic.Structural"] = SegmentPreservingArithmetic.Structural.Run,
+            ["SegmentPreservingArithmetic.RealWorld"] = SegmentPreservingArithmetic.RealWorld.Run,
             ["SteppedVsContinuousValidity.Structural"] = SteppedVsContinuousValidity.Structural.Run,
-            ["SteppedVsContinuousValidity.RealWorld"] = SteppedVsContinuousValidity.RealWorld.Run
+            ["SteppedVsContinuousValidity.RealWorld"] = SteppedVsContinuousValidity.RealWorld.Run,
+            ["TemporalValueSemantics.Structural"] = TemporalValueSemantics.Structural.Run,
+            ["TemporalValueSemantics.RealWorld"] = TemporalValueSemantics.RealWorld.Run
         };
 }

@@ -94,3 +94,5 @@ All examples are plain C# (.NET 10) without dependencies. The code shown on a pa
 | [Evaluation Point](patterns/EvaluationPoint.md) | Temporal | Proto-pattern |
 | [Applicability vs. Knowledge](patterns/ApplicabilityVsKnowledge.md) | Temporal | Proto-pattern |
 | [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) | Temporal | Proto-pattern |
+| [Temporal Value Semantics](patterns/TemporalValueSemantics.md) | Temporal | Proto-pattern |
+| [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) | Temporal | Proto-pattern |

@@ -61,3 +61,5 @@ nav:
     - Evaluation Point: patterns/EvaluationPoint.md
     - Applicability vs. Knowledge: patterns/ApplicabilityVsKnowledge.md
     - Stepped vs. Continuous Validity: patterns/SteppedVsContinuousValidity.md
+    - Temporal Value Semantics: patterns/TemporalValueSemantics.md
+    - Segment-Preserving Arithmetic: patterns/SegmentPreservingArithmetic.md

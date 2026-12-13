@@ -1,0 +1,5 @@
+Segments: 2026-03-01..2026-03-09, 2026-03-10..2026-03-14, 2026-03-15..2026-03-31
+Salary CalendarPeriod * RiskBonusRate Period: 409.68; prorated once
+Salary CalendarPeriod * RiskBonusRate CalendarPeriod: 193.44; prorated twice
+Salary Period * RiskBonusRate Period: 1,100.00; no day weighting
+Product of period values: 5,548.39 * 0.0710 = 393.76; change dates lost
