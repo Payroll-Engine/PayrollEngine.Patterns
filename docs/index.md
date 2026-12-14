@@ -21,7 +21,9 @@ The map shows the whole language. To start from a problem, follow one of these p
 | combine statutory, company and customer rules | [Layered Regulation](patterns/LayeredRegulation.md) → [Rules/Data Separation](patterns/RulesDataSeparation.md) → [Stub Wage Type](patterns/StubWageType.md) |
 | structure the calculation of a period | [Ordinal Pipeline](patterns/OrdinalPipeline.md) → [Constrained Accumulator](patterns/ConstrainedAccumulator.md) → [Single Proration](patterns/SingleProration.md) |
 | design the data entry | [Regulation-Driven Form](patterns/RegulationDrivenForm.md) → [Progressive Availability](patterns/ProgressiveAvailability.md) → [Validate at the Gate](patterns/ValidateAtTheGate.md) |
+| simulate forecasts or audit past payslips | [Evaluation Point](patterns/EvaluationPoint.md) → [Named Scenario](patterns/NamedScenario.md) → [Audit Replay](patterns/AuditReplay.md) |
 | test and release rule changes | [Time-Pinned Test](patterns/TimePinnedTest.md) → [External Oracle](patterns/ExternalOracle.md) → [Double-Run Regression](patterns/DoubleRunRegression.md) |
+| use AI without losing auditable results | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) → [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) → [Evaluation Context Echo](patterns/EvaluationContextEcho.md) |
 | review an existing system | the [anti-patterns](#anti-patterns) as a checklist |
 
 ## Pattern Map
