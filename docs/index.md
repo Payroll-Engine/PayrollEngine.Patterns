@@ -12,19 +12,19 @@ The language complements the general catalogs — the Gang of Four ([*Design Pat
 
 ## Where to Start
 
-The map shows the whole language. To start from a problem, follow one of these paths:
+The map shows the whole language. To start from a problem, choose a path — [Where to Start](start.md) lists the patterns of each path in reading order, with the anti-patterns it prevents and the patterns to read next:
 
-| If you … | Start with |
+| If you … | The path shows |
 |:---|:---|
-| correct results of closed periods | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) → [Difference Settlement](patterns/DifferenceSettlement.md) → [Baseline Preservation](patterns/BaselinePreservation.md) |
-| model values that change over time | [Tritemporal Event Sourcing](patterns/TritemporalEventSourcing.md) → [Evaluation Point](patterns/EvaluationPoint.md) → [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) |
-| combine statutory, company and customer rules | [Layered Regulation](patterns/LayeredRegulation.md) → [Rules/Data Separation](patterns/RulesDataSeparation.md) → [Stub Wage Type](patterns/StubWageType.md) |
-| structure the calculation of a period | [Ordinal Pipeline](patterns/OrdinalPipeline.md) → [Constrained Accumulator](patterns/ConstrainedAccumulator.md) → [Single Proration](patterns/SingleProration.md) |
-| design the data entry | [Regulation-Driven Form](patterns/RegulationDrivenForm.md) → [Progressive Availability](patterns/ProgressiveAvailability.md) → [Validate at the Gate](patterns/ValidateAtTheGate.md) |
-| simulate forecasts or audit past payslips | [Evaluation Point](patterns/EvaluationPoint.md) → [Named Scenario](patterns/NamedScenario.md) → [Audit Replay](patterns/AuditReplay.md) |
-| test and release rule changes | [Time-Pinned Test](patterns/TimePinnedTest.md) → [External Oracle](patterns/ExternalOracle.md) → [Double-Run Regression](patterns/DoubleRunRegression.md) |
-| use AI without losing auditable results | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) → [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) → [Evaluation Context Echo](patterns/EvaluationContextEcho.md) |
-| review an existing system | the [anti-patterns](#anti-patterns) as a checklist |
+| [correct results of closed periods](start.md#correction) | how a correction is recalculated with the rules of the period it originates from and paid once, as a difference |
+| [model values that change over time](start.md#time) | how to keep apart when a value applies and when it became known, and calculate under any knowledge state |
+| [combine statutory, company and customer rules](start.md#composition) | how rule layers extend and override each other without copying the statutory rules |
+| [structure the calculation of a period](start.md#calculation) | how the steps of a period run in a fixed order, with caps on totals and a single proration |
+| [design the data entry](start.md#data-entry) | how the entry form follows the regulations and rejects invalid input before it is stored |
+| [simulate forecasts or audit past payslips](start.md#simulation-audit) | how forecasts and audits use the regular calculation under another knowledge state |
+| [test and release rule changes](start.md#testing) | how tests stay stable over time and take their expected values from outside the system |
+| [use AI without losing auditable results](start.md#ai) | how AI works from outside the calculation and leaves rules, data and tests that can be verified |
+| [review an existing system](start.md#review) | which anti-patterns to look for, by their symptoms and how to detect them |
 
 ## Pattern Map
 

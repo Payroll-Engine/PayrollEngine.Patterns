@@ -68,6 +68,7 @@ extra_javascript:
 
 nav:
   - Home: index.md
+  - Where to Start: start.md
   - Data Foundation Patterns:
     - Addressable Value: patterns/AddressableValue.md
     - Case Change: patterns/CaseChange.md
