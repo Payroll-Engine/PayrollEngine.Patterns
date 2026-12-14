@@ -1,6 +1,8 @@
 ---
 name: payroll-patterns-known-use
 description: Check from public sources whether a named system applies a pattern of the Payroll Patterns pattern language, and draft a known-use report for the issue form of the pattern repository. Use when the user asks whether a payroll product, an open-source project or another system with periodic, regulated calculation applies a pattern, wants to report a known use, or looks for known uses that would raise a Proto-pattern to a Pattern.
+license: MIT
+compatibility: Requires web access to the pattern pages on patterns.payrollengine.org, to the public sources of the system under review and to github.com for the issue form.
 metadata:
   version: "1.0.0"
 ---

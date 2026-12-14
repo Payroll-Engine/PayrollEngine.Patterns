@@ -1,6 +1,8 @@
 ---
 name: payroll-patterns-test
 description: Write regression tests for payroll systems — or any system that applies effective-dated rules to effective-dated data period by period — with the verification patterns of the Payroll Patterns pattern language (pinned times, expected values from outside the system, repeated runs) and the test scenarios of its anti-patterns. Use when the user writes or reviews payroll tests, a test passes on one date and fails on another, expected values were copied from the system, a review finding needs a test, or year-to-date values, retroactive corrections or prorated amounts need test coverage.
+license: MIT
+compatibility: Requires web access to the pattern pages on patterns.payrollengine.org.
 metadata:
   version: "1.0.0"
 ---

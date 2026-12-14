@@ -69,6 +69,33 @@ public partial class SkillTests
         Assert.StartsWith($"---\nname: {skill}\n", ReadSkill(skill).Replace("\r\n", "\n"));
     }
 
+    [Theory]
+    [MemberData(nameof(SkillNames))]
+    public void Skill_FrontMatter_DeclaresLicenseAndCompatibility(string skill)
+    {
+        var frontMatter = FrontMatter(skill);
+
+        Assert.Contains("\nlicense: MIT\n", frontMatter);
+        Assert.Contains("\ncompatibility: ", frontMatter);
+    }
+
+    [Fact]
+    public void Skills_ShareOneVersion()
+    {
+        var versions = Skills.Select(skill => SkillVersion().Match(FrontMatter(skill)))
+            .Select(match => match.Success ? match.Groups[1].Value : null)
+            .ToList();
+
+        Assert.DoesNotContain(null, versions);
+        Assert.Single(versions.Distinct());
+    }
+
+    private static string FrontMatter(string skill)
+    {
+        var text = ReadSkill(skill).Replace("\r\n", "\n");
+        return text[..(text.IndexOf("\n---\n", 4, StringComparison.Ordinal) + 1)];
+    }
+
     private static string ReadSkill(string skill) =>
         File.ReadAllText(Path.Combine(Root, "skills", skill, "SKILL.md"));
 
@@ -84,4 +111,7 @@ public partial class SkillTests
 
     [GeneratedRegex(@"https://patterns\.payrollengine\.org/((?:patterns|antipatterns)/\w+|start)/")]
     private static partial Regex SiteLink();
+
+    [GeneratedRegex(@"\nmetadata:\n  version: ""(\d+\.\d+\.\d+)""\n")]
+    private static partial Regex SkillVersion();
 }

@@ -1,6 +1,8 @@
 ---
 name: payroll-patterns-review
 description: Review payroll code, data models and test suites — or any system that applies effective-dated rules to effective-dated data period by period — for the anti-patterns of the Payroll Patterns pattern language, and point each finding to the pattern that replaces it. Use when the user asks to review or audit a payroll or time-dependent calculation, when year-to-date values, retroactive corrections, prorated amounts or net pay come out wrong, or when a design for history, corrections, validation or AI in the calculation is discussed.
+license: MIT
+compatibility: Requires web access to the pattern pages on patterns.payrollengine.org.
 metadata:
   version: "1.0.0"
 ---
