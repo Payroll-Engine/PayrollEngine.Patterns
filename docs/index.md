@@ -4,6 +4,10 @@ A pattern language for **regulated periodic calculation**: applying effective-da
 
 The language complements the general catalogs — the Gang of Four ([*Design Patterns*](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610)), Fowler's [*Patterns of Enterprise Application Architecture*](https://martinfowler.com/eaaCatalog/) and his [temporal](https://martinfowler.com/eaaDev/timeNarrative.html) and [accounting](https://martinfowler.com/eaaDev/AccountingNarrative.html) patterns — with the forces specific to this domain: rules that change by effective date, corrections that reach back into closed periods, values that change in the middle of a period, and calculations that must be repeated under an earlier or a later knowledge state. The time patterns build on [*Time Travel: A Pattern Language for Values That Change*](http://manfred-lange.com/publications/TimeTravel.pdf) (EuroPLoP 1999), which already used payroll as its running example for values that change over time.
 
+!!! example "Runnable code and tests"
+
+    Every pattern and anti-pattern comes with runnable C# code — once with abstract roles, once in a payroll scenario — and with tests that assert its output and cover its edge cases. All code is in the repository **[Payroll-Engine/PayrollEngine.Patterns](https://github.com/Payroll-Engine/PayrollEngine.Patterns)**: plain C# (.NET 10) without dependencies, under the MIT license.
+
 ## Why a Pattern Language
 
 - **A shared vocabulary.** Payroll consultants, developers and auditors describe the same problems in different words. A pattern gives a recurring problem and its solution a name — [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md), [Evaluation Point](patterns/EvaluationPoint.md), [Single Proration](patterns/SingleProration.md) — so that a design discussion, a review or a specification can refer to it in one term instead of a paragraph.
@@ -165,6 +169,13 @@ Do you know a system that applies a pattern or shows an anti-pattern — in payr
 ## Code Examples
 
 All examples are plain C# (.NET 10) without dependencies. The code shown on a page is included from the compiled source, and a test asserts that each example writes exactly the output shown.
+
+The examples are in [`Patterns.Examples`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/Patterns.Examples), one folder per pattern or anti-pattern; the tests are in [`Patterns.Tests`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/Patterns.Tests). Clone the repository and run the tests, or a single example:
+
+```
+dotnet run --project Patterns.Tests
+dotnet run --project Patterns.Runner -- EvaluationPoint.RealWorld
+```
 
 ## Patterns
 

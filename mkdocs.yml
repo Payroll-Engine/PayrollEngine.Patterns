@@ -3,6 +3,9 @@ site_url: https://patterns.payrollengine.org/
 site_description: >
   A pattern language for regulated periodic calculation — with payroll as its primary domain.
 site_author: Jani Giannoudis
+repo_url: https://github.com/Payroll-Engine/PayrollEngine.Patterns
+repo_name: PayrollEngine.Patterns
+edit_uri: ""
 copyright: >
   &copy; 2026 Software Consulting Giannoudis &mdash;
   text <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>,
