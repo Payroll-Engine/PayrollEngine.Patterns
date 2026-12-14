@@ -1,6 +1,6 @@
 # Payroll Patterns
 
-A pattern language for regulated periodic calculation, with payroll as its primary domain. Each pattern page shows the pattern with runnable C# examples: **structural code** with abstract role names and **real-world code** in a payroll scenario, each with its output.
+A pattern language for regulated periodic calculation, with payroll as its primary domain, published at [patterns.payrollengine.org](https://patterns.payrollengine.org). Each pattern page shows the pattern with runnable C# examples: **structural code** with abstract role names and **real-world code** in a payroll scenario, each with its output.
 
 Start with the [overview](docs/index.md): why a pattern language, the pattern map and all patterns and anti-patterns by category.
 
@@ -33,7 +33,7 @@ mkdocs-serve.cmd
 
 The development server runs on http://localhost:8001.
 
-The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the site and publishes it. It runs on every push to `main` that changes the pages, the examples or the site configuration, and on manual trigger; it requires the Pages source *GitHub Actions* in the repository settings. The workflow `CI` runs the same checks on pull requests, without publishing.
+The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the site and publishes it. It runs on every push to `main` that changes the pages, the examples or the site configuration, and on manual trigger; it requires the Pages source *GitHub Actions* and the custom domain `patterns.payrollengine.org` in the repository settings. The workflow `CI` runs the same checks on pull requests, without publishing.
 
 ## Adding a Pattern
 

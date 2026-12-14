@@ -1,4 +1,5 @@
 site_name: Payroll Patterns
+site_url: https://patterns.payrollengine.org/
 site_description: >
   A pattern language for regulated periodic calculation — with payroll as its primary domain.
 site_author: Jani Giannoudis
