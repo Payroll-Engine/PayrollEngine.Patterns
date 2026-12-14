@@ -9,7 +9,7 @@ Start with the [overview](docs/index.md): why a pattern language, the pattern ma
 | Folder | Content |
 |:---|:---|
 | `docs` | Pattern and anti-pattern pages (MkDocs Material) |
-| `hooks` | MkDocs hooks: page description from the intent or the causes, build date on the home page |
+| `hooks` | MkDocs hooks: page description from the intent or the causes, build date on the home page, `llms.txt` site index for language models |
 | `overrides` | Theme override with the link preview tags (Open Graph, `docs/assets/images/social-card.png`) |
 | `Patterns.Examples` | Example code, one folder per pattern or anti-pattern; `*.output.txt` holds the expected output, `README.md` links the page |
 | `Patterns.Runner` | Console that runs a single example |

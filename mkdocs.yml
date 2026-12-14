@@ -38,6 +38,7 @@ plugins:
 hooks:
   - hooks/description.py
   - hooks/last_updated.py
+  - hooks/llms_txt.py
 
 markdown_extensions:
   - tables
