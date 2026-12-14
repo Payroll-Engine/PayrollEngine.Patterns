@@ -173,7 +173,7 @@ Every pattern page follows the same structure:
 | **Pattern** | At least three independent known uses |
 | **Proto-pattern** | Fewer than three known uses — contributions of further known uses are welcome |
 
-Do you know a system that applies a pattern or shows an anti-pattern — in payroll or in another domain? [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml); a known use with a public source is added to the pattern page.
+Do you know a system that applies a pattern or shows an anti-pattern — in payroll or in another domain? [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml); a known use with a public source is added to the pattern page. The agent skill [`payroll-patterns-known-use`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-known-use) checks a system against the pattern page from public sources and drafts the report.
 
 ## Code Examples
 
@@ -188,7 +188,15 @@ dotnet run --project Patterns.Runner -- EvaluationPoint.RealWorld
 
 ## AI Agents
 
-Language models find the site index in [`llms.txt`](https://patterns.payrollengine.org/llms.txt) and the text of all pages in one file in [`llms-full.txt`](https://patterns.payrollengine.org/llms-full.txt). Two agent skills apply the language to an existing system: [`payroll-patterns-review`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review) reviews it for the anti-patterns ([Review an Existing System](start.md#review)), [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test) writes its regression tests ([Test and Release Rule Changes](start.md#testing)). Copy the folder of a skill into the skill folder of your agent, for example `.cursor/skills/` or `.claude/skills/`.
+Language models find the site index in [`llms.txt`](https://patterns.payrollengine.org/llms.txt) and the text of all pages in one file in [`llms-full.txt`](https://patterns.payrollengine.org/llms-full.txt).
+
+Agent skills apply the language to an existing system:
+
+- [`payroll-patterns-review`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review) — reviews the system for the anti-patterns ([Review an Existing System](start.md#review))
+- [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test) — writes its regression tests ([Test and Release Rule Changes](start.md#testing))
+- [`payroll-patterns-known-use`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-known-use) — drafts the report of a known use ([Maturity](#maturity))
+
+Copy the folder of a skill into the skill folder of your agent, for example `.cursor/skills/` or `.claude/skills/`.
 
 ## Patterns
 

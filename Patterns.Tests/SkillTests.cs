@@ -4,11 +4,13 @@ using Xunit;
 namespace PayrollEngine.Patterns.Tests;
 
 /// <summary>
-/// The agent skills list every anti-pattern and link existing pages only
+/// The agent skills link existing pages only; the checklist skills list every anti-pattern
 /// </summary>
 public partial class SkillTests
 {
     private const string SiteUrl = "https://patterns.payrollengine.org/";
+
+    private static readonly string[] ChecklistSkills = ["payroll-patterns-review", "payroll-patterns-test"];
 
     private static readonly string Root = FindRoot();
 
@@ -22,7 +24,7 @@ public partial class SkillTests
             var data = new TheoryData<string, string>();
             var antiPatterns = Directory.GetFiles(Path.Combine(Root, "docs", "antipatterns"), "*.md")
                 .Select(Path.GetFileNameWithoutExtension);
-            foreach (var skill in Skills)
+            foreach (var skill in ChecklistSkills)
             {
                 foreach (var antiPattern in antiPatterns)
                 {
@@ -34,6 +36,12 @@ public partial class SkillTests
     }
 
     public static TheoryData<string> SkillNames => new(Skills);
+
+    [Fact]
+    public void ChecklistSkills_Exist()
+    {
+        Assert.All(ChecklistSkills, skill => Assert.Contains(skill, Skills));
+    }
 
     [Theory]
     [MemberData(nameof(SkillAntiPatterns))]

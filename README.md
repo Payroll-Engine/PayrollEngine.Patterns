@@ -10,7 +10,7 @@ Start with the [overview](docs/index.md): why a pattern language, the pattern ma
 |:---|:---|
 | `docs` | Pattern and anti-pattern pages (MkDocs Material) |
 | `hooks` | MkDocs hooks: page description from the intent or the causes, build date on the home page, `llms.txt` site index and `llms-full.txt` full text for language models |
-| `skills` | Agent skills ([Agent Skills](https://agentskills.io) format): `payroll-patterns-review` reviews a system for the anti-patterns and links the refactored solutions, `payroll-patterns-test` writes its regression tests — copy the folder of a skill into the skills folder of your agent |
+| `skills` | Agent skills ([Agent Skills](https://agentskills.io) format): `payroll-patterns-review` reviews a system for the anti-patterns and links the refactored solutions, `payroll-patterns-test` writes its regression tests, `payroll-patterns-known-use` drafts a known-use report — copy the folder of a skill into the skills folder of your agent |
 | `overrides` | Theme override with the link preview tags (Open Graph, `docs/assets/images/social-card.png`) |
 | `assets-src` | Source of the social card (`social-card.html`), outside `docs` so that it is not published |
 | `Patterns.Examples` | Example code, one folder per pattern or anti-pattern; `*.output.txt` holds the expected output, `README.md` links the page |
@@ -57,7 +57,7 @@ Cite the pattern language with the metadata in [`CITATION.cff`](CITATION.cff); G
 
 ## Known Uses
 
-Known uses are reported with the issue form *Known use* (`.github/ISSUE_TEMPLATE/known-use.yml`). A known use with a public source is added to the *Known Uses* section of the pattern page; three independent known uses raise the maturity from *Proto-pattern* to *Pattern*.
+Known uses are reported with the issue form *Known use* (`.github/ISSUE_TEMPLATE/known-use.yml`). A known use with a public source is added to the *Known Uses* section of the pattern page; three independent known uses raise the maturity from *Proto-pattern* to *Pattern*. The agent skill `payroll-patterns-known-use` checks a system against the pattern page from public sources and drafts the report for the form.
 
 ## License
 
