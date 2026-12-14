@@ -1,11 +1,17 @@
-"""Writes llms.txt, the site index for language models (https://llmstxt.org).
+"""Writes llms.txt, the site index for language models (https://llmstxt.org), and llms-full.txt.
 
 The pages are listed in navigation order with their page description — the intent of a pattern,
 the first sentence of the causes of an anti-pattern (see description.py) — and the marking of
 the pattern map. The counts in the summary are taken from the navigation.
+
+llms-full.txt holds the Markdown of all pages in navigation order, with absolute links. The
+example outputs are inlined; the example code is linked to the repository, since it would
+more than double the size of the file.
 """
 
 import os
+import posixpath
+import re
 
 INTRO = """# Payroll Patterns
 
@@ -22,8 +28,13 @@ Key facts for agents:
 - The patterns come from the architecture of the open-source Payroll Engine; the Known Uses sections link its documentation.
 """
 
+FULL_NOTE = """
+This file contains the full text of all pages in navigation order; each page starts after a line `Source: <url>`. The example outputs are included; the example code is linked to the repository.
+"""
+
 OPTIONAL = """## Optional
 
+- [Full text](https://patterns.payrollengine.org/llms-full.txt): All pages in one file — example outputs included, example code linked to the repository
 - [Payroll Engine](https://payrollengine.org/): The open-source payroll framework whose architecture the patterns describe
 - [Payroll Engine llms.txt](https://payrollengine.org/llms.txt): Site index of the Payroll Engine documentation
 - [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml): Issue form for systems that apply a pattern or show an anti-pattern
@@ -31,18 +42,25 @@ OPTIONAL = """## Optional
 - [Tritemporal Event Sourcing: The Missing Time Axis in Your Event Store](https://giannoudis.hashnode.dev/tritemporal-event-sourcing-the-missing-time-axis-in-your-event-store): The time root in detail
 """
 
+SNIPPET = re.compile(r'^```(\w*)\n--8<-- "([^"]+)"\n```$', re.MULTILINE)
+FENCE = re.compile(r"^\s*(```|~~~)")
+LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)")
+
 _nav = None
+_files = None
 _pages = {}
+_markdown = {}
 
 
 def on_nav(nav, config, files):
-    global _nav
-    _nav = nav
+    global _nav, _files
+    _nav, _files = nav, files
     return nav
 
 
 def on_page_markdown(markdown, page, config, files):
     _pages[page.file.src_uri] = (page.meta.get("description", ""), page.meta.get("status"))
+    _markdown[page.file.src_uri] = markdown
     return markdown
 
 
@@ -53,6 +71,41 @@ def _line(page, config):
     text = f"[{status}] {description}" if status else description
     link = f"- [{page.title}]({config.site_url or '/'}{page.url})"
     return f"{link}: {text}" if text else link
+
+
+def _snippet(match, config):
+    language, path = match.groups()
+    if path.endswith(".cs"):
+        return f"Code: [{posixpath.basename(path)}]({config.repo_url}/blob/main/{path})"
+    root = os.path.dirname(config.config_file_path)
+    with open(os.path.join(root, path), encoding="utf-8") as file:
+        return f"```{language}\n{file.read().rstrip()}\n```"
+
+
+def _absolute(target, page, config):
+    if re.match(r"^[a-z][a-z0-9+.-]*:", target, re.IGNORECASE):
+        return target
+    site = config.site_url or "/"
+    path, _, anchor = target.partition("#")
+    if path:
+        path = posixpath.normpath(posixpath.join(posixpath.dirname(page.file.src_uri), path))
+        file = _files.get_file_from_path(path) if path.endswith(".md") else None
+        url = site + (file.url if file else path)
+    else:
+        url = site + page.url
+    return f"{url}#{anchor}" if anchor else url
+
+
+def _full_text(page, config):
+    markdown = SNIPPET.sub(lambda match: _snippet(match, config), _markdown[page.file.src_uri])
+    lines, fenced = [], False
+    for line in markdown.split("\n"):
+        if FENCE.match(line):
+            fenced = not fenced
+        elif not fenced:
+            line = LINK.sub(lambda m: m.group(1) + _absolute(m.group(2), page, config), line)
+        lines.append(line)
+    return f"---\n\nSource: {config.site_url or '/'}{page.url}\n\n" + "\n".join(lines).strip() + "\n"
 
 
 def on_post_build(config):
@@ -69,6 +122,10 @@ def on_post_build(config):
                 counts["patterns"] += len(pages)
                 counts["categories"] += 1
             sections.append(f"## {item.title}\n\n" + "\n".join(_line(page, config) for page in pages) + "\n")
-    text = INTRO.format(**counts) + "\n## Start\n\n" + "\n".join(start) + "\n\n" + "\n".join(sections) + "\n" + OPTIONAL
+    intro = INTRO.format(**counts)
+    text = intro + "\n## Start\n\n" + "\n".join(start) + "\n\n" + "\n".join(sections) + "\n" + OPTIONAL
     with open(os.path.join(config.site_dir, "llms.txt"), "w", encoding="utf-8", newline="\n") as file:
         file.write(text)
+    full = intro + FULL_NOTE + "\n" + "\n".join(_full_text(page, config) for page in _nav.pages)
+    with open(os.path.join(config.site_dir, "llms-full.txt"), "w", encoding="utf-8", newline="\n") as file:
+        file.write(full)

@@ -11,3 +11,7 @@ TestResults/
 
 # MkDocs output
 site/
+
+# Python bytecode of the MkDocs hooks
+__pycache__/
+*.pyc
