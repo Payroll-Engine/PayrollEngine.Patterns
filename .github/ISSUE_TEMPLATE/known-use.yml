@@ -1,0 +1,57 @@
+name: Known use
+description: Report a system that applies a pattern or shows an anti-pattern
+title: "Known use: <pattern> in <system>"
+labels: ["known-use"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A pattern reaches the maturity *Pattern* with at least three independent known uses. Report a system — a product, an open-source project or an in-house system — that applies a pattern of this language or shows one of its anti-patterns, from payroll or from any other domain with periodic, regulated calculation.
+
+        Describe only what may be published: no confidential details of employers, customers or contracts.
+  - type: input
+    id: pattern
+    attributes:
+      label: Pattern or anti-pattern
+      placeholder: Difference Settlement
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Name of the product or project, or the kind of in-house system and its domain.
+      placeholder: Billing system of a utility company
+    validations:
+      required: true
+  - type: textarea
+    id: application
+    attributes:
+      label: How the system applies it
+      description: Which participants of the pattern you find in the system, and where it deviates from the pattern page.
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Public source
+      description: Documentation, article, source code or talk that shows the known use. A known use is linked on the pattern page only with a public source.
+    validations:
+      required: false
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the system
+      options:
+        - Developer or maintainer
+        - User or consultant
+        - No direct relation
+    validations:
+      required: false
+  - type: checkboxes
+    id: license
+    attributes:
+      label: License
+      options:
+        - label: The description may be used on the pattern pages under CC BY 4.0.
+          required: true

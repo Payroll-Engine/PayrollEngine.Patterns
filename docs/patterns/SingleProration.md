@@ -108,6 +108,7 @@ The real-world code calculates March for an employee who joins on 16 March: 16 o
 ## Known Uses
 
 - **Payroll Engine** — calendar period values are distributed over the calendar period by day ([Time Types](https://payrollengine.org/Concepts/TimeData/#time-types)); intermediate wage types such as the pro-rata denominator are kept out of collectors ([Intermediate wage types](https://payrollengine.org/Concepts/BestPracticesDesign/#intermediate-wage-types-do-not-belong-to-a-collector)).
+- **Workday** — divides a pay period into subperiods at midperiod events; to avoid double proration, a pay component is not prorated directly when its related calculation already has a proration method, and Workday recommends prorating only related calculations that return amounts for the entire pay period — not rates or hours that already refer to the subperiod ([Setup Considerations: Payroll Proration](https://doc.workday.com/admin-guide/en-us/payroll/earnings-deductions-and-other-calculations/proration/lma1552992283376.html)).
 
 ## Related Patterns
 

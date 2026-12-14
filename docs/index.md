@@ -10,6 +10,20 @@ The language complements the general catalogs — the Gang of Four ([*Design Pat
 - **The Payroll Engine concepts, described and placed.** Case values and case changes, the evaluation date, layered regulations, collectors, retro runs: each concept of the Payroll Engine appears as a pattern with its problem, its forces and its consequences, and the *Known Uses* section of each page links the concept in the Payroll Engine documentation. The map shows how the concepts depend on each other.
 - **Applicable to your own solution.** The patterns describe the domain, not a product. The examples are plain C# without dependencies, and each pattern can be applied to any system that calculates periodic, regulated results. The anti-patterns serve as a checklist for reviewing an existing system.
 
+## Where to Start
+
+The map shows the whole language. To start from a problem, follow one of these paths:
+
+| If you … | Start with |
+|:---|:---|
+| correct results of closed periods | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) → [Difference Settlement](patterns/DifferenceSettlement.md) → [Baseline Preservation](patterns/BaselinePreservation.md) |
+| model values that change over time | [Tritemporal Event Sourcing](patterns/TritemporalEventSourcing.md) → [Evaluation Point](patterns/EvaluationPoint.md) → [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) |
+| combine statutory, company and customer rules | [Layered Regulation](patterns/LayeredRegulation.md) → [Rules/Data Separation](patterns/RulesDataSeparation.md) → [Stub Wage Type](patterns/StubWageType.md) |
+| structure the calculation of a period | [Ordinal Pipeline](patterns/OrdinalPipeline.md) → [Constrained Accumulator](patterns/ConstrainedAccumulator.md) → [Single Proration](patterns/SingleProration.md) |
+| design the data entry | [Regulation-Driven Form](patterns/RegulationDrivenForm.md) → [Progressive Availability](patterns/ProgressiveAvailability.md) → [Validate at the Gate](patterns/ValidateAtTheGate.md) |
+| test and release rule changes | [Time-Pinned Test](patterns/TimePinnedTest.md) → [External Oracle](patterns/ExternalOracle.md) → [Double-Run Regression](patterns/DoubleRunRegression.md) |
+| review an existing system | the [anti-patterns](#anti-patterns) as a checklist |
+
 ## Pattern Map
 
 ```mermaid
@@ -143,6 +157,8 @@ Every pattern page follows the same structure:
 |:---|:---|
 | **Pattern** | At least three independent known uses |
 | **Proto-pattern** | Fewer than three known uses — contributions of further known uses are welcome |
+
+Do you know a system that applies a pattern or shows an anti-pattern — in payroll or in another domain? [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml); a known use with a public source is added to the pattern page.
 
 ## Code Examples
 
@@ -290,6 +306,16 @@ An anti-pattern is a recurring solution that looks reasonable and produces wrong
 | [Context Stripping](antipatterns/ContextStripping.md) | A result silently reflects "now" instead of the requested knowledge state | [Evaluation Context Echo](patterns/EvaluationContextEcho.md) |
 | [Double Negation](antipatterns/DoubleNegation.md) | Net pay wrong by twice the deductions | [Constrained Accumulator](patterns/ConstrainedAccumulator.md) |
 | [Model in the Calculation Path](antipatterns/ModelInCalculationPath.md) | Results not reproducible, cost per payslip | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) |
+
+## Beyond Payroll
+
+The forces of the language are not specific to payroll. Published designs from other domains apply the same solutions:
+
+| Domain | Published design | Patterns |
+|:---|:---|:---|
+| Insurance | Keller, [*Some Patterns for Insurance Systems*](https://hillside.net/plop/plop98/final_submissions/P26.pdf) (PLoP 1998): the product server separates a *Rule System* for the rating logic from a *Table System*, whose tables are maintained by domain experts and versioned, tested and released like code | [Rules/Data Separation](patterns/RulesDataSeparation.md) |
+| Utility billing | Fowler, [*Difference Adjustment*](https://martinfowler.com/eaaDev/DifferenceAdjustment.html): a corrected electricity usage is reprocessed in a parallel model, and one entry posts the difference between the corrected and the original balance | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md), [Difference Settlement](patterns/DifferenceSettlement.md) |
+| Subscription billing | Stripe, [*Prorations*](https://docs.stripe.com/billing/subscriptions/prorations): a price change in the middle of a billing period splits the period at the change, and the difference for the time already billed is credited or charged on the next invoice | [Temporal Value Semantics](patterns/TemporalValueSemantics.md), [Difference Settlement](patterns/DifferenceSettlement.md) |
 
 ## Payroll Engine
 

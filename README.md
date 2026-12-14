@@ -47,6 +47,10 @@ The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the 
 
 Cite the pattern language with the metadata in [`CITATION.cff`](CITATION.cff); GitHub shows it as *Cite this repository*. The citation file states the license of the text, CC BY 4.0 — the code remains under MIT.
 
+## Known Uses
+
+Known uses are reported with the issue form *Known use* (`.github/ISSUE_TEMPLATE/known-use.yml`). A known use with a public source is added to the *Known Uses* section of the pattern page; three independent known uses raise the maturity from *Proto-pattern* to *Pattern*.
+
 ## License
 
 | Content | License |
