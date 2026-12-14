@@ -43,6 +43,10 @@ The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the 
 3. Add `Patterns.Tests/<Pattern>Tests.cs` with unit tests for the edge cases the examples do not show.
 4. Add the page `docs/patterns/<Pattern>.md` and its navigation entry in `mkdocs.yml`. Add `README.md` to the example folder with the intent and the links to the page, the examples and the tests. Anti-patterns follow the same steps; their pages go to `docs/antipatterns`, and their examples show the anti-pattern and its refactored solution side by side.
 
+## Citation
+
+Cite the pattern language with the metadata in [`CITATION.cff`](CITATION.cff); GitHub shows it as *Cite this repository*. The citation file states the license of the text, CC BY 4.0 — the code remains under MIT.
+
 ## License
 
 | Content | License |
