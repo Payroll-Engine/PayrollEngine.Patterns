@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://patterns.payrollengine.org/sitemap.xml

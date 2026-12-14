@@ -1,3 +1,7 @@
+---
+title: A Pattern Language for Payroll
+---
+
 # Payroll Patterns
 
 A pattern language for **regulated periodic calculation**: applying effective-dated rules to effective-dated facts, period by period, with results that must be reproducible to the cent. Payroll is the primary domain; insurance premium rating, pension administration and utility billing face the same forces.
