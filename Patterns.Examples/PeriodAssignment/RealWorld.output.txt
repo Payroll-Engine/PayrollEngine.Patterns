@@ -1,0 +1,5 @@
+December 2026 (2026-12-01..2026-12-31), paid 2027-01-05, salary 6,000.00
+By period end: tax year 2026, rate 10.00%, year-to-date before 66,000.00, contributory 4,000.00, contribution 400.00
+By pay date: tax year 2027, rate 11.00%, year-to-date before 0.00, contributory 6,000.00, contribution 660.00
+Rule-chosen dates: tax year 2027 by pay date, rate 10.00% by period start, contributory 6,000.00, contribution 600.00; matches neither assignment
+December 2026 paid early on 2026-12-30, by pay date: tax year 2026, rate 10.00%, year-to-date before 72,000.00, contributory 0.00, contribution 0.00

@@ -28,7 +28,7 @@ What is the unit of storage and change: the record or the single value?
 
 ## Solution
 
-Make the single value the unit of storage and change. Every value is **addressable** by scope (for example tenant, division or employee), field and an optional slot, and carries its own coordinates: recording time, valid-from date and value type.
+Make the single value the unit of storage and change. Every value is **addressable** by scope (for example tenant, division or employee), field and an optional slot, and carries its own coordinates: recording time, valid-from date with an optional end, and value type.
 
 The **schema** — which fields exist, their value type and validation — lives in the rule set, not in the database, and is extended by adding definitions, not by migrating tables. Every value is validated against the schema before it is stored.
 
@@ -135,6 +135,7 @@ For brevity a projection includes every value recorded so far; restricting it to
 - **[Case Change](CaseChange.md)** — the partner pattern: every value enters the store through a change set.
 - **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — builds on addressable values as its unit of time.
 - **[Case Slot](CaseSlot.md)**, **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)**, **[Temporal Value Semantics](TemporalValueSemantics.md)** — depend on the value-level address and timeline.
+- **[Scope Ladder](ScopeLadder.md)** — declares the level on which the scope of the address lies.
 - **[Validate at the Gate](ValidateAtTheGate.md)** — required, because the store cannot check consistency across fields.
 - Fowler: *Temporal Property* (per property) as opposed to *Temporal Object* (per object).
 - **[Untyped EAV](../antipatterns/UntypedEav.md)** (anti-pattern) — values stored as text without schema and valid time.

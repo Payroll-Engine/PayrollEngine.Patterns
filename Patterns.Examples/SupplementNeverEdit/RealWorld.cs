@@ -73,9 +73,6 @@ public static class RealWorld
 
         public decimal Salary(DateTime date, DateTime evaluationDate) =>
             values.Where(x => x.Created <= evaluationDate && x.Start <= date)
-                .OrderBy(x => x.Start)
-                .ThenBy(x => x.Created)
-                .Select(x => x.Salary)
-                .LastOrDefault();
+                .MaxBy(x => x.Created)?.Salary ?? 0m;
     }
 }

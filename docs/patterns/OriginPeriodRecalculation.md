@@ -116,6 +116,8 @@ The real-world code applies a contribution of 10% up to a monthly ceiling of 5,0
 - **[Difference Settlement](DifferenceSettlement.md)** — settles the difference in the current period.
 - **[Baseline Preservation](BaselinePreservation.md)** — keeps the result as paid for the comparison.
 - **[Latest-per-Period Aggregation](LatestPerPeriodAggregation.md)** — keeps year-to-date values free of double counting after the recalculation.
+- **[Retro Boundary Guard](RetroBoundaryGuard.md)** — limits how far back a recalculation may reach.
+- **[Period Assignment](PeriodAssignment.md)** — a recalculated period keeps the cycle and the rule version of its original run.
 - Fowler: Retroactive Event.
 - **[Backpay Field](../antipatterns/BackpayField.md)** (anti-pattern) — the correction entered as an amount in the payment month.
 - **[Retro Switch-off as Workaround](../antipatterns/RetroSwitchOff.md)** (anti-pattern) — retro detection switched off, pending changes consumed.

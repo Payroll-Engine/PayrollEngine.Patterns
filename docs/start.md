@@ -36,7 +36,7 @@ A value is valid from one date, becomes known on another, and is read by a calcu
 2. **[Evaluation Point](patterns/EvaluationPoint.md)** — binds a complete calculation, not only a query, to a knowledge state in the past or the future.
 3. **[Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md)** — rule sets and tables replace each other whole, lifecycle data start, end and overlap per field — both resolved under the same knowledge filter.
 
-*Prevents:* [Wide Effective-Dated Row](antipatterns/WideEffectiveDatedRow.md), [Untyped EAV](antipatterns/UntypedEav.md). *Read next:* [Temporal Value Semantics](patterns/TemporalValueSemantics.md), [Applicability vs. Knowledge](patterns/ApplicabilityVsKnowledge.md), [Supplement, Never Edit](patterns/SupplementNeverEdit.md).
+*Prevents:* [Wide Effective-Dated Row](antipatterns/WideEffectiveDatedRow.md), [Untyped EAV](antipatterns/UntypedEav.md). *Read next:* [Addressable Value](patterns/AddressableValue.md), [Temporal Value Semantics](patterns/TemporalValueSemantics.md), [Applicability vs. Knowledge](patterns/ApplicabilityVsKnowledge.md), [Period Assignment](patterns/PeriodAssignment.md), [Supplement, Never Edit](patterns/SupplementNeverEdit.md).
 
 ## Combine Statutory, Company and Customer Rules { #composition }
 

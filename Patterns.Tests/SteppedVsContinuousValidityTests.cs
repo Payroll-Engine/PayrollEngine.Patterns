@@ -20,13 +20,25 @@ public class SteppedVsContinuousValidityTests
     }
 
     [Fact]
-    public void Active_VersionStartingWithinPeriod_IsNotActiveForThatPeriod()
+    public void Active_VersionStartingWithinPeriod_IsActiveForThatPeriod()
     {
         var versions = new Structural.VersionedData();
         versions.Append(new("v1", ValidFrom: Day(1), Recorded: Day(1)));
         versions.Append(new("v2", ValidFrom: Day(15), Recorded: Day(1)));
 
-        Assert.Equal("v1", versions.Active(Day(11), AllKnown)?.Name);
+        // period day 11 to day 20: the version is selected by the period end
+        Assert.Equal("v2", versions.Active(Day(20), AllKnown)?.Name);
+    }
+
+    [Fact]
+    public void Active_VersionStartingAfterPeriodEnd_IsNotActiveForThatPeriod()
+    {
+        var versions = new Structural.VersionedData();
+        versions.Append(new("v1", ValidFrom: Day(1), Recorded: Day(1)));
+        versions.Append(new("v2", ValidFrom: Day(15), Recorded: Day(1)));
+
+        Assert.Equal("v1", versions.Active(Day(14), AllKnown)?.Name);
+        Assert.Equal("v2", versions.Active(Day(15), AllKnown)?.Name);
     }
 
     [Fact]

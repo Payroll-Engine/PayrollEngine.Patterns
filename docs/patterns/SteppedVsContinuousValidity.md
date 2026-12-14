@@ -29,7 +29,7 @@ How should valid time be modelled when some data changes as complete versions an
 
 Distinguish two kinds of valid time:
 
-- **Versioned data — stepped validity.** A version has a valid-from date only. Exactly one version is active per period; a new version replaces the previous one as a whole.
+- **Versioned data — stepped validity.** A version has a valid-from date only. Exactly one version is active per period — the latest one valid on the date that assigns the period, its end or its pay date (Period Assignment); a new version replaces the previous one as a whole.
 - **Time data — continuous validity.** Each field value has a start and an optional end. Values may overlap and split a period into **segments**; within a segment no value changes.
 
 Resolve both with the same knowledge filter — recorded at or before the evaluation point — and select by the queried period.
@@ -61,7 +61,7 @@ classDiagram
   }
   class VersionedData {
     +Append(version)
-    +Active(periodStart, knowledge) Version
+    +Active(periodEnd, knowledge) Version
   }
   class TimeData {
     +Append(value)
@@ -85,7 +85,7 @@ classDiagram
 - **Knowledge** (`Knowledge`)
     - the shared knowledge filter of both kinds of data
 - **VersionedData** (`TaxTables`)
-    - stepped validity: returns the one version active in the period
+    - stepped validity: returns the one version active for the period, the latest one valid at its end
 - **TimeData** (`CaseTimeData`)
     - continuous validity: splits the period into segments
 
@@ -144,4 +144,6 @@ How the values of a segment are combined into an amount — a monthly salary is 
 - **[Addressable Value](AddressableValue.md)** — the field-level unit that makes continuous validity per field possible.
 - **[Rules/Data Separation](RulesDataSeparation.md)** — keeps versioned values apart from the versioned rules.
 - **[Temporal Value Semantics](TemporalValueSemantics.md)** — decides how a time value is distributed over its segments.
+- **[Period Assignment](PeriodAssignment.md)** — declares the date of a period that selects its version: the period end or the pay date.
+- **[Self-Expiring Value](SelfExpiringValue.md)** — a time value that carries its end from the moment it is recorded.
 - Fowler: *Effectivity*, *Temporal Property*.

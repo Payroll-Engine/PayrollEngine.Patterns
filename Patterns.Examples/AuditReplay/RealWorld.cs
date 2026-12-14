@@ -107,9 +107,7 @@ public static class RealWorld
 
         public CaseValue Value(string field, DateTime period, DateTime evaluationDate) =>
             values.Where(x => x.Field == field && x.Start <= period && x.Created <= evaluationDate)
-                .OrderBy(x => x.Start)
-                .ThenBy(x => x.Created)
-                .Last();
+                .MaxBy(x => x.Created)!;
     }
 
     /// <summary>

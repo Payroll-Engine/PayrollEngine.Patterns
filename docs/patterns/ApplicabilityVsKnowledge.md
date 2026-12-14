@@ -29,7 +29,7 @@ When January is recalculated in September and the contribution rate changed in A
 
 Apply two independent filters, to rule versions and to facts alike:
 
-- **Applicability:** the queried work period selects what is valid — the rule version with the latest valid-from date in the period, and the facts valid for the period.
+- **Applicability:** the queried work period selects what is valid — the latest rule version valid on the date that assigns the period, its end or its pay date (Period Assignment), and the facts valid for the period.
 - **Knowledge:** the evaluation point limits what is visible — only rule versions and facts recorded at or before it.
 
 The two filters are coordinates of the question, not of the data. Neither replaces the other.
@@ -140,5 +140,6 @@ The rates are illustrative and not taken from any statute.
 
 - **[Evaluation Point](EvaluationPoint.md)** — refined by this pattern: the evaluation point is the knowledge filter.
 - **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — the two kinds of data both filters apply to.
+- **[Period Assignment](PeriodAssignment.md)** — declares which date of the period selects the rule version.
 - **[Origin-Period Recalculation](OriginPeriodRecalculation.md)** — relies on recalculating a past period with its own rules.
 - **[Direct Target-Period Computation](DirectTargetPeriodComputation.md)** — the same separation, applied to forecasts.

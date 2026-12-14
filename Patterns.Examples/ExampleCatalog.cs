@@ -75,6 +75,8 @@ public static class ExampleCatalog
             ["OriginPeriodRecalculation.RealWorld"] = OriginPeriodRecalculation.RealWorld.Run,
             ["PayrunBlackboard.Structural"] = PayrunBlackboard.Structural.Run,
             ["PayrunBlackboard.RealWorld"] = PayrunBlackboard.RealWorld.Run,
+            ["PeriodAssignment.Structural"] = PeriodAssignment.Structural.Run,
+            ["PeriodAssignment.RealWorld"] = PeriodAssignment.RealWorld.Run,
             ["PeriodGuard.Structural"] = PeriodGuard.Structural.Run,
             ["PeriodGuard.RealWorld"] = PeriodGuard.RealWorld.Run,
             ["ProgressiveAvailability.Structural"] = ProgressiveAvailability.Structural.Run,

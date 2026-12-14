@@ -33,7 +33,7 @@ Use three axes:
 - **Valid time** — when the event is effective; set by the user.
 - **Evaluation time** — from which point in time the calculation observes; a parameter of the question, never stored.
 
-The system of record is an append-only event log, for lifecycle data and for rule data alike. The engine takes the queried period and the evaluation time as coordinates and resolves every lookup under them: an event is visible when it was recorded no later than the evaluation time and is effective for the period. Every operation is a coordinate or a comparison of coordinates:
+The system of record is an append-only event log, for lifecycle data and for rule data alike. The engine takes the queried period and the evaluation time as coordinates and resolves every lookup under them: an event is visible when it was recorded no later than the evaluation time and is effective for the period. Among the visible events of a key the most recently recorded one wins, so that a correction replaces a value without touching it; of versioned rule data, the version with the latest valid-from date applies (Stepped vs. Continuous Validity). Every operation is a coordinate or a comparison of coordinates:
 
 | Question | Period | Evaluation time |
 |:---|:---|:---|
@@ -42,6 +42,8 @@ The system of record is an append-only event log, for lifecycle data and for rul
 | Retroactive correction | past | now, compared with past |
 | Earlier prediction | now | past |
 | Forecast | future | future |
+
+A forecast reads values that are already recorded and take effect later. Its evaluation time may be the present or lie in the future: both give the same result as long as nothing is recorded in between.
 
 ## Structure
 

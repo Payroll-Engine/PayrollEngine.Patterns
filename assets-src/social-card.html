@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body { width: 1200px; height: 630px; overflow: hidden; background: #141a33; font-family: 'DM Sans', sans-serif; color: #e2e8f0; position: relative; }
+  .glow { position: absolute; right: -160px; top: -200px; width: 640px; height: 640px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(47,133,90,0.45) 0%, rgba(43,108,176,0.25) 45%, rgba(20,26,51,0) 70%); }
+  .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+         background: linear-gradient(90deg, #2f855a 0 33.3%, #b7791f 33.3% 66.6%, #2b6cb0 66.6% 100%); }
+  .left { position: absolute; left: 90px; top: 120px; max-width: 660px; border-left: 6px solid #b7791f; padding-left: 36px; }
+  .title { font-size: 104px; font-weight: 800; line-height: 0.95; letter-spacing: 2px; }
+  .title .a { color: #f1f5f9; }
+  .title .b { color: #9ae6b4; }
+  .subtitle { margin-top: 22px; font-size: 30px; line-height: 1.3; color: #a0aec0; }
+  .chips { margin-top: 28px; display: flex; flex-wrap: nowrap; gap: 12px; white-space: nowrap; }
+  .chip { font-family: 'JetBrains Mono', monospace; font-size: 16px; padding: 8px 13px; border-radius: 6px; border: 1px solid; }
+  .chip.g { color: #9ae6b4; border-color: #2f855a; background: rgba(47,133,90,0.18); }
+  .chip.y { color: #fbd38d; border-color: #b7791f; background: rgba(183,121,31,0.18); }
+  .chip.l { color: #90cdf4; border-color: #2b6cb0; background: rgba(43,108,176,0.18); }
+  .chip.n { color: #cbd5e0; border-color: #4a5568; background: rgba(74,85,104,0.25); }
+  .url { position: absolute; left: 132px; bottom: 50px; font-size: 26px; color: #718096; }
+  .map { position: absolute; right: 64px; top: 112px; width: 320px; }
+  .node { color: #fff; font-size: 21px; font-weight: 500; padding: 14px 18px; border-radius: 6px; margin-bottom: 18px; text-align: center; }
+  .novel { background: #2f855a; border: 3px solid #9ae6b4; }
+  .payroll { background: #b7791f; border: 1px solid #fbd38d; }
+  .classic { background: #2b6cb0; border: 1px dashed #90cdf4; }
+  .label { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #a0aec0; letter-spacing: 2px; margin: 0 0 6px 2px; }
+</style>
+</head>
+<body>
+  <div class="glow"></div>
+  <div class="left">
+    <div class="title"><span class="a">PAYROLL</span><br><span class="b">PATTERNS</span></div>
+    <div class="subtitle">A pattern language for regulated periodic calculation</div>
+    <div class="chips">
+      <span class="chip g">41 PATTERNS</span>
+      <span class="chip y">12 ANTI-PATTERNS</span>
+      <span class="chip l">RUNNABLE C#</span>
+      <span class="chip n">OPEN SOURCE</span>
+    </div>
+  </div>
+  <div class="map">
+    <div class="label">TIME</div>
+    <div class="node novel">Tritemporal Event Sourcing</div>
+    <div class="label">COMPOSITION</div>
+    <div class="node payroll">Layered Regulation</div>
+    <div class="label">PIPELINE</div>
+    <div class="node payroll">Ordinal Pipeline</div>
+    <div class="label">DATA FOUNDATION</div>
+    <div class="node classic">Case Change</div>
+  </div>
+  <div class="url">patterns.payrollengine.org</div>
+  <div class="bar"></div>
+</body>
+</html>

@@ -72,10 +72,7 @@ public static class Structural
 
         public decimal Value(DateTime period, DateTime evaluationTime) =>
             facts.Where(x => x.ValidFrom <= period && x.Recorded <= evaluationTime)
-                .OrderBy(x => x.ValidFrom)
-                .ThenBy(x => x.Recorded)
-                .Select(x => x.Value)
-                .LastOrDefault();
+                .MaxBy(x => x.Recorded)?.Value ?? 0m;
     }
 
     /// <summary>

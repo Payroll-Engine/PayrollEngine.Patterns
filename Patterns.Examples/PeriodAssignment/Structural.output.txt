@@ -1,0 +1,8 @@
+P1 2026-01-01..2026-01-05, paid 2026-01-07
+  Assigned by pay date: cycle C1, version v1
+  Assigned by period end: cycle C1, version v1
+  Undeclared (cycle by pay date, version by period start): cycle C1, version v1
+P2 2026-01-06..2026-01-10, paid 2026-01-12
+  Assigned by pay date: cycle C2, version v2
+  Assigned by period end: cycle C1, version v1
+  Undeclared (cycle by pay date, version by period start): cycle C2, version v1

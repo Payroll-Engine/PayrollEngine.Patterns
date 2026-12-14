@@ -71,7 +71,6 @@ public static class RealWorld
             values.Where(x => (x.Scenario == null || x.Scenario == context.Scenario) &&
                               x.Created <= context.EvaluationDate && x.Start <= period)
                 .OrderBy(x => x.Scenario != null)
-                .ThenBy(x => x.Start)
                 .ThenBy(x => x.Created)
                 .Select(x => x.Value)
                 .LastOrDefault();

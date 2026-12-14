@@ -38,7 +38,7 @@ public static class RealWorld
         var periodEnd = periodStart.AddMonths(1).AddDays(-1);
         output.WriteLine(string.Create(CultureInfo.InvariantCulture,
             $"{periodStart:MMMM yyyy} as known on {knowledge.EvaluationDate:yyyy-MM-dd}: " +
-            $"{taxTables.Active(periodStart, knowledge)?.Name}"));
+            $"{taxTables.Active(periodEnd, knowledge)?.Name}"));
         foreach (var segment in caseValues.Segments(periodStart, periodEnd, knowledge))
         {
             var values = string.Join(", ", segment.Values.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Field} {x.Value:N2}")));
@@ -73,7 +73,8 @@ public static class RealWorld
     }
 
     /// <summary>
-    /// The 'VersionedData': stepped validity — one tax table version per period
+    /// The 'VersionedData': stepped validity — one tax table version per period,
+    /// the latest one valid at the period end
     /// </summary>
     internal sealed class TaxTables
     {
@@ -81,9 +82,9 @@ public static class RealWorld
 
         public void Publish(TaxTableVersion version) => versions.Add(version);
 
-        public TaxTableVersion? Active(DateTime periodStart, Knowledge knowledge) =>
+        public TaxTableVersion? Active(DateTime periodEnd, Knowledge knowledge) =>
             versions
-                .Where(x => knowledge.Includes(x.Published) && x.ValidFrom <= periodStart)
+                .Where(x => knowledge.Includes(x.Published) && x.ValidFrom <= periodEnd)
                 .MaxBy(x => x.ValidFrom);
     }
 

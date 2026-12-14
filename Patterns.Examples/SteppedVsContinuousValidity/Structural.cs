@@ -32,7 +32,7 @@ public static class Structural
     {
         output.WriteLine(string.Create(CultureInfo.InvariantCulture,
             $"Period {start:yyyy-MM-dd}..{end:yyyy-MM-dd}, evaluation {knowledge.EvaluationTime:yyyy-MM-dd}: " +
-            $"version {versions.Active(start, knowledge)?.Name}"));
+            $"version {versions.Active(end, knowledge)?.Name}"));
         foreach (var segment in timeData.Segments(start, end, knowledge))
         {
             var values = string.Join(", ", segment.Values.Select(x => string.Create(CultureInfo.InvariantCulture, $"{x.Field}={x.Value}")));
@@ -67,7 +67,8 @@ public static class Structural
     }
 
     /// <summary>
-    /// The 'VersionedData': stepped validity — exactly one version is active per period
+    /// The 'VersionedData': stepped validity — exactly one version is active per period,
+    /// the latest one valid at the period end
     /// </summary>
     internal sealed class VersionedData
     {
@@ -75,9 +76,9 @@ public static class Structural
 
         public void Append(Version version) => versions.Add(version);
 
-        public Version? Active(DateTime periodStart, Knowledge knowledge) =>
+        public Version? Active(DateTime periodEnd, Knowledge knowledge) =>
             versions
-                .Where(x => knowledge.Includes(x.Recorded) && x.ValidFrom <= periodStart)
+                .Where(x => knowledge.Includes(x.Recorded) && x.ValidFrom <= periodEnd)
                 .MaxBy(x => x.ValidFrom);
     }
 

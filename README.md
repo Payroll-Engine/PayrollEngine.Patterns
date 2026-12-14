@@ -11,6 +11,7 @@ Start with the [overview](docs/index.md): why a pattern language, the pattern ma
 | `docs` | Pattern and anti-pattern pages (MkDocs Material) |
 | `hooks` | MkDocs hooks: page description from the intent or the causes, build date on the home page, `llms.txt` site index for language models |
 | `overrides` | Theme override with the link preview tags (Open Graph, `docs/assets/images/social-card.png`) |
+| `assets-src` | Source of the social card (`social-card.html`), outside `docs` so that it is not published |
 | `Patterns.Examples` | Example code, one folder per pattern or anti-pattern; `*.output.txt` holds the expected output, `README.md` links the page |
 | `Patterns.Runner` | Console that runs a single example |
 | `Patterns.Tests` | Asserts that every example writes exactly its expected output; unit tests per pattern cover the edge cases the examples do not show |
@@ -35,6 +36,12 @@ mkdocs-serve.cmd
 The development server runs on http://localhost:8001.
 
 The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the site and publishes it. It runs on every push to `main` that changes the pages, the examples or the site configuration, and on manual trigger; it requires the Pages source *GitHub Actions* and the custom domain `patterns.payrollengine.org` in the repository settings. The workflow `CI` runs the same checks on pull requests, without publishing.
+
+The social card is rendered from `assets-src/social-card.html` with headless Edge (1200×630). It shows the pattern and anti-pattern counts — render it again when they change, from the repository root:
+
+```powershell
+Start-Process "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" -Wait -ArgumentList '--headless=new','--disable-gpu','--hide-scrollbars','--window-size=1200,630','--virtual-time-budget=5000',"--screenshot=$PWD\docs\assets\images\social-card.png","file:///$($PWD -replace '\\','/')/assets-src/social-card.html"
+```
 
 ## Adding a Pattern
 

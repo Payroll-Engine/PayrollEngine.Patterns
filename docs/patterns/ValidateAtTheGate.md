@@ -114,5 +114,6 @@ The real-world code validates employment case changes: the exit date must not pr
 
 - **Poka-yoke** — mistake-proofing at the point of entry.
 - **[Period Guard](PeriodGuard.md)** — the counterpart for the run context, checked at the start of the run.
+- **[Regulation-Driven Form](RegulationDrivenForm.md)** — the form whose input passes the gate.
 - **[Progressive Availability](ProgressiveAvailability.md)** — decides what may be entered at all.
 - **[Late Validation](../antipatterns/LateValidation.md)** (anti-pattern) — field validity checked at run time instead of at entry.

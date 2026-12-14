@@ -51,6 +51,18 @@ public class DirectTargetPeriodComputationTests
     }
 
     [Fact]
+    public void Value_CorrectionRecordedAfterPlannedValue_LatestRecordedWins()
+    {
+        var log = Log();
+        // an open-ended correction from March, recorded after the value planned from July
+        log.Append(new Structural.Fact(12m, ValidFrom: Month(3), Recorded: Recorded.AddDays(10)));
+
+        Assert.Equal(15m, log.Value(Month(8), Recorded));
+        Assert.Equal(12m, log.Value(Month(8), Recorded.AddDays(10)));
+        Assert.Equal(10m, log.Value(Month(2), Recorded.AddDays(10)));
+    }
+
+    [Fact]
     public void Salary_ScenarioValue_InvisibleInProduction()
     {
         var log = ForecastLog();
@@ -79,7 +91,7 @@ public class DirectTargetPeriodComputationTests
     private static Structural.EventLog Log()
     {
         var log = new Structural.EventLog();
-        log.Append(new Structural.Fact(10m, ValidFrom: Month(1), Recorded: Recorded));
+        log.Append(new Structural.Fact(10m, ValidFrom: Month(1), Recorded: Recorded.AddDays(-1)));
         log.Append(new Structural.Fact(15m, ValidFrom: Month(7), Recorded: Recorded));
         return log;
     }

@@ -109,4 +109,6 @@ The real-world code builds the employee entry form of three payrolls. Acme combi
 - **Model-Driven UI** — the classic approach; here the model is the composed regulation.
 - **[Layered Regulation](LayeredRegulation.md)** — the layers the form is composed from.
 - **[Progressive Availability](ProgressiveAvailability.md)** — decides which fields of the form are offered.
+- **[Validate at the Gate](ValidateAtTheGate.md)** — checks what the form submits before it is stored.
+- **[Derived Default](DerivedDefault.md)** — fills the dependent fields of the form from the values entered.
 - **[Case Slot](CaseSlot.md)** — offers several instances of a case in the form.

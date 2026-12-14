@@ -96,6 +96,7 @@ nav:
     - Evaluation Point: patterns/EvaluationPoint.md
     - Applicability vs. Knowledge: patterns/ApplicabilityVsKnowledge.md
     - Stepped vs. Continuous Validity: patterns/SteppedVsContinuousValidity.md
+    - Period Assignment: patterns/PeriodAssignment.md
     - Temporal Value Semantics: patterns/TemporalValueSemantics.md
     - Segment-Preserving Arithmetic: patterns/SegmentPreservingArithmetic.md
     - Self-Expiring Value: patterns/SelfExpiringValue.md

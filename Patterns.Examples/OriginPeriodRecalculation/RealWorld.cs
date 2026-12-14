@@ -76,10 +76,7 @@ public static class RealWorld
 
         public decimal Salary(DateTime period, DateTime evaluationDate) =>
             values.Where(x => x.Created <= evaluationDate && x.Start <= period)
-                .OrderBy(x => x.Start)
-                .ThenBy(x => x.Created)
-                .Select(x => x.Salary)
-                .LastOrDefault();
+                .MaxBy(x => x.Created)?.Salary ?? 0m;
 
         public IReadOnlyList<DateTime> AffectedPeriods(DateTime lastEvaluation, DateTime current)
         {

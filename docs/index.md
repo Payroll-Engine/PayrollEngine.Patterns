@@ -51,7 +51,8 @@ graph LR
   SL --> GVS["Global Value Scope"]
   TES --> EP["Evaluation Point"]
   TES --> SCV["Stepped vs. Continuous Validity"]
-  TES --> TVS["Temporal Value Semantics"]
+  SCV --> TVS["Temporal Value Semantics"]
+  SCV --> PAS["Period Assignment"]
   SCV --> SEV["Self-Expiring Value"]
   EP --> AVK["Applicability vs. Knowledge"]
   EP --> OPR["Origin-Period Recalculation"]
@@ -60,7 +61,8 @@ graph LR
   EP --> ECE["Evaluation Context Echo"]
   EP --> TPT["Time-Pinned Test"]
   TPT --> EO["External Oracle"]
-  NS --> DTP["Direct Target-Period Computation"]
+  EP --> DTP["Direct Target-Period Computation"]
+  NS --> DTP
   OPR --> DS["Difference Settlement"]
   OPR --> BP["Baseline Preservation"]
   OPR --> LPA["Latest-per-Period Aggregation"]
@@ -79,15 +81,17 @@ graph LR
   RDF --> DD["Derived Default"]
   OP["Ordinal Pipeline"] --> CA["Constrained Accumulator"]
   OP --> PG["Period Guard"]
+  OP --> SP
   OP --> PB["Payrun Blackboard"]
-  DCIE["Deterministic Core, Intelligent Edge"] --> ECE
+  DCIE["Deterministic Core, Intelligent Edge"] --> EBP
+  DCIE --> ECE
 
   classDef novel fill:#2f855a,stroke:#9ae6b4,stroke-width:3px,color:#ffffff
   classDef payroll fill:#b7791f,stroke:#fbd38d,stroke-width:1px,color:#ffffff
   classDef classic fill:#2b6cb0,stroke:#90cdf4,stroke-width:1px,stroke-dasharray:4 3,color:#ffffff
 
   class AV,TES,EP,SCV,TVS,AVK,ECE,DTP,SPA,DCIE novel
-  class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS,SL,GVS,RBG,TPT,DRR payroll
+  class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS,SL,GVS,RBG,TPT,DRR,PAS payroll
   class CC,SNE,NS,AR,BP,STUB,RDF,PG,EBP,SEV,RS,PB,PA,VG,DD,EO classic
   click AV href "patterns/AddressableValue/" "Make the single typed value — not the record — the unit of storage and change, addressed by scope, field and slot, so that every attribute keeps its own timeline."
   click CC href "patterns/CaseChange/" "Let every value enter the store through a change set that records who entered which values together and why, and undo a change by a compensating change instead of a deletion."
@@ -100,6 +104,7 @@ graph LR
   click EP href "patterns/EvaluationPoint/" "Bind a complete calculation — not only a data query — to an arbitrary knowledge state, past or future, by making the observation time an input of the calculation engine."
   click SCV href "patterns/SteppedVsContinuousValidity/" "Model rule sets and reference tables as versions that replace each other whole, and lifecycle data as field values that start, end and overlap — and resolve both under the same knowledge filter."
   click TVS href "patterns/TemporalValueSemantics/" "Declare per field how its values fill a period — prorated by days, held from their start, aggregated as events, or without any period reference — so that no formula has to decide it."
+  click PAS href "patterns/PeriodAssignment/" "Declare once per calendar which date of a pay period — its pay date or its period end — assigns the period to its cycle and to its rule version, so that the tax year and the rules of a period cannot disagree."
   click SEV href "patterns/SelfExpiringValue/" "Give a temporary value its end date when it is recorded, so that it expires by itself instead of waiting for someone to record its stop."
   click AVK href "patterns/ApplicabilityVsKnowledge/" "Separate the two questions every recalculation asks — which rules apply, and what is known — into two independent filters, so that a past period is recalculated with its own rules and with today's facts."
   click OPR href "patterns/OriginPeriodRecalculation/" "Enter a correction with the date it originates from, recalculate the affected past periods with their own rules, and settle the difference in the current period."
@@ -140,7 +145,7 @@ graph LR
 
 Point to a pattern on the map to see its intent, select it to open its page. The navigation marks each pattern with the same color.
 
-The language rests on a data foundation — the single value, not the record, is the unit of storage (Addressable Value), and every value enters the system through a change set that carries its history (Case Change) — and has three roots: **time** (Tritemporal Event Sourcing), **composition** (Layered Regulation) and **pipeline** (Ordinal Pipeline).
+The language rests on a data foundation — the single value, not the record, is the unit of storage (Addressable Value), and every value enters the system through a change set that carries its history (Case Change) — and has three roots: **time** (Tritemporal Event Sourcing), **composition** (Layered Regulation) and **pipeline** (Ordinal Pipeline). A fourth entry point lies outside the calculation: **governance** (Deterministic Core, Intelligent Edge) states how AI works with the core without becoming part of it.
 
 The time root in detail: [Tritemporal Event Sourcing: The Missing Time Axis in Your Event Store](https://giannoudis.hashnode.dev/tritemporal-event-sourcing-the-missing-time-axis-in-your-event-store).
 
@@ -195,7 +200,7 @@ How values are stored and changed: the single value is the unit of storage, and 
 
 ### Temporal
 
-How values and rules behave over time: valid time, knowledge time and evaluation time, and values that change within a period.
+How values and rules behave over time: valid time, knowledge time and evaluation time, the date that assigns a period to its cycle and its rules, and values that change within a period.
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
@@ -203,6 +208,7 @@ How values and rules behave over time: valid time, knowledge time and evaluation
 | [Evaluation Point](patterns/EvaluationPoint.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
 | [Applicability vs. Knowledge](patterns/ApplicabilityVsKnowledge.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
 | [Stepped vs. Continuous Validity](patterns/SteppedVsContinuousValidity.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
+| [Period Assignment](patterns/PeriodAssignment.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Temporal Value Semantics](patterns/TemporalValueSemantics.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
 | [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
 | [Self-Expiring Value](patterns/SelfExpiringValue.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
@@ -350,6 +356,7 @@ The central concepts of the engine and the patterns that describe them:
 | Case value, addressed by scope, case field and case slot | [Addressable Value](patterns/AddressableValue.md) |
 | Case change: values are recorded, never modified | [Case Change](patterns/CaseChange.md) |
 | Evaluation date of payrun jobs and case value queries | [Evaluation Point](patterns/EvaluationPoint.md) |
+| Pay date, cycle assignment and regulation date of a payrun job | [Period Assignment](patterns/PeriodAssignment.md) |
 | Payroll layers and override keys | [Layered Regulation](patterns/LayeredRegulation.md) |
 | Regulations for rules, lookups for rates and tables | [Rules/Data Separation](patterns/RulesDataSeparation.md) |
 | Wage type number as execution order | [Ordinal Pipeline](patterns/OrdinalPipeline.md) |

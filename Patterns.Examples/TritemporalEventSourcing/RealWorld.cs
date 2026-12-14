@@ -60,7 +60,8 @@ public static class RealWorld
         decimal Contribution);
 
     /// <summary>
-    /// The 'EventLog': lifecycle data and rule data, both resolved under the same coordinates
+    /// The 'EventLog': lifecycle data and rule data, both resolved under the same coordinates —
+    /// the most recently created salary, and the rate version with the latest valid-from date
     /// </summary>
     internal sealed class TimeCube
     {
@@ -73,10 +74,7 @@ public static class RealWorld
 
         public decimal Salary(DateTime period, DateTime evaluationDate) =>
             salaries.Where(x => x.Created <= evaluationDate && x.Start <= period)
-                .OrderBy(x => x.Start)
-                .ThenBy(x => x.Created)
-                .Select(x => x.Value)
-                .LastOrDefault();
+                .MaxBy(x => x.Created)?.Value ?? 0m;
 
         public decimal Rate(DateTime period, DateTime evaluationDate) =>
             rates.Where(x => x.Created <= evaluationDate && x.ValidFrom <= period)

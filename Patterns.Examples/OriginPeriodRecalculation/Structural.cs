@@ -57,10 +57,7 @@ public static class Structural
 
         public decimal Value(DateTime period, DateTime evaluation) =>
             facts.Where(x => x.Recorded <= evaluation && x.ValidFrom <= period)
-                .OrderBy(x => x.ValidFrom)
-                .ThenBy(x => x.Recorded)
-                .Select(x => x.Value)
-                .LastOrDefault();
+                .MaxBy(x => x.Recorded)?.Value ?? 0m;
 
         public IReadOnlyList<DateTime> AffectedPeriods(DateTime lastEvaluation, DateTime current)
         {

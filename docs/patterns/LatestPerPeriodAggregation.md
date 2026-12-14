@@ -103,4 +103,6 @@ The real-world code stores a gross of 5,000 for January to March; the April payr
 - **[Baseline Preservation](BaselinePreservation.md)** — the newest stored result is also the baseline of the next correction.
 - **[Evaluation Point](EvaluationPoint.md)** — the aggregation as known at an evaluation time.
 - **[Direct Target-Period Computation](DirectTargetPeriodComputation.md)** — derives cumulative values from the log instead of results.
+- **[Double-Run Regression](DoubleRunRegression.md)** — the test that exposes an aggregation counting a period twice.
+- **[Period Assignment](PeriodAssignment.md)** — decides which periods belong to the cycle that is aggregated.
 - **[Naive Period Sum](../antipatterns/NaivePeriodSum.md)** (anti-pattern) — all results of a period summed after a correction.

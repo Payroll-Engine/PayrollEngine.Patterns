@@ -130,7 +130,8 @@ Every output line names the period and the evaluation point it was computed unde
 - **[Tritemporal Event Sourcing](TritemporalEventSourcing.md)** — the root pattern; the evaluation point is its third time axis.
 - **[Addressable Value](AddressableValue.md)**, **[Case Change](CaseChange.md)** — the data foundation whose values the evaluation point filters.
 - **[Applicability vs. Knowledge](ApplicabilityVsKnowledge.md)** — refines the two filters for versioned rule sets.
-- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)**, **[Named Scenario](NamedScenario.md)**, **[Audit Replay](AuditReplay.md)** — build on the evaluation point.
+- **[Origin-Period Recalculation](OriginPeriodRecalculation.md)**, **[Named Scenario](NamedScenario.md)**, **[Audit Replay](AuditReplay.md)**, **[Direct Target-Period Computation](DirectTargetPeriodComputation.md)** — build on the evaluation point.
+- **[Time-Pinned Test](TimePinnedTest.md)** — makes the evaluation point explicit in the test data.
 - **[Evaluation Context Echo](EvaluationContextEcho.md)** — carries the evaluation point through every derived artifact.
 - Fowler: *Event Sourcing*, *Temporal Object*.
 - [*Time Travel*](http://manfred-lange.com/publications/TimeTravel.pdf) (Arnoldi, Beck, Bieri, Lange; EuroPLoP 1999): *Perspective* — a point of view into the history of a versioned object; the evaluation point makes it an input of the calculation.

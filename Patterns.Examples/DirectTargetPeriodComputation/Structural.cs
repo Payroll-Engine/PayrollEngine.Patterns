@@ -14,7 +14,7 @@ public static class Structural
     public static void Run(TextWriter output)
     {
         var log = new EventLog();
-        log.Append(new Fact(10m, ValidFrom: Month(1), Recorded: Recorded));
+        log.Append(new Fact(10m, ValidFrom: Month(1), Recorded: Recorded.AddDays(-1)));
         log.Append(new Fact(15m, ValidFrom: Month(7), Recorded: Recorded));
 
         var rule = new CappedRule(Cap: 130m);
@@ -45,7 +45,8 @@ public static class Structural
     internal sealed record TargetContext(DateTime Period, DateTime EvaluationTime);
 
     /// <summary>
-    /// The 'EventLog': append-only log; the value of any period is derived from it
+    /// The 'EventLog': append-only log; the value of any period is derived from it —
+    /// the most recently recorded fact that is known and valid for the period
     /// </summary>
     internal sealed class EventLog
     {
@@ -55,10 +56,7 @@ public static class Structural
 
         public decimal Value(DateTime period, DateTime evaluationTime) =>
             facts.Where(x => x.Recorded <= evaluationTime && x.ValidFrom <= period)
-                .OrderBy(x => x.ValidFrom)
-                .ThenBy(x => x.Recorded)
-                .Select(x => x.Value)
-                .LastOrDefault();
+                .MaxBy(x => x.Recorded)?.Value ?? 0m;
     }
 
     /// <summary>

@@ -54,7 +54,8 @@ public static class Structural
     internal sealed record Coordinates(DateTime Period, DateTime Evaluation);
 
     /// <summary>
-    /// The 'EventLog': append-only; the transaction time is unique per key, so every evaluation time has one answer
+    /// The 'EventLog': append-only; the transaction time is unique per key, so every evaluation time has one answer:
+    /// the most recently recorded event that is visible and effective for the period
     /// </summary>
     internal sealed class EventLog
     {
@@ -74,10 +75,7 @@ public static class Structural
 
         public decimal Resolve(string key, Coordinates coordinates) =>
             events.Where(x => x.Key == key && x.Recorded <= coordinates.Evaluation && x.ValidFrom <= coordinates.Period)
-                .OrderBy(x => x.ValidFrom)
-                .ThenBy(x => x.Recorded)
-                .Select(x => x.Value)
-                .LastOrDefault();
+                .MaxBy(x => x.Recorded)?.Value ?? 0m;
     }
 
     /// <summary>

@@ -107,5 +107,6 @@ The real-world code derives the vacation days as five weeks of the working days 
 ## Related Patterns
 
 - **Smart Defaults** — the interaction design principle; here the defaults are rules of the regulation.
+- **[Regulation-Driven Form](RegulationDrivenForm.md)** — the form whose dependent fields the build rules fill.
 - **[Progressive Availability](ProgressiveAvailability.md)** — case relations carry availability along the same dependencies.
 - **[Validate at the Gate](ValidateAtTheGate.md)** — a derived value passes the same validation as an entered one.
