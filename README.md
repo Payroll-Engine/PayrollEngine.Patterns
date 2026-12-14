@@ -9,12 +9,13 @@ Start with the [overview](docs/index.md): why a pattern language, the pattern ma
 | Folder | Content |
 |:---|:---|
 | `docs` | Pattern and anti-pattern pages (MkDocs Material) |
-| `hooks` | MkDocs hooks: page description from the intent or the causes, build date on the home page, `llms.txt` site index for language models |
+| `hooks` | MkDocs hooks: page description from the intent or the causes, build date on the home page, `llms.txt` site index and `llms-full.txt` full text for language models |
+| `skills` | Agent skills ([Agent Skills](https://agentskills.io) format): `payroll-patterns-review` reviews a system for the anti-patterns and links the refactored solutions, `payroll-patterns-test` writes its regression tests — copy the folder of a skill into the skills folder of your agent |
 | `overrides` | Theme override with the link preview tags (Open Graph, `docs/assets/images/social-card.png`) |
 | `assets-src` | Source of the social card (`social-card.html`), outside `docs` so that it is not published |
 | `Patterns.Examples` | Example code, one folder per pattern or anti-pattern; `*.output.txt` holds the expected output, `README.md` links the page |
 | `Patterns.Runner` | Console that runs a single example |
-| `Patterns.Tests` | Asserts that every example writes exactly its expected output; unit tests per pattern cover the edge cases the examples do not show |
+| `Patterns.Tests` | Asserts that every example writes exactly its expected output; unit tests per pattern cover the edge cases the examples do not show; `SkillTests` keep the skills in line with the anti-pattern pages |
 
 The pages include the example code and the expected output from `Patterns.Examples` — there is one source for code, test and documentation.
 

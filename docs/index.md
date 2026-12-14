@@ -186,6 +186,10 @@ dotnet run --project Patterns.Tests
 dotnet run --project Patterns.Runner -- EvaluationPoint.RealWorld
 ```
 
+## AI Agents
+
+Language models find the site index in [`llms.txt`](https://patterns.payrollengine.org/llms.txt) and the text of all pages in one file in [`llms-full.txt`](https://patterns.payrollengine.org/llms-full.txt). Two agent skills apply the language to an existing system: [`payroll-patterns-review`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review) reviews it for the anti-patterns ([Review an Existing System](start.md#review)), [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test) writes its regression tests ([Test and Release Rule Changes](start.md#testing)). Copy the folder of a skill into the skill folder of your agent, for example `.cursor/skills/` or `.claude/skills/`.
+
 ## Patterns
 
 ### Data Foundation

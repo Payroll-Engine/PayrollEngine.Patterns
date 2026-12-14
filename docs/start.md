@@ -88,6 +88,8 @@ Payroll tests depend on dates, and their expected values are easily copied from 
 
 *Prevents:* [Naive Period Sum](antipatterns/NaivePeriodSum.md). *Read next:* [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md), [Audit Replay](patterns/AuditReplay.md).
 
+An AI coding agent writes such tests with the agent skill [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test): it applies these three patterns and the test scenario of each anti-pattern in the test framework of the system at hand.
+
 ## Use AI Without Losing Auditable Results { #ai }
 
 AI can draft rules, find changed parameters and explain results. Inside the calculation, its answers vary between calls and versions, and a payslip can no longer be reproduced.
@@ -101,3 +103,5 @@ AI can draft rules, find changed parameters and explain results. Inside the calc
 ## Review an Existing System { #review }
 
 The [anti-patterns](index.md#anti-patterns) serve as a checklist: compare the *Symptoms* of each anti-pattern with the system, and use its *Detection* section to find it in code or data. The *Refactored Solution* leads to the pattern that replaces it.
+
+An AI coding agent runs this review with the agent skill [`payroll-patterns-review`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review): it searches code, schema and data for the signals of each anti-pattern, confirms a suspicion with the page, and reports each finding with its evidence, the refactored solution and the test that detects it. The skill links the pages instead of copying them, so the agent needs web access to confirm a finding.

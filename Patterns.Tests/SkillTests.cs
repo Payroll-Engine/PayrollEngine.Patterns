@@ -1,0 +1,79 @@
+using System.Text.RegularExpressions;
+using Xunit;
+
+namespace PayrollEngine.Patterns.Tests;
+
+/// <summary>
+/// The agent skills list every anti-pattern and link existing pages only
+/// </summary>
+public partial class SkillTests
+{
+    private const string SiteUrl = "https://patterns.payrollengine.org/";
+
+    private static readonly string Root = FindRoot();
+
+    private static readonly string[] Skills = Directory.GetDirectories(Path.Combine(Root, "skills"))
+        .Select(Path.GetFileName).ToArray()!;
+
+    public static TheoryData<string, string> SkillAntiPatterns
+    {
+        get
+        {
+            var data = new TheoryData<string, string>();
+            var antiPatterns = Directory.GetFiles(Path.Combine(Root, "docs", "antipatterns"), "*.md")
+                .Select(Path.GetFileNameWithoutExtension);
+            foreach (var skill in Skills)
+            {
+                foreach (var antiPattern in antiPatterns)
+                {
+                    data.Add(skill, antiPattern!);
+                }
+            }
+            return data;
+        }
+    }
+
+    public static TheoryData<string> SkillNames => new(Skills);
+
+    [Theory]
+    [MemberData(nameof(SkillAntiPatterns))]
+    public void Skill_AntiPattern_HasRow(string skill, string antiPattern)
+    {
+        Assert.Contains($"]({SiteUrl}antipatterns/{antiPattern}/)", ReadSkill(skill));
+    }
+
+    [Theory]
+    [MemberData(nameof(SkillNames))]
+    public void Skill_SiteLinks_Exist(string skill)
+    {
+        var missing = SiteLink().Matches(ReadSkill(skill))
+            .Select(match => match.Groups[1].Value)
+            .Where(page => !File.Exists(Path.Combine(Root, "docs", page + ".md")))
+            .ToList();
+
+        Assert.Empty(missing);
+    }
+
+    [Theory]
+    [MemberData(nameof(SkillNames))]
+    public void Skill_FrontMatter_NamesItsFolder(string skill)
+    {
+        Assert.StartsWith($"---\nname: {skill}\n", ReadSkill(skill).Replace("\r\n", "\n"));
+    }
+
+    private static string ReadSkill(string skill) =>
+        File.ReadAllText(Path.Combine(Root, "skills", skill, "SKILL.md"));
+
+    private static string FindRoot()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory != null && !File.Exists(Path.Combine(directory.FullName, "mkdocs.yml")))
+        {
+            directory = directory.Parent;
+        }
+        return directory?.FullName ?? throw new DirectoryNotFoundException("Repository root with mkdocs.yml not found");
+    }
+
+    [GeneratedRegex(@"https://patterns\.payrollengine\.org/((?:patterns|antipatterns)/\w+|start)/")]
+    private static partial Regex SiteLink();
+}

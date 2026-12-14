@@ -35,6 +35,8 @@ This file contains the full text of all pages in navigation order; each page sta
 OPTIONAL = """## Optional
 
 - [Full text](https://patterns.payrollengine.org/llms-full.txt): All pages in one file — example outputs included, example code linked to the repository
+- [Agent skill payroll-patterns-review](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review): Reviews a system for the anti-patterns — signals in code, confirmation with the page, findings with evidence, refactored solution and test
+- [Agent skill payroll-patterns-test](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test): Writes regression tests with pinned times, expected values from outside the system, repeated runs and the test scenario of each anti-pattern
 - [Payroll Engine](https://payrollengine.org/): The open-source payroll framework whose architecture the patterns describe
 - [Payroll Engine llms.txt](https://payrollengine.org/llms.txt): Site index of the Payroll Engine documentation
 - [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml): Issue form for systems that apply a pattern or show an anti-pattern
