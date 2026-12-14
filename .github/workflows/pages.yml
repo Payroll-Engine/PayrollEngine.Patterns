@@ -15,6 +15,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -65,6 +66,23 @@ jobs:
         with:
           path: site
           name: github-pages-${{ github.run_attempt }}
+
+      # The artifact list of a run lags behind the upload, and deploy-pages reads it only once
+      - name: Wait for Pages artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT: github-pages-${{ github.run_attempt }}
+        run: |
+          for attempt in $(seq 1 30); do
+            if gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" \
+                --jq '.artifacts[].name' | grep -qx "$ARTIFACT"; then
+              echo "$ARTIFACT listed after $(( (attempt - 1) * 5 )) s"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::$ARTIFACT not listed after 150 s"
+          exit 1
 
       - name: Deploy to GitHub Pages
         id: deployment
