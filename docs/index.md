@@ -2,7 +2,7 @@
 
 A pattern language for **regulated periodic calculation**: applying effective-dated rules to effective-dated facts, period by period, with results that must be reproducible to the cent. Payroll is the primary domain; insurance premium rating, pension administration and utility billing face the same forces.
 
-The language complements the general catalogs — the Gang of Four, Fowler's *Patterns of Enterprise Application Architecture* and his temporal and accounting patterns — with the forces specific to this domain: rules that change by effective date, corrections that reach back into closed periods, values that change in the middle of a period, and calculations that must be repeated under an earlier or a later knowledge state.
+The language complements the general catalogs — the Gang of Four ([*Design Patterns*](https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-9780201633610)), Fowler's [*Patterns of Enterprise Application Architecture*](https://martinfowler.com/eaaCatalog/) and his [temporal](https://martinfowler.com/eaaDev/timeNarrative.html) and [accounting](https://martinfowler.com/eaaDev/AccountingNarrative.html) patterns — with the forces specific to this domain: rules that change by effective date, corrections that reach back into closed periods, values that change in the middle of a period, and calculations that must be repeated under an earlier or a later knowledge state.
 
 ## Why a Pattern Language
 
@@ -117,6 +117,8 @@ graph LR
 Point to a pattern on the map to see its intent, select it to open its page. The navigation marks each pattern with the same color.
 
 The language rests on a data foundation — the single value, not the record, is the unit of storage (Addressable Value), and every value enters the system through a change set that carries its history (Case Change) — and has three roots: **time** (Tritemporal Event Sourcing), **composition** (Layered Regulation) and **pipeline** (Ordinal Pipeline).
+
+The time root in detail: [Tritemporal Event Sourcing: The Missing Time Axis in Your Event Store](https://giannoudis.hashnode.dev/tritemporal-event-sourcing-the-missing-time-axis-in-your-event-store).
 
 ## Page Structure
 
@@ -288,3 +290,26 @@ An anti-pattern is a recurring solution that looks reasonable and produces wrong
 | [Context Stripping](antipatterns/ContextStripping.md) | A result silently reflects "now" instead of the requested knowledge state | [Evaluation Context Echo](patterns/EvaluationContextEcho.md) |
 | [Double Negation](antipatterns/DoubleNegation.md) | Net pay wrong by twice the deductions | [Constrained Accumulator](patterns/ConstrainedAccumulator.md) |
 | [Model in the Calculation Path](antipatterns/ModelInCalculationPath.md) | Results not reproducible, cost per payslip | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) |
+
+## Payroll Engine
+
+The language is derived from the architecture of the [Payroll Engine](https://payrollengine.org), an open-source framework for payroll applications (.NET, MIT). The patterns name the design decisions behind its concepts; the engine is one implementation of them, not a prerequisite — the examples on these pages run without it.
+
+| Resource | Content | Relation to the patterns |
+|:---|:---|:---|
+| [payrollengine.org](https://payrollengine.org) | Concepts, guides and API reference of the engine | The *Known Uses* section of each pattern links the concept that implements it |
+| [PayrollEngine on GitHub](https://github.com/Payroll-Engine/PayrollEngine) | Main repository: Docker stack, payroll examples, automated tests, JSON schemas and the map of all repositories | The tests show patterns in complete payrolls, for instance [retroactive payruns](https://github.com/Payroll-Engine/PayrollEngine/tree/main/Tests/RetroPayroll.Test), [forecasts](https://github.com/Payroll-Engine/PayrollEngine/tree/main/Tests/ForecastPayroll.Test) and [regulation layers](https://github.com/Payroll-Engine/PayrollEngine/tree/main/Tests/DerivedPayroll.Test) |
+
+The central concepts of the engine and the patterns that describe them:
+
+| Payroll Engine concept | Pattern |
+|:---|:---|
+| Case value, addressed by scope, case field and case slot | [Addressable Value](patterns/AddressableValue.md) |
+| Case change: values are recorded, never modified | [Case Change](patterns/CaseChange.md) |
+| Evaluation date of payrun jobs and case value queries | [Evaluation Point](patterns/EvaluationPoint.md) |
+| Payroll layers and override keys | [Layered Regulation](patterns/LayeredRegulation.md) |
+| Regulations for rules, lookups for rates and tables | [Rules/Data Separation](patterns/RulesDataSeparation.md) |
+| Wage type number as execution order | [Ordinal Pipeline](patterns/OrdinalPipeline.md) |
+| Collector with minimum and maximum result | [Constrained Accumulator](patterns/ConstrainedAccumulator.md) |
+| Retroactive calculation | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) |
+| Forecast | [Named Scenario](patterns/NamedScenario.md) |

@@ -30,6 +30,9 @@ plugins:
   - search:
       lang: en
 
+hooks:
+  - hooks/last_updated.py
+
 markdown_extensions:
   - tables
   - admonition

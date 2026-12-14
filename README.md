@@ -9,6 +9,7 @@ Start with the [overview](docs/index.md): why a pattern language, the pattern ma
 | Folder | Content |
 |:---|:---|
 | `docs` | Pattern and anti-pattern pages (MkDocs Material) |
+| `hooks` | MkDocs hook that adds the build date to the home page |
 | `Patterns.Examples` | Example code, one folder per pattern or anti-pattern; `*.output.txt` holds the expected output, `README.md` links the page |
 | `Patterns.Runner` | Console that runs a single example |
 | `Patterns.Tests` | Asserts that every example writes exactly its expected output; unit tests per pattern cover the edge cases the examples do not show |
@@ -32,7 +33,7 @@ mkdocs-serve.cmd
 
 The development server runs on http://localhost:8001.
 
-The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the site and publishes it. It runs on manual trigger only and requires the Pages source *GitHub Actions* in the repository settings.
+The workflow `Deploy to GitHub Pages` builds and tests the examples, builds the site and publishes it. It runs on every push to `main` that changes the pages, the examples or the site configuration, and on manual trigger; it requires the Pages source *GitHub Actions* in the repository settings. The workflow `CI` runs the same checks on pull requests, without publishing.
 
 ## Adding a Pattern
 

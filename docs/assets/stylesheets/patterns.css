@@ -84,6 +84,38 @@
   opacity: 1;
 }
 
+/* ── External links: arrow as on payrollengine.org, in the link color ── */
+
+.md-typeset a[href^="http"]::after {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-left: 0.25em;
+  vertical-align: middle;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='19' x2='19' y2='5'/%3E%3Cpolyline points='8 5 19 5 19 16'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='19' x2='19' y2='5'/%3E%3Cpolyline points='8 5 19 5 19 16'/%3E%3C/svg%3E") no-repeat center / contain;
+  opacity: 0.7;
+  transition: opacity 0.15s;
+}
+
+.md-typeset a[href^="http"]:hover::after {
+  opacity: 1;
+}
+
+.md-typeset a[href^="http"]:has(> img)::after {
+  content: none;
+}
+
+/* ── Home page build date (hooks/last_updated.py) ────────────── */
+
+.md-typeset .pe-updated {
+  margin-top: -0.8em;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.7rem;
+}
+
 /* ── Pattern map legend (index.md) ───────────────────────────── */
 
 .pe-legend {

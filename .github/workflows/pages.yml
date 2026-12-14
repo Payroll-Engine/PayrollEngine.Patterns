@@ -1,7 +1,16 @@
 name: Deploy to GitHub Pages
 
-# Manual trigger only: a published Pages site is public, even for a private repository
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - 'hooks/**'
+      - 'Patterns.Examples/**'
+      - 'Patterns.Tests/**'
+      - 'mkdocs.yml'
+      - 'requirements.txt'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
