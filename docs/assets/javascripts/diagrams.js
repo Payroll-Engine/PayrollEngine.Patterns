@@ -97,6 +97,38 @@
     });
   }
 
+  // Mermaid stores the tooltip of a click line in a title attribute, which browsers do not show on SVG elements
+  function attachTooltips(figure) {
+    const canvas = figure.querySelector('.pe-diagram-canvas');
+    const tooltip = document.createElement('div');
+    tooltip.className = 'pe-diagram-tooltip';
+    tooltip.setAttribute('role', 'tooltip');
+    figure.append(tooltip);
+    const hide = () => tooltip.classList.remove('pe-diagram-tooltip--visible');
+
+    canvas.querySelectorAll('svg [title]').forEach((element) => {
+      const text = element.getAttribute('title');
+      element.removeAttribute('title');
+      element.addEventListener('mouseenter', () => {
+        tooltip.textContent = text;
+        const frame = figure.getBoundingClientRect();
+        const node = element.getBoundingClientRect();
+        const width = tooltip.offsetWidth;
+        const height = tooltip.offsetHeight;
+        const left = node.left + node.width / 2 - frame.left - width / 2;
+        let top = node.bottom - frame.top + 6;
+        if (top + height > frame.height && node.top - frame.top - height - 6 > 0) {
+          top = node.top - frame.top - height - 6;
+        }
+        tooltip.style.left = Math.max(4, Math.min(left, frame.width - width - 4)) + 'px';
+        tooltip.style.top = top + 'px';
+        tooltip.classList.add('pe-diagram-tooltip--visible');
+      });
+      element.addEventListener('mouseleave', hide);
+    });
+    canvas.addEventListener('mousedown', hide);
+  }
+
   async function render() {
     const blocks = document.querySelectorAll('pre.pe-diagram');
     let index = 0;
@@ -109,6 +141,7 @@
         '<div class="pe-diagram-canvas">' + svg + '</div>';
       block.replaceWith(figure);
       attachZoom(figure);
+      attachTooltips(figure);
     }
   }
 

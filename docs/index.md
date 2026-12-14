@@ -65,56 +65,56 @@ graph LR
   class AV,TES,EP,SCV,TVS,AVK,ECE,DTP,SPA,DCIE novel
   class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS,SL,GVS,RBG,TPT,DRR payroll
   class CC,SNE,NS,AR,BP,STUB,RDF,PG,EBP,SEV,RS,PB,PA,VG,DD,EO classic
-  click AV href "patterns/AddressableValue/"
-  click CC href "patterns/CaseChange/"
-  click TES href "patterns/TritemporalEventSourcing/"
-  click SNE href "patterns/SupplementNeverEdit/"
-  click CS href "patterns/CancellationStrategy/"
-  click SLOT href "patterns/CaseSlot/"
-  click SL href "patterns/ScopeLadder/"
-  click GVS href "patterns/GlobalValueScope/"
-  click EP href "patterns/EvaluationPoint/"
-  click SCV href "patterns/SteppedVsContinuousValidity/"
-  click TVS href "patterns/TemporalValueSemantics/"
-  click SEV href "patterns/SelfExpiringValue/"
-  click AVK href "patterns/ApplicabilityVsKnowledge/"
-  click OPR href "patterns/OriginPeriodRecalculation/"
-  click NS href "patterns/NamedScenario/"
-  click AR href "patterns/AuditReplay/"
-  click ECE href "patterns/EvaluationContextEcho/"
-  click TPT href "patterns/TimePinnedTest/"
-  click EO href "patterns/ExternalOracle/"
-  click DTP href "patterns/DirectTargetPeriodComputation/"
-  click DS href "patterns/DifferenceSettlement/"
-  click BP href "patterns/BaselinePreservation/"
-  click LPA href "patterns/LatestPerPeriodAggregation/"
-  click RBG href "patterns/RetroBoundaryGuard/"
-  click DRR href "patterns/DoubleRunRegression/"
-  click SPA href "patterns/SegmentPreservingArithmetic/"
-  click SP href "patterns/SingleProration/"
-  click RDS href "patterns/RulesDataSeparation/"
-  click EBP href "patterns/EvidenceBackedParameter/"
-  click LR href "patterns/LayeredRegulation/"
-  click STUB href "patterns/StubWageType/"
-  click RDF href "patterns/RegulationDrivenForm/"
-  click RS href "patterns/RegulationShare/"
-  click PA href "patterns/ProgressiveAvailability/"
-  click VG href "patterns/ValidateAtTheGate/"
-  click DD href "patterns/DerivedDefault/"
-  click OP href "patterns/OrdinalPipeline/"
-  click CA href "patterns/ConstrainedAccumulator/"
-  click PG href "patterns/PeriodGuard/"
-  click PB href "patterns/PayrunBlackboard/"
-  click DCIE href "patterns/DeterministicCoreIntelligentEdge/"
+  click AV href "patterns/AddressableValue/" "Make the single typed value — not the record — the unit of storage and change, addressed by scope, field and slot, so that every attribute keeps its own timeline."
+  click CC href "patterns/CaseChange/" "Let every value enter the store through a change set that records who entered which values together and why, and undo a change by a compensating change instead of a deletion."
+  click TES href "patterns/TritemporalEventSourcing/" "Store every value as an event with transaction time and valid time, and make the evaluation time an input of the calculation, so that current results, retroactive corrections, audit reconstructions and forecasts are one calculation path at different coordinates."
+  click SNE href "patterns/SupplementNeverEdit/" "Record every change — including a correction — as a new entry with its own effective date, and never modify or remove an existing entry, so that every earlier state of the data stays answerable."
+  click CS href "patterns/CancellationStrategy/" "Let each field define how a cancellation compensates its value — restore the previous value, reset to the default, invert, or keep — so that one cancellation of a change set does the right thing for every value in it."
+  click SLOT href "patterns/CaseSlot/" "Give each concurrent instance of the same data — each child, each address, each absence — a named slot that becomes part of the value's address, so that instances never replace each other."
+  click SL href "patterns/ScopeLadder/" "Declare for every field the one level on which its value lives — global, national, company or employee — as high as the value is uniform, and resolve it from that level for every employee."
+  click GVS href "patterns/GlobalValueScope/" "Store a value of an employee that is the same for all divisions — the salary of a split contract — once, and let every division payroll read it, while values that differ per division stay per division."
+  click EP href "patterns/EvaluationPoint/" "Bind a complete calculation — not only a data query — to an arbitrary knowledge state, past or future, by making the observation time an input of the calculation engine."
+  click SCV href "patterns/SteppedVsContinuousValidity/" "Model rule sets and reference tables as versions that replace each other whole, and lifecycle data as field values that start, end and overlap — and resolve both under the same knowledge filter."
+  click TVS href "patterns/TemporalValueSemantics/" "Declare per field how its values fill a period — prorated by days, held from their start, aggregated as events, or without any period reference — so that no formula has to decide it."
+  click SEV href "patterns/SelfExpiringValue/" "Give a temporary value its end date when it is recorded, so that it expires by itself instead of waiting for someone to record its stop."
+  click AVK href "patterns/ApplicabilityVsKnowledge/" "Separate the two questions every recalculation asks — which rules apply, and what is known — into two independent filters, so that a past period is recalculated with its own rules and with today's facts."
+  click OPR href "patterns/OriginPeriodRecalculation/" "Enter a correction with the date it originates from, recalculate the affected past periods with their own rules, and settle the difference in the current period."
+  click NS href "patterns/NamedScenario/" "Run what-if calculations on production data by tagging assumed values with a scenario name: inside the scenario they override production values, outside it they do not exist, and the results of every scenario are stored apart from production results."
+  click AR href "patterns/AuditReplay/" "Reproduce an issued payslip exactly by running the full calculation again with the evaluation time of the original run, so that data and rules are resolved as they were known then — and explain a later difference by the inputs that changed since."
+  click ECE href "patterns/EvaluationContextEcho/" "Make the queried period and the resolved evaluation time part of a result's identity, and return them with every result, so that no consumer loses the knowledge state under which the result was computed."
+  click TPT href "patterns/TimePinnedTest/" "Make transaction time, valid time and evaluation time explicit in the test data, so that a test gives the same result on every run date."
+  click EO href "patterns/ExternalOracle/" "Take the expected values of payroll tests from outside the system — the statute, an official calculator or a hand derivation — never from the system under test."
+  click DTP href "patterns/DirectTargetPeriodComputation/" "Calculate a future period directly by deriving every input — including cumulative values — from the event log, instead of running every period in between."
+  click DS href "patterns/DifferenceSettlement/" "Settle the result of a retroactive recalculation in the current period with a dedicated delta rule — the newest value minus the value as paid — that runs exactly once, in the current run."
+  click BP href "patterns/BaselinePreservation/" "Store every period result — including zero results — so that a later correction always finds the value as paid to compare with."
+  click LPA href "patterns/LatestPerPeriodAggregation/" "Aggregate results over periods — year-to-date values, totals, cumulations — from the newest result of each period, so that corrected periods are counted once."
+  click RBG href "patterns/RetroBoundaryGuard/" "Check every period that a retroactive recalculation would touch against declared boundaries — closed tax years, separately taxed payments — and abort the recalculation with a reason before any period is recalculated."
+  click DRR href "patterns/DoubleRunRegression/" "Run the same period twice in a regression test, then assert the following period, to expose results that are counted twice."
+  click SPA href "patterns/SegmentPreservingArithmetic/" "Combine two values that change within a period by splitting the period at every change of either operand and applying the operator per segment, so that a formula such as Salary × Rate is correct as written."
+  click SP href "patterns/SingleProration/" "Compute the proration factor of a period once, early in the pipeline, multiply every period amount with it, and never prorate an amount derived from a prorated amount."
+  click RDS href "patterns/RulesDataSeparation/" "Keep the calculation logic and the statutory parameters it uses in separate, separately versioned regulations: the rule regulation changes when the law changes its method, the data regulation every time the law changes a value."
+  click EBP href "patterns/EvidenceBackedParameter/" "Take a statutory value into the rules only from a frozen snapshot entry that carries its source, its legal reference and a record of its verification."
+  click LR href "patterns/LayeredRegulation/" "Compose a payroll from stacked regulation layers — law, industry, provider, employer — where a higher layer adds objects or replaces an object of a lower layer by its override key, and a rule that has nothing to say delegates to the layer below."
+  click STUB href "patterns/StubWageType/" "Reserve an extension point in a base regulation: a wage type whose number, collectors and tags are fixed by the base and whose value is zero, so that a higher layer supplies the employer-specific calculation at exactly the right position."
+  click RDF href "patterns/RegulationDrivenForm/" "Derive the data entry form of a payroll from the fields its regulation layers declare, instead of building a screen per country and employer."
+  click RS href "patterns/RegulationShare/" "Let many tenants use one regulation by authorizing its use instead of copying it: the provider owns and updates the regulation once, consumers reference it as a layer of their payroll."
+  click PA href "patterns/ProgressiveAvailability/" "Attach an availability condition to every case or field, evaluated over the values entered so far, and offer and accept only what is available."
+  click VG href "patterns/ValidateAtTheGate/" "Validate every case change before it is stored, including the rules across fields, so that the calculation reads valid data only."
+  click DD href "patterns/DerivedDefault/" "Derive the default of a dependent field from other values with a build rule, rebuild it on every change, and keep a value the user has entered."
+  click OP href "patterns/OrdinalPipeline/" "Give every calculation step a number that is its execution order, and let a step read the results of lower numbers only."
+  click CA href "patterns/ConstrainedAccumulator/" "Let wage types feed raw amounts into an accumulator, and apply caps, floors and sign inversion to the accumulated total only."
+  click PG href "patterns/PeriodGuard/" "Check the run context — the tables and parameters of the period — before the first calculation, and abort the run when it is incomplete."
+  click PB href "patterns/PayrunBlackboard/" "Let calculation steps exchange intermediate state through blackboards scoped to the run and to the employee, and keep that state out of the stored results."
+  click DCIE href "patterns/DeterministicCoreIntelligentEdge/" "Keep the calculation core free of model calls and let AI act only from outside, through the public API, leaving behind deterministic artifacts — rules, data and tests — instead of decisions."
 ```
 
-| Marking | Meaning |
-|:---|:---|
-| Green, bold border | Novel — not covered by existing catalogs |
-| Amber | Payroll-specific — a solution from payroll practice, described in its payroll form |
-| Blue, dashed border | Payroll application of a classic pattern |
+<div class="pe-legend">
+  <div class="pe-legend__item pe-legend__item--novel"><strong><span class="pe-marking pe-marking--novel"></span>Novel</strong>not covered by existing catalogs</div>
+  <div class="pe-legend__item pe-legend__item--payroll"><strong><span class="pe-marking pe-marking--payroll"></span>Payroll</strong>a solution from payroll practice, in its payroll form</div>
+  <div class="pe-legend__item pe-legend__item--classic"><strong><span class="pe-marking pe-marking--classic"></span>Classic</strong>payroll application of a classic pattern</div>
+</div>
 
-Select a pattern on the map to open its page. The navigation marks each pattern with the same color.
+Point to a pattern on the map to see its intent, select it to open its page. The navigation marks each pattern with the same color.
 
 The language rests on a data foundation — the single value, not the record, is the unit of storage (Addressable Value), and every value enters the system through a change set that carries its history (Case Change) — and has three roots: **time** (Tritemporal Event Sourcing), **composition** (Layered Regulation) and **pipeline** (Ordinal Pipeline).
 
