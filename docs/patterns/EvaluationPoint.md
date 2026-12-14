@@ -133,3 +133,4 @@ Every output line names the period and the evaluation point it was computed unde
 - **[Origin-Period Recalculation](OriginPeriodRecalculation.md)**, **[Named Scenario](NamedScenario.md)**, **[Audit Replay](AuditReplay.md)** — build on the evaluation point.
 - **[Evaluation Context Echo](EvaluationContextEcho.md)** — carries the evaluation point through every derived artifact.
 - Fowler: *Event Sourcing*, *Temporal Object*.
+- [*Time Travel*](http://manfred-lange.com/publications/TimeTravel.pdf) (Arnoldi, Beck, Bieri, Lange; EuroPLoP 1999): *Perspective* — a point of view into the history of a versioned object; the evaluation point makes it an input of the calculation.

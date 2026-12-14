@@ -140,4 +140,5 @@ The real-world code distributes four case fields of one employee over March. The
 - **[Single Proration](SingleProration.md)** — one proration per amount, never two.
 - **[Addressable Value](AddressableValue.md)** — the time type is part of the field definition in the schema.
 - GoF: *Strategy* — each time type is a distribution strategy of the field.
+- [*Time Travel*](http://manfred-lange.com/publications/TimeTravel.pdf) (Arnoldi, Beck, Bieri, Lange; EuroPLoP 1999): *Period Enumeration* — iterate over the versions valid in a period and calculate each part.
 - **[Double Proration](../antipatterns/DoubleProration.md)** (anti-pattern) — every value of a partial period distributed by days.

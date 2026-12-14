@@ -122,3 +122,4 @@ The real-world code computes a risk bonus in March: the salary rises from 5,000 
 - **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)** — produces the segments of a single field.
 - **[Single Proration](SingleProration.md)** — the same rule at the level of a whole wage type: prorate once.
 - **[Double Proration](../antipatterns/DoubleProration.md)** (anti-pattern) — two operands distributed by days are multiplied.
+- [*Time Travel*](http://manfred-lange.com/publications/TimeTravel.pdf) (Arnoldi, Beck, Bieri, Lange; EuroPLoP 1999): *Period Enumeration* — iterate over the versions valid in a period and calculate each part.

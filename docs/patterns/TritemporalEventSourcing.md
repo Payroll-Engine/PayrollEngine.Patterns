@@ -132,4 +132,5 @@ The real-world code calculates a contribution from a salary (lifecycle data) and
 - **[Supplement, Never Edit](SupplementNeverEdit.md)** — the append-only rule for the log.
 - **[Evaluation Point](EvaluationPoint.md)**, **[Stepped vs. Continuous Validity](SteppedVsContinuousValidity.md)**, **[Temporal Value Semantics](TemporalValueSemantics.md)** — the patterns that refine the three axes.
 - Fowler: Event Sourcing, Temporal Property; Snodgrass: bitemporal data.
+- [*Time Travel*](http://manfred-lange.com/publications/TimeTravel.pdf) (Arnoldi, Beck, Bieri, Lange; EuroPLoP 1999): *Effective Date*, *Trade Date/Settle Date* — the two time axes of a changing value, with payroll as the running example; this pattern adds the third.
 - Further reading: [Tritemporal Event Sourcing: The Missing Time Axis in Your Event Store](https://giannoudis.hashnode.dev/tritemporal-event-sourcing-the-missing-time-axis-in-your-event-store) — the three time axes in an event store, in detail.
