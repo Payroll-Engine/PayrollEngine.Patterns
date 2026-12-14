@@ -6,6 +6,7 @@ on:
     paths:
       - 'docs/**'
       - 'hooks/**'
+      - 'overrides/**'
       - 'Patterns.Examples/**'
       - 'Patterns.Tests/**'
       - 'mkdocs.yml'

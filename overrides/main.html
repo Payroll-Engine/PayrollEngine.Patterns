@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {% set title = page.title ~ " · " ~ config.site_name if page and page.title and not page.is_homepage else config.site_name %}
+  {% set description = page.meta.description if page and page.meta and page.meta.description else config.site_description %}
+
+  <!-- Open Graph / LinkedIn -->
+  <meta property="og:type"         content="website" />
+  <meta property="og:site_name"    content="{{ config.site_name }}" />
+  <meta property="og:url"          content="{{ page.canonical_url }}" />
+  <meta property="og:title"        content="{{ title }}" />
+  <meta property="og:description"  content="{{ description | trim }}" />
+  <meta property="og:image"        content="{{ config.site_url }}assets/images/social-card.png" />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type"   content="image/png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="{{ title }}" />
+  <meta name="twitter:description" content="{{ description | trim }}" />
+  <meta name="twitter:image"       content="{{ config.site_url }}assets/images/social-card.png" />
+{% endblock %}
