@@ -10,7 +10,7 @@ The language complements the general catalogs — the Gang of Four ([*Design Pat
 
 !!! example "Runnable code and tests"
 
-    Every pattern and anti-pattern comes with runnable C# code — once with abstract roles, once in a payroll scenario — and with tests that assert its output and cover its edge cases. All code is in the repository **[Payroll-Engine/PayrollEngine.Patterns](https://github.com/Payroll-Engine/PayrollEngine.Patterns)**: plain C# (.NET 10) without dependencies, under the MIT license.
+    Every pattern and anti-pattern comes with runnable C# code — once with abstract roles, once in a payroll scenario — and with tests that assert its output and cover its edge cases. All code is in the repository **[Payroll-Engine/PayrollEngine.Patterns](https://github.com/Payroll-Engine/PayrollEngine.Patterns)**: plain C# (.NET 10) without dependencies, under the MIT license. [Usage](usage.md) shows how to run it and how to apply the language with AI agents.
 
 ## Why a Pattern Language
 
@@ -157,29 +157,6 @@ The time root in detail: [Tritemporal Event Sourcing: The Missing Time Axis in Y
 | **Proto-pattern** | Fewer than three known uses — contributions of further known uses are welcome |
 
 Do you know a system that applies a pattern or shows an anti-pattern — in payroll or in another domain? [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml); a known use with a public source is added to the pattern page. The agent skill [`payroll-patterns-known-use`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-known-use) checks a system against the pattern page from public sources and drafts the report.
-
-## Code Examples
-
-All examples are plain C# (.NET 10) without dependencies. The code shown on a page is included from the compiled source, and a test asserts that each example writes exactly the output shown.
-
-The examples are in [`Patterns.Examples`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/Patterns.Examples), one folder per pattern or anti-pattern; the tests are in [`Patterns.Tests`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/Patterns.Tests). Clone the repository and run the tests, or a single example:
-
-```
-dotnet run --project Patterns.Tests
-dotnet run --project Patterns.Runner -- EvaluationPoint.RealWorld
-```
-
-## AI Agents
-
-Language models find the site index in [`llms.txt`](https://patterns.payrollengine.org/llms.txt) and the text of all pages in one file in [`llms-full.txt`](https://patterns.payrollengine.org/llms-full.txt).
-
-Agent skills apply the language to an existing system:
-
-- [`payroll-patterns-review`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review) — reviews the system for the anti-patterns ([Review an Existing System](start.md#review))
-- [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test) — writes its regression tests ([Test and Release Rule Changes](start.md#testing))
-- [`payroll-patterns-known-use`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-known-use) — drafts the report of a known use ([Maturity](#maturity))
-
-Copy the folder of a skill into the skill folder of your agent, for example `.cursor/skills/` or `.claude/skills/`.
 
 ## Patterns
 

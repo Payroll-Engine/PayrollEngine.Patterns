@@ -88,6 +88,7 @@ nav:
   - Home: index.md
   - Where to Start: start.md
   - Methodology: methodology.md
+  - Usage: usage.md
   - Data Foundation Patterns:
     - Addressable Value: patterns/AddressableValue.md
     - Case Change: patterns/CaseChange.md
