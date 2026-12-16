@@ -167,16 +167,19 @@
   color: #90cdf4;
 }
 
-/* ── Footer: centered copyright on small screens ─────────────── */
+/* ── Footer: centered copyright ──────────────────────────────── */
 
-@media screen and (max-width: 44.984375em) {
-  .md-footer-meta__inner {
-    justify-content: center;
-  }
+.md-footer-meta__inner {
+  justify-content: center;
+}
 
-  .md-copyright {
-    text-align: center;
-  }
+.md-copyright {
+  margin: auto;
+  text-align: center;
+}
+
+.md-copyright a[href="#__consent"] {
+  white-space: nowrap;
 }
 
 /* ── Navigation: pattern categories ──────────────────────────── */
