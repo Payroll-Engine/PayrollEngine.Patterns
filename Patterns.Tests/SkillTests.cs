@@ -23,7 +23,8 @@ public partial class SkillTests
         {
             var data = new TheoryData<string, string>();
             var antiPatterns = Directory.GetFiles(Path.Combine(Root, "docs", "antipatterns"), "*.md")
-                .Select(Path.GetFileNameWithoutExtension);
+                .Select(Path.GetFileNameWithoutExtension)
+                .ToList();
             foreach (var skill in ChecklistSkills)
             {
                 foreach (var antiPattern in antiPatterns)

@@ -49,14 +49,16 @@ Never run the system under test to get an expected value: the test would confirm
 | [Untyped EAV](https://patterns.payrollengine.org/antipatterns/UntypedEav/) | enter malformed input: decimal comma, unit suffix, text | rejected at entry, not stored |
 | [Wide Effective-Dated Row](https://patterns.payrollengine.org/antipatterns/WideEffectiveDatedRow/) | enter a scheduled change first, then an earlier, independent change of another attribute | both changes are visible in the later period |
 | [Delete as Undo](https://patterns.payrollengine.org/antipatterns/DeleteAsUndo/) | correct a value, then replay the earlier payslip as of its payment date | the replay equals the paid result |
-| [Backpay Field](https://patterns.payrollengine.org/antipatterns/BackpayField/) | correct a period before a rate change or under a contribution ceiling | the contribution follows the rules of the origin period |
-| [Naive Period Sum](https://patterns.payrollengine.org/antipatterns/NaivePeriodSum/) | correct an earlier period, then run the following period (double run) | the year-to-date value equals the sum of the current results |
 | [Double Proration](https://patterns.payrollengine.org/antipatterns/DoubleProration/) | a joiner and a leaver in the middle of a period | the result equals a hand calculation with one day ratio |
-| [Whitelist Selection](https://patterns.payrollengine.org/antipatterns/WhitelistSelection/) | run a payrun and list its calculated wage types | every wage type is calculated or explicitly excluded |
-| [Late Validation](https://patterns.payrollengine.org/antipatterns/LateValidation/) | enter invalid input | rejected at entry, not reported as an issue of the payrun |
-| [Retro Switch-off as Workaround](https://patterns.payrollengine.org/antipatterns/RetroSwitchOff/) | enter a retroactive change and run with the production retro setting | the back pay is calculated |
 | [Context Stripping](https://patterns.payrollengine.org/antipatterns/ContextStripping/) | after a retroactive change, query every interface with an evaluation date in the past | the earlier value is returned together with the evaluation date it was computed for |
 | [Double Negation](https://patterns.payrollengine.org/antipatterns/DoubleNegation/) | a period with deductions | net pay is below gross pay |
+| [Whitelist Selection](https://patterns.payrollengine.org/antipatterns/WhitelistSelection/) | run a payrun and list its calculated wage types | every wage type is calculated or explicitly excluded |
+| [Backpay Field](https://patterns.payrollengine.org/antipatterns/BackpayField/) | correct a period before a rate change or under a contribution ceiling | the contribution follows the rules of the origin period |
+| [Naive Period Sum](https://patterns.payrollengine.org/antipatterns/NaivePeriodSum/) | correct an earlier period, then run the following period (double run) | the year-to-date value equals the sum of the current results |
+| [Retro Switch-off as Workaround](https://patterns.payrollengine.org/antipatterns/RetroSwitchOff/) | enter a retroactive change and run with the production retro setting | the back pay is calculated |
+| [Late Validation](https://patterns.payrollengine.org/antipatterns/LateValidation/) | enter invalid input | rejected at entry, not reported as an issue of the payrun |
+| [Coincidental Match](https://patterns.payrollengine.org/antipatterns/CoincidentalMatch/) | verify deliberately wrong values against a source that holds them elsewhere — in an example, in the row of the previous year | the wrong values are not confirmed |
+| [Silent Carry-Forward](https://patterns.payrollengine.org/antipatterns/SilentCarryForward/) | the first period of a new year, with a salary above the contribution ceiling | the contribution equals a value derived from the statute of the new year |
 | [Model in the Calculation Path](https://patterns.payrollengine.org/antipatterns/ModelInCalculationPath/) | run every payrun twice | the results are identical |
 
 ## Rules

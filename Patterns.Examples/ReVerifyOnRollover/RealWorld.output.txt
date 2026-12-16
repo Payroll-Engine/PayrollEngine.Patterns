@@ -1,0 +1,5 @@
+LexRollover XX.Data.SocialInsurance.2026 -> XX.Data.SocialInsurance.2027: 3 entries open, values and legal references kept
+Verified against the 2027 gazette: ContributionRate 0.08 (unchanged), ContributionCeiling 5500 -> 5700
+LexApply XX.Data.SocialInsurance.2027: ContributionRate 0.08; ContributionCeiling 5700; MinimumContribution skipped, open
+LexCheck /release: MinimumContribution is open
+XX.Data.SocialInsurance.2026 unchanged: ContributionCeiling 5500, manual verification on 2025-11-20

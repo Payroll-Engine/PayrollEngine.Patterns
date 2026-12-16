@@ -119,3 +119,6 @@ The real-world code applies values to the data regulation XX.Data.SocialInsuranc
 - **[Rules/Data Separation](RulesDataSeparation.md)** — the data regulation whose values the snapshot backs.
 - **[External Oracle](ExternalOracle.md)** — the same independence for the expected values of tests.
 - **[Deterministic Core, Intelligent Edge](DeterministicCoreIntelligentEdge.md)** — a parameter proposed by a model needs its evidence before it is accepted.
+- **[Source Drift Detection](SourceDriftDetection.md)** — flags a verified value again when its source changes.
+- **[Re-Verify on Rollover](ReVerifyOnRollover.md)** — opens every entry again for the next cycle.
+- **[Coincidental Match](../antipatterns/CoincidentalMatch.md)** (anti-pattern) — an automatic verification that accepts the number wherever it occurs in the source.

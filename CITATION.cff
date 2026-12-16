@@ -4,7 +4,7 @@ type: software
 title: "Payroll Patterns: A Pattern Language for Regulated Periodic Calculation"
 abstract: >-
   A pattern language for regulated periodic calculation, with payroll as its
-  primary domain: 42 patterns in 10 categories and 12 anti-patterns, each with
+  primary domain: 44 patterns in 10 categories and 14 anti-patterns, each with
   runnable C# examples and tests, in the categories data foundation, temporal,
   structural, calculation, correction, data entry, simulation and audit,
   verification, governance and integration.

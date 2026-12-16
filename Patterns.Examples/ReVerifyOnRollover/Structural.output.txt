@@ -1,0 +1,5 @@
+Plain copy to C2: release check 0 findings; A 0.1
+Rollover to C2: release check A open; B open; C open
+A verified as 0.11, B as unchanged: release check C open
+Rules of C2: A 0.11, B 200; C skipped, open
+C1 unchanged: A 0.1, B 200, C 5; release check 0 findings

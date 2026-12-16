@@ -31,6 +31,7 @@ The map shows the whole language. To start from a problem, choose a path — [Wh
 | [design the data entry](start.md#data-entry) | how the entry form follows the regulations and rejects invalid input before it is stored |
 | [simulate forecasts or audit past payslips](start.md#simulation-audit) | how forecasts and audits use the regular calculation under another knowledge state |
 | [test and release rule changes](start.md#testing) | how tests stay stable over time and take their expected values from outside the system |
+| [keep statutory values current](start.md#statutory-values) | how every statutory value stays backed by its source, through changes of the source and the turn of the year |
 | [use AI without losing auditable results](start.md#ai) | how AI works from outside the calculation and leaves rules, data and tests that can be verified |
 | [review an existing system](start.md#review) | which anti-patterns to look for, by their symptoms and how to detect them |
 
@@ -72,6 +73,8 @@ graph LR
   TVS --> SP["Single Proration"]
   SCV --> RDS["Rules/Data Separation"]
   RDS --> EBP["Evidence-Backed Parameter"]
+  EBP --> SDD["Source Drift Detection"]
+  EBP --> RVR["Re-Verify on Rollover"]
   LR["Layered Regulation"] --> STUB["Stub Wage Type"]
   LR --> RDF["Regulation-Driven Form"]
   LR --> RDS
@@ -91,7 +94,7 @@ graph LR
   classDef classic fill:#2b6cb0,stroke:#90cdf4,stroke-width:1px,stroke-dasharray:4 3,color:#ffffff
 
   class AV,TES,EP,SCV,TVS,AVK,ECE,DTP,SPA,DCIE novel
-  class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS,SL,GVS,RBG,TPT,DRR,PAS payroll
+  class LR,OP,CA,OPR,DS,CS,SLOT,LPA,SP,RDS,SL,GVS,RBG,TPT,DRR,PAS,SDD,RVR payroll
   class CC,SNE,NS,AR,BP,STUB,RDF,PG,EBP,SEV,RS,PB,PA,VG,DD,EO classic
   click AV href "patterns/AddressableValue/" "Make the single typed value — not the record — the unit of storage and change, addressed by scope, field and slot, so that every attribute keeps its own timeline."
   click CC href "patterns/CaseChange/" "Let every value enter the store through a change set that records who entered which values together and why, and undo a change by a compensating change instead of a deletion."
@@ -123,6 +126,8 @@ graph LR
   click SP href "patterns/SingleProration/" "Compute the proration factor of a period once, early in the pipeline, multiply every period amount with it, and never prorate an amount derived from a prorated amount."
   click RDS href "patterns/RulesDataSeparation/" "Keep the calculation logic and the statutory parameters it uses in separate, separately versioned regulations: the rule regulation changes when the law changes its method, the data regulation every time the law changes a value."
   click EBP href "patterns/EvidenceBackedParameter/" "Take a statutory value into the rules only from a frozen snapshot entry that carries its source, its legal reference and a record of its verification."
+  click SDD href "patterns/SourceDriftDetection/" "Store a fingerprint of its source with every verified statutory value, compare it with the source on a schedule, and flag the value for a new verification when the source has changed — never change the value automatically."
+  click RVR href "patterns/ReVerifyOnRollover/" "Carry the statutory values into the next cycle as open entries without verification, so that a value enters the rules of the new cycle only after it has been verified against a source of that cycle — whether it changed or not."
   click LR href "patterns/LayeredRegulation/" "Compose a payroll from stacked regulation layers — law, industry, provider, employer — where a higher layer adds objects or replaces an object of a lower layer by its override key, and a rule that has nothing to say delegates to the layer below."
   click STUB href "patterns/StubWageType/" "Reserve an extension point in a base regulation: a wage type whose number, collectors and tags are fixed by the base and whose value is zero, so that a higher layer supplies the employer-specific calculation at exactly the right position."
   click RDF href "patterns/RegulationDrivenForm/" "Derive the data entry form of a payroll from the fields its regulation layers declare, instead of building a screen per country and employer."
@@ -259,11 +264,13 @@ How calculations are tested: pinned times, independent expected values, and runs
 
 ### Governance
 
-How values and results stay trustworthy: evidence for every statutory parameter, and models kept out of the calculation.
+How values and results stay trustworthy: evidence for every statutory parameter, kept current when its source changes and when a new cycle begins, and models kept out of the calculation.
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
 | [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
+| [Source Drift Detection](patterns/SourceDriftDetection.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Re-Verify on Rollover](patterns/ReVerifyOnRollover.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) | <span class="pe-marking pe-marking--novel"></span> Novel | Proto-pattern |
 
 ### Integration
@@ -283,14 +290,16 @@ An anti-pattern is a recurring solution that looks reasonable and produces wrong
 | [Untyped EAV](antipatterns/UntypedEav.md) | Silent conversion errors, values without valid time | [Addressable Value](patterns/AddressableValue.md) |
 | [Wide Effective-Dated Row](antipatterns/WideEffectiveDatedRow.md) | Independent changes overwrite each other's timelines | [Addressable Value](patterns/AddressableValue.md) |
 | [Delete as Undo](antipatterns/DeleteAsUndo.md) | Earlier payslips no longer reproducible | [Case Change](patterns/CaseChange.md) with a compensating cancellation |
-| [Backpay Field](antipatterns/BackpayField.md) | Contributions and tax attributed to the wrong period | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) |
-| [Naive Period Sum](antipatterns/NaivePeriodSum.md) | Year-to-date values double count corrections | [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) |
 | [Double Proration](antipatterns/DoubleProration.md) | The day ratio enters a partial period twice | [Temporal Value Semantics](patterns/TemporalValueSemantics.md), [Segment-Preserving Arithmetic](patterns/SegmentPreservingArithmetic.md) |
-| [Whitelist Selection](antipatterns/WhitelistSelection.md) | Wage types silently missing in a run | Exception Blacklist (idiom) |
-| [Late Validation](antipatterns/LateValidation.md) | Missing results in the run, caused by input entered long before | [Validate at the Gate](patterns/ValidateAtTheGate.md) |
-| [Retro Switch-off as Workaround](antipatterns/RetroSwitchOff.md) | Pending retroactive changes are swallowed | Fix the cause, keep retro detection on |
 | [Context Stripping](antipatterns/ContextStripping.md) | A result silently reflects "now" instead of the requested knowledge state | [Evaluation Context Echo](patterns/EvaluationContextEcho.md) |
 | [Double Negation](antipatterns/DoubleNegation.md) | Net pay wrong by twice the deductions | [Constrained Accumulator](patterns/ConstrainedAccumulator.md) |
+| [Whitelist Selection](antipatterns/WhitelistSelection.md) | Wage types silently missing in a run | Exception Blacklist (idiom) |
+| [Backpay Field](antipatterns/BackpayField.md) | Contributions and tax attributed to the wrong period | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) |
+| [Naive Period Sum](antipatterns/NaivePeriodSum.md) | Year-to-date values double count corrections | [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) |
+| [Retro Switch-off as Workaround](antipatterns/RetroSwitchOff.md) | Pending retroactive changes are swallowed | Fix the cause, keep retro detection on |
+| [Late Validation](antipatterns/LateValidation.md) | Missing results in the run, caused by input entered long before | [Validate at the Gate](patterns/ValidateAtTheGate.md) |
+| [Coincidental Match](antipatterns/CoincidentalMatch.md) | Wrong statutory values pass an automatic verification | [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md) with an anchored verification |
+| [Silent Carry-Forward](antipatterns/SilentCarryForward.md) | Values of the previous year in the new year, unnoticed | [Re-Verify on Rollover](patterns/ReVerifyOnRollover.md) |
 | [Model in the Calculation Path](antipatterns/ModelInCalculationPath.md) | Results not reproducible, cost per payslip | [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md) |
 
 ## Beyond Payroll
@@ -326,3 +335,4 @@ The central concepts of the engine and the patterns that describe them:
 | Collector with minimum and maximum result | [Constrained Accumulator](patterns/ConstrainedAccumulator.md) |
 | Retroactive calculation | [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) |
 | Forecast | [Named Scenario](patterns/NamedScenario.md) |
+| Lex: statutory values with source and evidence, changed-source check, rollover to the next cycle | [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md), [Source Drift Detection](patterns/SourceDriftDetection.md), [Re-Verify on Rollover](patterns/ReVerifyOnRollover.md) |

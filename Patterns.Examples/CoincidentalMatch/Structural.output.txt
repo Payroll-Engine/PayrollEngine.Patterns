@@ -1,0 +1,4 @@
+Number anywhere in the source: R 0.15 found; L 4350 found; M 3400 found
+Anchored match: R 0.15 weak (short number, quote the passage or attest); L 4350 weak (only next to 2025); M 3400 found
+R 0.15 with the quote "the rate R is 12%": not found in the quoted passage
+R 0.12 with the quote "the rate R is 12%": found

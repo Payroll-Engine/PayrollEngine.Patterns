@@ -138,6 +138,8 @@ nav:
     - Double-Run Regression: patterns/DoubleRunRegression.md
   - Governance Patterns:
     - Evidence-Backed Parameter: patterns/EvidenceBackedParameter.md
+    - Source Drift Detection: patterns/SourceDriftDetection.md
+    - Re-Verify on Rollover: patterns/ReVerifyOnRollover.md
     - Deterministic Core, Intelligent Edge: patterns/DeterministicCoreIntelligentEdge.md
   - Integration Patterns:
     - Global Value Scope: patterns/GlobalValueScope.md
@@ -145,12 +147,14 @@ nav:
     - Untyped EAV: antipatterns/UntypedEav.md
     - Wide Effective-Dated Row: antipatterns/WideEffectiveDatedRow.md
     - Delete as Undo: antipatterns/DeleteAsUndo.md
-    - Backpay Field: antipatterns/BackpayField.md
-    - Naive Period Sum: antipatterns/NaivePeriodSum.md
     - Double Proration: antipatterns/DoubleProration.md
-    - Whitelist Selection: antipatterns/WhitelistSelection.md
-    - Late Validation: antipatterns/LateValidation.md
-    - Retro Switch-off as Workaround: antipatterns/RetroSwitchOff.md
     - Context Stripping: antipatterns/ContextStripping.md
     - Double Negation: antipatterns/DoubleNegation.md
+    - Whitelist Selection: antipatterns/WhitelistSelection.md
+    - Backpay Field: antipatterns/BackpayField.md
+    - Naive Period Sum: antipatterns/NaivePeriodSum.md
+    - Retro Switch-off as Workaround: antipatterns/RetroSwitchOff.md
+    - Late Validation: antipatterns/LateValidation.md
+    - Coincidental Match: antipatterns/CoincidentalMatch.md
+    - Silent Carry-Forward: antipatterns/SilentCarryForward.md
     - Model in the Calculation Path: antipatterns/ModelInCalculationPath.md

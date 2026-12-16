@@ -1,0 +1,5 @@
+2027 copied with the newsletter changes (ContributionRate): release check 0 findings; ContributionCeiling 5500 verified on 2025-11-20
+January 2027, salary 6,000.00: contribution 451.00
+LexRollover with open entries: release check ContributionRate is open; ContributionCeiling is open
+Verified against the 2027 gazette: ContributionRate 0.08 -> 0.082, ContributionCeiling 5500 -> 5700; release check 0 findings
+January 2027, salary 6,000.00: contribution 467.40

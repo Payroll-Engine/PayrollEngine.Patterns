@@ -1,0 +1,3 @@
+Raw text hash: R source-a changed, verify again; S source-b changed, verify again; T not comparable (source-c unreadable), verify manually
+Number fingerprint: S source-b changed, verify again; T not comparable (source-c unreadable), verify manually
+Values after the check: R 0.1, S 400, T 7

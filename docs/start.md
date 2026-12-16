@@ -1,5 +1,5 @@
 ---
-description: Eight paths into the payroll pattern language, each starting from a problem — corrections, time, composition, calculation, data entry, simulation and audit, testing, and AI — with the anti-patterns it prevents.
+description: Nine paths into the payroll pattern language, each starting from a problem — corrections, time, composition, calculation, data entry, simulation and audit, testing, statutory values, and AI — with the anti-patterns it prevents.
 ---
 
 # Where to Start
@@ -15,6 +15,7 @@ The [pattern map](index.md#pattern-map) shows the whole language. This page star
 | design the data entry | [Data entry](#data-entry) |
 | simulate forecasts or audit past payslips | [Simulation and audit](#simulation-audit) |
 | test and release rule changes | [Testing](#testing) |
+| keep statutory values current | [Statutory values](#statutory-values) |
 | use AI without losing auditable results | [AI](#ai) |
 | review an existing system | [Review](#review) |
 
@@ -89,6 +90,16 @@ Payroll tests depend on dates, and their expected values are easily copied from 
 *Prevents:* [Naive Period Sum](antipatterns/NaivePeriodSum.md). *Read next:* [Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md), [Audit Replay](patterns/AuditReplay.md).
 
 An AI coding agent writes such tests with the agent skill [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test): it applies these three patterns and the test scenario of each anti-pattern in the test framework of the system at hand.
+
+## Keep Statutory Values Current { #statutory-values }
+
+Rates, ceilings and allowances change every year, and authorities correct their tables in between. A value verified once becomes wrong without any change in the system — when its source changes, or when it is copied into the next year.
+
+1. **[Evidence-Backed Parameter](patterns/EvidenceBackedParameter.md)** — a statutory value enters the rules only from a snapshot entry with its source, its legal reference and a record of its verification.
+2. **[Source Drift Detection](patterns/SourceDriftDetection.md)** — a fingerprint of each source is compared with the source on a schedule; a changed source flags its values for a new verification.
+3. **[Re-Verify on Rollover](patterns/ReVerifyOnRollover.md)** — the next cycle starts with every value open, and a value enters its rules only after a verification against a source of that cycle.
+
+*Prevents:* [Silent Carry-Forward](antipatterns/SilentCarryForward.md), [Coincidental Match](antipatterns/CoincidentalMatch.md). *Read next:* [Rules/Data Separation](patterns/RulesDataSeparation.md), [Deterministic Core, Intelligent Edge](patterns/DeterministicCoreIntelligentEdge.md), [External Oracle](patterns/ExternalOracle.md).
 
 ## Use AI Without Losing Auditable Results { #ai }
 

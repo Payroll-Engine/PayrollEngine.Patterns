@@ -1,0 +1,4 @@
+Number anywhere on the page: EmployeeRate.2026 0.08 found; EmployerRate.2026 0.08 found; ContributionCeiling.2026 5500 found
+Anchored match: EmployeeRate.2026 0.08 found; EmployerRate.2026 0.08 weak (short number, quote the passage or attest); ContributionCeiling.2026 5500 weak (only next to 2025, 2024)
+EmployerRate.2026 0.08 with the quote "The employer contribution rate is 9%": not found in the quoted passage
+ContributionCeiling.2026 corrected to 5700: found
