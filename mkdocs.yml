@@ -41,6 +41,7 @@ hooks:
   - hooks/last_updated.py
   - hooks/llms_txt.py
   - hooks/header.py
+  - hooks/code_details.py
 
 markdown_extensions:
   - tables
