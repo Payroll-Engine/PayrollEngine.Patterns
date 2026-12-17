@@ -115,6 +115,10 @@ The real-world code computes a risk bonus in March: the salary rises from 5,000 
 ## Known Uses
 
 - **Payroll Engine** — case values requested together are split into sub-periods at every value boundary; the operators `+`, `-`, `*`, `/` and `%` apply per sub-period, and the result is the sum over the sub-periods ([Time Calculations](https://payrollengine.org/Concepts/TimeData/#time-calculations)).
+- **Oracle Fusion Cloud HCM** (partial) — proration creates two run results, one up to the day before the event and one from the event to the end of the period; the split points come from the element's proration event group, not from the operands of the calculation ([Overview of Element Proration](https://docs.oracle.com/en/cloud/saas/human-resources/facpe/overview-of-element-proration.html)).
+- **Oracle PeopleSoft Global Payroll** (partial) — period segmentation divides the pay period into segments and calculates each element of the process list per segment with the components effective in that time slice; the segmentation is set up, not derived from the operands of a calculation ([Types of Segmentation](https://docs.oracle.com/en/applications/peoplesoft/human-capital-management/9.2.056/peoplesoft-global-payroll/types-segmentation.html)).
+- **SAP ERP HCM** (partial) — valuation bases are formed for every partial period, and number and rate are multiplied per wage type entry, so the results stay split by partial period; the partial periods arise from master data changes, not from the operands of a calculation ([Technical Procedure for Wage Type Valuation using Valuation Bases](https://help.sap.com/docs/ERP_HCM/9d0ec94d86ce40b7b15225633263c0d5/713dc2531bb9b44ce10000000a174cb4.html)).
+- **Workday** (partial) — pay component proration yields one gross-to-net result with separate pay component values for each subperiod, and each related calculation is prorated by its own method; subperiods arise only from certain midperiod events ([Setup Considerations: Payroll Proration](https://doc.workday.com/admin-guide/en-us/payroll/earnings-deductions-and-other-calculations/proration/lma1552992283376.html)).
 
 ## Related Patterns
 

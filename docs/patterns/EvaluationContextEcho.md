@@ -116,6 +116,8 @@ The real-world code answers an agent asking for the March salary without an eval
 ## Known Uses
 
 - **Payroll Engine** (partial) — the evaluation date is a field of every payrun job, so a job records the knowledge state of its results; case value queries take the value date and the evaluation date as parameters ([Forecasts](https://payrollengine.org/GetStarted/Forecasts/), [Temporal Perspectives](https://payrollengine.org/Concepts/TimeData/#temporal-perspectives)). Echoing resolved defaults in query responses remains an obligation of each client-facing interface.
+- **SAP ERP HCM** (partial) — each stored payroll result is identified by for-period and in-period, and reports process the most recent result calculated in the in-period or before it; the evaluation time is a period, and resolved defaults are not echoed ([In-Period / For-Period](https://help.sap.com/docs/HR_RENEWAL_SPV/498b9a48892a4a14a9cbfcc16e636a83/7e18dd5321e8424de10000000a174cb4.html), [Example: Reading of Payroll Results](https://help.sap.com/docs/ERP_HCM_SPV/822b028c8a78447b823c317829f4297e/474bf356996a5b38e10000000a44147b.html)).
+- **Workday** (partial) — a scheduled integration event uses the entry moment and effective date of the last successful event, so each run records the knowledge state it read; query responses do not echo the resolved defaults ([Change Detection](https://doc.workday.com/workday-education/en-us/course-manuals/creating-and-securing-integrations/change-detection.html)).
 
 ## Related Patterns
 

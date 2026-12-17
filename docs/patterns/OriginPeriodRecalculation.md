@@ -4,7 +4,7 @@ status: payroll
 
 # Origin-Period Recalculation
 
-*Also known as:* Retroactive Recalculation · *Category:* Correction · *Maturity:* Proto-pattern
+*Also known as:* Retroactive Recalculation · *Category:* Correction · *Maturity:* Pattern
 
 ## Intent
 
@@ -109,6 +109,10 @@ The real-world code applies a contribution of 10% up to a monthly ceiling of 5,0
 ## Known Uses
 
 - **Payroll Engine** — retroactive calculations are triggered automatically when case values changed after the last payrun affect prior periods; the affected periods are recalculated from the earliest mutation period, and the accumulated difference is settled in the current period ([Retroactive Calculation](https://payrollengine.org/Concepts/Payrun/Execution/#retroactive-calculation), [Retro Corrections](https://payrollengine.org/Concepts/Payrun/RetroCorrections/)).
+- **Oracle Fusion Cloud HCM** — a change effective in a paid period creates a retroactive event notification; the retropay process recalculates the periods from the earliest event date and compares the new results with the original ones, which it never overwrites ([Overview of Retroactive Pay](https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-retroactive-pay.html)).
+- **SAP ERP HCM** — a change to a retro-relevant infotype records the earliest master data change in the payroll status (infotype 0003); the next payroll run recalculates all periods from the period of that date up to the last period paid ([Retroactive Accounting](https://help.sap.com/docs/ERP_HCM_SPV/7adb1bdc7daf4f89ab93d2b61208a494/493ec2531bb9b44ce10000000a174cb4.html)).
+- **Workday** — the retro pay calculation recalculates the pay results of the impacted prior periods back to a specific date and pays the differences in the current period; for taxes in Canada, France, Ireland, the UK and the USA, the forwarded differences are taxed with the rates of the current period ([Setup Considerations: Retroactive Pay Processing](https://doc.workday.com/admin-guide/en-us/payroll/retroactive-payroll/process-retroactive-payroll/wjo1553036080961.html)).
+- **Dayforce** (partial) — a change to the locked time and attendance records of a transmitted pay period creates a retro: Dayforce recalculates the relevant payroll information and adds the difference to the employee's next pay; the recalculation starts from time and attendance records, and the background recalculation examines a configured range of weeks or a pay period rather than the earliest origin date ([Retroactive Adjustment Setup](https://help.dayforce.com/r/ImplementationGuide/Dayforce-Implementation-Guide/Retroactive-Adjustment-Setup), [Pay Summary Recalc](https://help.dayforce.com/r/ImplementationGuide/Dayforce-Implementation-Guide/Pay-Summary-Recalc)).
 
 ## Related Patterns
 

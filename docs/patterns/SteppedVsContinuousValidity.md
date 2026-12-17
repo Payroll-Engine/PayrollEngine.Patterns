@@ -135,6 +135,7 @@ How the values of a segment are combined into an amount — a monthly salary is 
 ## Known Uses
 
 - **Payroll Engine** — distinguishes version-controlled data, managed in regulations with a valid-from date, from time data, the case values with start and end; overlapping case values are split on a daily basis ([Time Data](https://payrollengine.org/Concepts/TimeData/)).
+- **Workday** (partial) — advanced lookup tables are effective-dated, while other calculations aren't, and certain midperiod events split the pay period into subperiods; there is no common knowledge filter ([Setup Considerations: Calculations](https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/calculations/uso1574201918193.html), [Setup Considerations: Payroll Proration](https://doc.workday.com/admin-guide/en-us/payroll/earnings-deductions-and-other-calculations/proration/lma1552992283376.html)).
 - **Partial:** Fowler's *Effectivity* and *Temporal Property* describe continuous validity per property; record-level effective dating, by contrast, dates whole rows.
 
 ## Related Patterns

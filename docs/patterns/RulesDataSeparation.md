@@ -4,7 +4,7 @@ status: payroll
 
 # Rules/Data Separation
 
-*Also known as:* Data Regulation, Policy/Parameter Separation · *Category:* Structural · *Maturity:* Proto-pattern
+*Also known as:* Data Regulation, Policy/Parameter Separation · *Category:* Structural · *Maturity:* Pattern
 
 ## Intent
 
@@ -105,6 +105,10 @@ The real-world code calculates a contribution on a salary of 5,400 up to a month
 ## Known Uses
 
 - **Payroll Engine** — regulations carry rules, not data: rates and tables belong in lookups and cases ([Regulations carry rules, not data](https://payrollengine.org/Concepts/BestPracticesDesign/#regulations-carry-rules-not-data)). Lookup data that changes often is split into a data regulation with its own versioning and a valid-from date per release ([Regulation Splitting](https://payrollengine.org/Roles/Regulator/RegulationDesign/#regulation-splitting), [Regulation Versioning](https://payrollengine.org/Roles/Regulator/RegulationDesign/#regulation-versioning)); annual data regulations are updated without touching the calculation logic ([Versioning](https://payrollengine.org/Concepts/RegulationDeployment/#versioning)).
+- **Oracle Fusion Cloud HCM** — fast formulas read rates by key from calculation value definitions and user-defined tables on the effective date of the process; the predefined statutory value definitions can't be edited, and new rates are entered as new date-effective rows that end the old ones ([Overview of Calculation Value Definitions](https://docs.oracle.com/en/cloud/saas/human-resources/faigp/calculation-value-definitions.html), [Miscellaneous Formula Functions](https://docs.oracle.com/en/cloud/saas/human-resources/oapff/miscellaneous-formula-functions.html), [Employer and Employee Contribution Rates](https://docs.oracle.com/en/cloud/saas/human-resources/faatp/employer-and-employee-contribution-rates.html)).
+- **Workday** — calculation parameters that change regularly are kept in effective-dated advanced lookup tables, separate from the pay components that use them; a lookup calculation selects the table version by a period date ([Create Lookup Calculations Using Advanced Lookup Tables](https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/calculations/ann1404859850346.html)).
+- **Dayforce** (partial) — earning and deduction expressions read their parameters from expression rate tables, looked up as of the end of the pay period, and statutory tax changes are published as tax and garnishment table notices with their effective date; a separately versioned data release with a valid-from date is not documented ([Expression Rate Tables](https://help.dayforce.com/r/ImplementationGuide/Dayforce-Implementation-Guide/Expression-Rate-Tables), [US Taxes: Federal](https://help.dayforce.com/r/documents/Tax-and-Garnishment-Tables-Notice-2025-18/US-Taxes-Federal)).
+- **SAP ERP HCM** (partial) — personnel calculation rules read statutory parameters by key from payroll constant tables, for example the UIF threshold in table T511P for South Africa, so a value change does not touch the rule; a separately versioned data release is not documented ([PY Payroll – SAP ERP 6.0 Release Notes](https://help.sap.com/doc/ab09f186e0494761baf43833e89c6474/6.00.29/en-US/Chapter_25__PY_PayrollE_%282%29.PDF)).
 
 ## Related Patterns
 

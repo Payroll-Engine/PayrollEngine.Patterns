@@ -116,6 +116,74 @@
   font-size: 0.7rem;
 }
 
+/* ── Pattern page header (hooks/header.py) ───────────────────── */
+
+.md-typeset .pe-header {
+  display: grid;
+  grid-template-columns: minmax(9rem, 1fr) auto;
+  gap: 0.6rem;
+  margin: 0 0 1.5em;
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
+.pe-header__box {
+  padding: 0.6em 0.9em;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.2rem;
+  background: var(--md-code-bg-color);
+}
+
+.pe-header__box--facts {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-content: start;
+  align-items: baseline;
+  column-gap: 0.7em;
+  max-width: 22rem;
+}
+
+.pe-header__box--facts > span {
+  text-align: right;
+}
+
+.pe-header__label {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.md-typeset .pe-header__box--aka ul {
+  margin: 0.1em 0 0;
+  list-style: none;
+}
+
+.md-typeset .pe-header__box--aka ul li {
+  margin: 0;
+  padding-left: 0.85em;
+  text-indent: -0.85em;
+}
+
+.md-typeset .pe-header__box--aka ul li::before {
+  content: "•";
+  display: inline-block;
+  width: 0.85em;
+  text-indent: 0;
+  color: var(--md-default-fg-color--light);
+}
+
+@media screen and (max-width: 29.9375em) {
+  .md-typeset .pe-header {
+    grid-template-columns: 1fr;
+  }
+
+  .pe-header__box--facts {
+    max-width: none;
+  }
+}
+
 /* ── Pattern map legend (index.md) ───────────────────────────── */
 
 .pe-legend {
@@ -183,6 +251,13 @@
 }
 
 /* ── Navigation: pattern categories ──────────────────────────── */
+
+/* separators before the first pattern category and before the anti-patterns, the last section */
+.md-nav--primary > .md-nav__list > .md-nav__item:not(.md-nav__item--nested) + .md-nav__item--nested,
+.md-nav--primary > .md-nav__list > .md-nav__item--nested:last-child {
+  margin-top: 0.9em;
+  border-top: 1px solid var(--md-default-fg-color--lighter);
+}
 
 @media screen and (min-width: 76.25em) {
   .md-nav--primary .md-nav__link {

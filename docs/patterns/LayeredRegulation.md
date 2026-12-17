@@ -104,6 +104,7 @@ The real-world code composes a country regulation (base salary, income tax, net 
 ## Known Uses
 
 - **Payroll Engine** — a payroll combines regulations on payroll layers, ordered by level and priority; objects of lower layers are overridden by their override key, the wage type number for wage types ([Payroll Layers](https://payrollengine.org/Concepts/PayrollModel/#payroll-layers), [Regulation Inheritance](https://payrollengine.org/Concepts/Regulations/#regulation-inheritance)). When a scripting function returns `null`, processing is delegated to the underlying regulation ([Payroll Scripting](https://payrollengine.org/Concepts/PayrollModel/#payroll-scripting)).
+- **SAP ERP HCM** (partial) — a changed standard schema is stored as a customer schema of the same name, which replaces the standard schema in the customer client while SAP keeps updating the standard with releases; only two fixed layers exist, and the override is a full copy ([Copying Schemas](https://learning.sap.com/courses/payroll-configuration-in-sap-hcm-for-s-4hana/copying-schemas_e6579f29-f4f6-4274-bb93-c265abbbbe43)).
 
 ## Related Patterns
 

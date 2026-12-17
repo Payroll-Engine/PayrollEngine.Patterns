@@ -4,7 +4,7 @@ status: payroll
 
 # Difference Settlement
 
-*Also known as:* Retro Delta · *Category:* Correction · *Maturity:* Proto-pattern
+*Also known as:* Retro Delta · *Category:* Correction · *Maturity:* Pattern
 
 ## Intent
 
@@ -107,6 +107,10 @@ The real-world code recalculates September and October with a salary of 5,200 in
 ## Known Uses
 
 - **Payroll Engine** — delta wage types collect the retro correction and run only in the current period: base wage types belong to the legal and the retro cluster, delta wage types to the legal cluster only; the retro sum accessor reads the engine's retro result buffer ([Retro & Forecasts](https://payrollengine.org/Concepts/BestPracticesRetro/), [Retro Corrections](https://payrollengine.org/Concepts/Payrun/RetroCorrections/#what-the-retro-value-represents)).
+- **Oracle Fusion Cloud HCM** — the retropay process compares the recalculated results with the original ones and creates retroactive entries for the differences, dated in the current period and paid by its payroll run; it runs as a separate process immediately before the payroll run ([Recalculate Payroll for Retroactive Changes](https://docs.oracle.com/en/cloud/saas/human-resources/faapb/recalculate-payroll-for-retroactive-changes.html)).
+- **SAP ERP HCM** — the difference between the recalculated and the original payment amount is stored as recalculation difference (wage type /551) in the retroactive result and transferred with reversed sign to the current period as wage type /552; the difference is formed on the payment amount, not per wage type ([Generation of Recalculation Differences](https://help.sap.com/docs/ERP_HCM_SPV/7adb1bdc7daf4f89ab93d2b61208a494/f54ddd538636424de10000000a174cb4.html)).
+- **Dayforce** (partial) — a change to time records of a transmitted pay period creates a retro with the delta between the new and the old pay summary, included in the current pay period once approved; payroll mappings come as a current and a retro mapping, and the retro mapping can pay the delta under an earning of its own; limited to time-based earnings ([Manage Retroactive Pay](https://help.dayforce.com/r/ImplementationGuide/Dayforce-Implementation-Guide/Manage-Retroactive-Pay), [WFM to Payroll Mapping](https://help.dayforce.com/r/documents/Dayforce-Activate-User-s-Guide/WFM-to-Payroll-Mapping)).
+- **Workday** (partial) — the retro differences are paid in the current period, but included in the current value of the same pay component; there is no separate delta rule ([Setup Considerations: Retroactive Pay Processing](https://doc.workday.com/admin-guide/en-us/payroll/retroactive-payroll/process-retroactive-payroll/wjo1553036080961.html)).
 
 ## Related Patterns
 

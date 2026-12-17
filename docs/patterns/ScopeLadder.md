@@ -114,6 +114,8 @@ The real-world code places the social contribution rate on the national level, t
 ## Known Uses
 
 - **Payroll Engine** — cases are of one of four types — global, national, company and employee — and case data is stored separately by scope ([Case Data](https://payrollengine.org/Concepts/CaseModel/#case-data)). Statutory rates belong in national cases, employer policy in company cases, individual data in employee cases ([Scope data at the right level](https://payrollengine.org/Concepts/BestPracticesDesign/#scope-data-at-the-right-level)).
+- **Dayforce** (partial) — a deduction definition declares the level of its calculation values — employee, pay group, or pay group with employee override — and a pay-group value applies to all employees of the pay group; there are no levels above the pay group, and the override option mixes two levels ([Subtabs of the Deductions Tab](https://help.dayforce.com/r/ImplementationGuide/Dayforce-Implementation-Guide/Subtabs-of-the-Deductions-Tab)).
+- **SAP ERP HCM** (partial) — an indirectly valuated wage type reads its amount from the pay scale data in Basic Pay (infotype 0008), so a standard pay increase changes the Customizing once without new infotype records; this applies only to indirectly valuated wage types ([Dialog Wage Types Valuation](https://help.sap.com/docs/ERP_HCM_SPV/7000a641b2b14d8bb3237a090ece9dd1/6b3dc2531bb9b44ce10000000a174cb4.html), [Effecting a Standard Pay Increase](https://help.sap.com/docs/ERP_HCM_SPV/924db8b5e2e34bf1b367a883a9d32a19/1cb0c353b677b44ce10000000a174cb4.html)).
 
 ## Related Patterns
 

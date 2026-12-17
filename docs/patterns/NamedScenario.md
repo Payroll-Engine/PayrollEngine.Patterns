@@ -117,6 +117,7 @@ The real-world code runs a salary planning beside production: a salary of 5,000;
 ## Known Uses
 
 - **Payroll Engine** — case changes tagged with a forecast name are invisible to legally valid payruns; a forecast payrun job with the same name reads them as overrides of the production case data, stores its results separately in job status `Forecast`, and any number of forecast jobs can run for the same period ([Forecasts](https://payrollengine.org/GetStarted/Forecasts/), [Forecast Scenarios](https://payrollengine.org/Concepts/TimeData/#forecast-scenarios)). A forecast job reads the results of its own forecast ([Forecasts](https://payrollengine.org/GetStarted/Forecasts/#results-of-the-own-forecast)). The real-world code follows the ForecastPayroll example.
+- **Workday** (partial) — pay modeling overlays hypothetical changes on a completed pay result and uses the original reference values where nothing is adjusted; the scenario is neither named nor stored, and the result is a gross-to-net approximation ([Concept: Pay Modeling](https://doc.workday.com/admin-guide/en-us/payroll/set-up-payroll-processing/atj1665094857250.html), [Set Up Pay Modeling](https://doc.workday.com/admin-guide/en-us/payroll/set-up-payroll-processing/cds1665170567663.html)).
 
 ## Related Patterns
 

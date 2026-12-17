@@ -108,6 +108,7 @@ The real-world code determines a contribution category in wage type 20: an emplo
 ## Known Uses
 
 - **Payroll Engine** — processing data can be accumulated per payrun (`PayrunRuntime`) or per employee (`EmployeeRuntime`) and saved at the end of the sequence as results ([Payrun Scripting](https://payrollengine.org/Roles/Regulator/Automation/#payrun-scripting)); no-code actions get and set runtime values ([Runtime](https://payrollengine.org/Api/NoCode/Payrun/#runtime)).
+- **Oracle Fusion Cloud HCM** (partial) — the working storage area lets fast formulas set and read named values across formulas, with a default when an item is missing; a per-employee scope is obtained only by keying the items with the payroll relationship action ID ([Overview of Working Storage Area](https://docs.oracle.com/en/cloud/saas/human-resources/oapff/overview-of-working-storage-area.html), [Dynamic Federal and Provincial Tax Exemption](https://docs.oracle.com/en/cloud/saas/readiness/hcm/26c/payr-26c/26C-payroll-wn-f50351.htm)).
 
 ## Related Patterns
 

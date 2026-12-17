@@ -201,7 +201,7 @@ How a regulation is composed: layers, rules separated from data, extension point
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
 | [Layered Regulation](patterns/LayeredRegulation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
-| [Rules/Data Separation](patterns/RulesDataSeparation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Rules/Data Separation](patterns/RulesDataSeparation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Pattern |
 | [Stub Wage Type](patterns/StubWageType.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 | [Regulation Share](patterns/RegulationShare.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 | [Scope Ladder](patterns/ScopeLadder.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
@@ -224,8 +224,8 @@ How earlier periods are corrected: recalculation in the origin period, settlemen
 
 | Pattern | Marking | Maturity |
 |:---|:---|:---|
-| [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
-| [Difference Settlement](patterns/DifferenceSettlement.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
+| [Origin-Period Recalculation](patterns/OriginPeriodRecalculation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Pattern |
+| [Difference Settlement](patterns/DifferenceSettlement.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Pattern |
 | [Cancellation Strategy](patterns/CancellationStrategy.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
 | [Baseline Preservation](patterns/BaselinePreservation.md) | <span class="pe-marking pe-marking--classic"></span> Classic | Proto-pattern |
 | [Latest-per-Period Aggregation](patterns/LatestPerPeriodAggregation.md) | <span class="pe-marking pe-marking--payroll"></span> Payroll | Proto-pattern |
@@ -314,12 +314,7 @@ The forces of the language are not specific to payroll. Published designs from o
 
 ## Payroll Engine
 
-The language is derived from the architecture of the [Payroll Engine](https://payrollengine.org), an open-source framework for payroll applications (.NET, MIT). The patterns name the design decisions behind its concepts; the engine is one implementation of them, not a prerequisite — the examples on these pages run without it.
-
-| Resource | Content | Relation to the patterns |
-|:---|:---|:---|
-| [payrollengine.org](https://payrollengine.org) | Concepts, guides and API reference of the engine | The *Known Uses* section of each pattern links the concept that implements it |
-| [PayrollEngine on GitHub](https://github.com/Payroll-Engine/PayrollEngine) | Main repository: Docker stack, payroll examples, automated tests, JSON schemas and the map of all repositories | The tests show patterns in complete payrolls, for instance [retroactive payruns](https://github.com/Payroll-Engine/PayrollEngine/tree/main/Tests/RetroPayroll.Test), [forecasts](https://github.com/Payroll-Engine/PayrollEngine/tree/main/Tests/ForecastPayroll.Test) and [regulation layers](https://github.com/Payroll-Engine/PayrollEngine/tree/main/Tests/DerivedPayroll.Test) |
+The language is derived from the architecture of the [Payroll Engine](https://payrollengine.org), an open-source framework for payroll applications (.NET, MIT). The patterns name the design decisions behind its concepts; the engine is one implementation of them, not a prerequisite — the examples on these pages run without it. The resources of the engine are listed on [About](about.md#payroll-engine).
 
 The central concepts of the engine and the patterns that describe them:
 

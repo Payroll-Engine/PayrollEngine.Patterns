@@ -96,6 +96,9 @@ The real-world code pays a child allowance of 200 per child below the age of 18;
 ## Known Uses
 
 - **Payroll Engine** — multiple records of a case, such as children or addresses, are stored in case slots with unique names; the same case structure is reused for each record ([Case Slots](https://payrollengine.org/Concepts/CaseModel/#case-slots)).
+- **SAP ERP HCM** — the object identification splits an infotype subtype into individual objects with a separate history each, for example one history per child in Family Member/Dependents (infotype 0021) ([Object Identification](https://help.sap.com/docs/help/a353317f4d7147f48c04361df8384d62/eb36e153a217424de10000000a174cb4.html)).
+- **Oracle Fusion Cloud HCM** (partial) — an element can allow multiple entries in the same period, and a deduction reference keeps a separate balance per reference number; the reference addresses balances rather than the entered values, and rules that list the instances are not documented ([Enable Automatic, Multiple, or Additional Standard Element Entries Options](https://docs.oracle.com/en/cloud/saas/human-resources/faigp/enable-automatic-multiple-or-additional-element-entries-options.html), [Overview of Deduction Reference](https://docs.oracle.com/en/cloud/saas/human-resources/faigp/overview-of-deduction-reference.html)).
+- **Workday** (partial) — a custom object can allow multiple instances per business object, and a custom field can serve as reference ID; the instances have no history of their own — all custom objects of a business object share one effective-dated snapshot ([Create and Edit Custom Object Definitions](https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/custom-objects-and-labels/dan1370797402608.html), [Concept: Updating Effective-Dated Custom Object Data](https://doc.workday.com/admin-guide/en-us/manage-workday/tenant-configuration/custom-objects-and-labels/dan1370796495420.html)).
 
 ## Related Patterns
 

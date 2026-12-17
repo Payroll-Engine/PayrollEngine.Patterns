@@ -123,6 +123,7 @@ Every output line names the period and the evaluation point it was computed unde
 ## Known Uses
 
 - **Payroll Engine** — the evaluation date is a parameter of payrun jobs and case value queries; case values carry creation, start and end dates ([Time Data](https://payrollengine.org/Concepts/TimeData/)).
+- **Workday** (partial) — reports and WQL queries take an effective date and an entry moment as runtime coordinates, defaulting to now; the payroll calculation itself takes no evaluation point ([FROM](https://doc.workday.com/admin-guide/en-us/reporting-and-analytics/custom-reports-and-analytics/workday-query-language-wql-/wql-reference/kba1611189724822.html)).
 - **Partial:** XTDB and Datomic accept an as-of coordinate at runtime — for data retrieval, not for a calculation.
 
 ## Related Patterns

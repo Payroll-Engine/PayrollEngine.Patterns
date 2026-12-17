@@ -103,6 +103,7 @@ The real-world code builds the employee entry form of three payrolls. Acme combi
 ## Known Uses
 
 - **Payroll Engine** — the values of all payroll layers are merged into a single composed object, including localizations, attributes, case slots, lookups and actions ([Payroll Layers](https://payrollengine.org/Concepts/PayrollModel/#payroll-layers)); case fields are local, derived from a base case or included from reference cases ([Case Fields](https://payrollengine.org/Concepts/CaseModel/#case-fields)); case scripts build the case and re-evaluate it whenever data changes ([Case Scripting](https://payrollengine.org/Roles/Regulator/Automation/#case-scripting)).
+- **Oracle Fusion Cloud HCM** (partial) — an element entry offers the input values declared on the element, some created automatically by the country extension, and the calculation cards vary by country; a form composed from regulation layers is not documented, and some countries use a page layout specific to the country ([Payroll Element Input Values](https://docs.oracle.com/en/cloud/saas/human-resources/faucf/payroll-element-input-values.html), [How Entries of Personal Calculation Cards Fit Together](https://docs.oracle.com/en/cloud/saas/human-resources/faagp/how-entries-of-personal-calculation-cards-fit-together.html)).
 
 ## Related Patterns
 

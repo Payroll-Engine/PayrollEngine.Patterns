@@ -40,11 +40,13 @@ hooks:
   - hooks/description.py
   - hooks/last_updated.py
   - hooks/llms_txt.py
+  - hooks/header.py
 
 markdown_extensions:
   - tables
   - admonition
   - attr_list
+  - md_in_html
   - toc:
       permalink: true
   - pymdownx.highlight
@@ -89,6 +91,7 @@ nav:
   - Where to Start: start.md
   - Methodology: methodology.md
   - Usage: usage.md
+  - About: about.md
   - Data Foundation Patterns:
     - Addressable Value: patterns/AddressableValue.md
     - Case Change: patterns/CaseChange.md

@@ -111,6 +111,9 @@ The real-world code guards a payrun in March 2026: the tax year 2025 is closed, 
 ## Known Uses
 
 - **Payroll Engine** (partial) — the number of prior cycles eligible for retroactive recalculation can be limited per payrun, down to the current cycle only ([Retro Period Limit](https://payrollengine.org/Concepts/Payrun/Execution/#retro-period-limit)).
+- **Oracle Fusion Cloud HCM** (partial) — a static earliest retroactive processing date and a rolling period in months limit retropay to the later of both dates; updates before it aren't recalculated. The boundary moves the start date instead of aborting with a reason ([Payroll Process Configuration Parameters](https://docs.oracle.com/en/cloud/saas/human-resources/fapid/payroll-process-configuration-parameters.html)).
+- **SAP ERP HCM** (partial) — retroactive accounting stops at the retroactive accounting limit, the most recent of the limit of the payroll area, the personal limit in the payroll status (infotype 0003) and the hiring date ([Retroactive Accounting](https://help.sap.com/docs/ERP_HCM_SPV/7adb1bdc7daf4f89ab93d2b61208a494/493ec2531bb9b44ce10000000a174cb4.html)).
+- **Workday** (partial) — the No Retro Processing Prior To date limits retro per worker, set from a tenant-wide maximum number of months, for example to exclude previous tax years. An unsupported retro event moves the date past itself, and supported events before it are ignored — a partial recalculation instead of an abort ([Setup Considerations: Retroactive Pay Processing](https://doc.workday.com/admin-guide/en-us/payroll/retroactive-payroll/process-retroactive-payroll/wjo1553036080961.html)).
 
 ## Related Patterns
 

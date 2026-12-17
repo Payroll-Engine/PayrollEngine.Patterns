@@ -103,6 +103,7 @@ The real-world code registers five wage types in arbitrary order: base salary 10
 ## Known Uses
 
 - **Payroll Engine** — wage types are processed in ascending order of their wage type number ([Processing Order](https://payrollengine.org/Concepts/Payrun/WageTypes/#processing-order)) and grouped by number ranges ([Number Ranges](https://payrollengine.org/Concepts/Payrun/WageTypes/#number-ranges)); wage types are numbered in calculation order ([Number wage types in calculation order](https://payrollengine.org/Concepts/BestPracticesDesign/#number-wage-types-in-calculation-order)).
+- **Oracle Fusion Cloud HCM** (partial) — each element has a processing priority, by default from its primary classification, and lower priority numbers process first; formula results can update the current element entry or another one with a lower processing priority; the order at equal priority and a rule that restricts reading to earlier results are not documented ([How Element Processing Sequence is Determined](https://docs.oracle.com/en/cloud/saas/human-resources/faapc/how-element-processing-sequence-is-determined.html), [Formula Result Rules for Elements](https://docs.oracle.com/en/cloud/saas/human-resources/faimx/formula-result-rules-for-elements.html)).
 
 ## Related Patterns
 

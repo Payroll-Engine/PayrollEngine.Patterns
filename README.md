@@ -49,7 +49,7 @@ Start-Process "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" -
 1. Add the folder `Patterns.Examples/<Pattern>` with `Structural.cs` and `RealWorld.cs` (one public static class each, with `Run(TextWriter)`; the participants are internal nested types), and the expected outputs `Structural.output.txt` and `RealWorld.output.txt`, derived by hand.
 2. Register both examples in `ExampleCatalog`.
 3. Add `Patterns.Tests/<Pattern>Tests.cs` with unit tests for the edge cases the examples do not show.
-4. Add the page `docs/patterns/<Pattern>.md` and its navigation entry in `mkdocs.yml`. Add `README.md` to the example folder with the intent and the links to the page, the examples and the tests. Anti-patterns follow the same steps; their pages go to `docs/antipatterns`, and their examples show the anti-pattern and its refactored solution side by side.
+4. Add the page `docs/patterns/<Pattern>.md` and its navigation entry in `mkdocs.yml`. The header line below the title follows the existing pages (*Also known as*, *Category*, *Maturity*, or *Refactored solution* for an anti-pattern); `hooks/header.py` renders it and the strict build fails on a different line. Add `README.md` to the example folder with the intent and the links to the page, the examples and the tests. Anti-patterns follow the same steps; their pages go to `docs/antipatterns`, and their examples show the anti-pattern and its refactored solution side by side.
 
 ## Agent Skill Versions
 

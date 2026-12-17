@@ -134,8 +134,9 @@ The rates are illustrative and not taken from any statute.
 ## Known Uses
 
 - **Payroll Engine** — every case value lookup takes a value date and an evaluation date; a payrun job selects the valid regulation objects by its regulation date and limits the visible data by its evaluation date ([Temporal Perspectives](https://payrollengine.org/Concepts/TimeData/#temporal-perspectives)).
-- **Partial:** SAP Payroll's retroactive accounting distinguishes the for-period from the in-period — the same separation, restricted to the retro direction and to period-by-period recalculation.
-
+- **Oracle Fusion Cloud HCM** (partial) — retropay recalculates prior periods with changes entered after the original run, and values defined by criteria are retrieved by the date earned or the effective date; the earlier knowledge state survives only as the stored original results ([Overview of Retroactive Pay](https://docs.oracle.com/en/cloud/saas/human-resources/faagp/overview-of-retroactive-pay.html), [Overview of Values Defined by Criteria](https://docs.oracle.com/en/cloud/saas/human-resources/fapus/overview-of-values-defined-by-criteria.html)).
+- **SAP ERP HCM** (partial) — retroactive accounting distinguishes the for-period from the in-period of each payroll result; the separation is restricted to the retro direction and to period-by-period recalculation ([In-Period / For-Period](https://help.sap.com/docs/HR_RENEWAL_SPV/498b9a48892a4a14a9cbfcc16e636a83/7e18dd5321e8424de10000000a174cb4.html)).
+- **Workday** (partial) — retro evaluates a pay component in a prior period by its definition at the appropriate effective date and the worker data by the effective date of the retro event; there is no separate knowledge date, and for taxes in Canada, France, Ireland, the UK and the USA the differences are forwarded to the current pay results and taxed at the current rates ([Concept: Retro and Pay Component Eligibility](https://doc.workday.com/admin-guide/en-us/payroll/retroactive-payroll/concepts-retroactive-processing-touchpoints/dan1370796353158.html), [Setup Considerations: Retroactive Pay Processing](https://doc.workday.com/admin-guide/en-us/payroll/retroactive-payroll/process-retroactive-payroll/wjo1553036080961.html)).
 ## Related Patterns
 
 - **[Evaluation Point](EvaluationPoint.md)** — refined by this pattern: the evaluation point is the knowledge filter.

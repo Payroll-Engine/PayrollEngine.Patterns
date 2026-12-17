@@ -109,6 +109,7 @@ The real-world code has a payroll bureau share its regulation `XX.Insurance` wit
 ## Known Uses
 
 - **Payroll Engine** — a regulation share names the provider tenant, the provider regulation marked as `SharedRegulation`, the consumer tenant and optionally a consumer division; the consumer references the shared regulation as a layer in its payroll, and changes to shared regulations should be introduced with a new effective date ([Regulation Sharing](https://payrollengine.org/Roles/Regulator/Automation/#regulation-sharing)). One import serves all tenants, with no per-tenant reimport on annual updates ([Shared Regulations](https://payrollengine.org/Concepts/RegulationDeployment/#shared-regulations)).
+- **SAP ERP HCM** (partial) — standard schemas are stored cross-client and are visible in every customer client until changed, so one SAP-owned definition serves all clients; there is no explicit share with tenant or division scope, and customer schemas are client-specific ([Copying Schemas](https://learning.sap.com/courses/payroll-configuration-in-sap-hcm-for-s-4hana/copying-schemas_e6579f29-f4f6-4274-bb93-c265abbbbe43)).
 
 ## Related Patterns
 

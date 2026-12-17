@@ -112,6 +112,7 @@ The real-world code applies values to the data regulation XX.Data.SocialInsuranc
 ## Known Uses
 
 - **Payroll Engine** — Lex keeps the statutory values of data regulations with a traceable, frozen source: a value enters the regulation only from the lex manifest, a lookup value without lex entry is a finding, and source documents are frozen next to the values ([Problem and Principle](https://payrollengine.org/Roles/Regulator/Lex/#problem-and-principle)); a verification record states how a value was confirmed ([Verification Records](https://payrollengine.org/Roles/Regulator/Lex/#verification-records)).
+- **Dayforce** (partial) — every change of the vendor-maintained tax tables is published in a tax and garnishment tables notice with the new values, the effective date, a change ticket and a link to the official source; frozen source documents, a verification record and a gate that applies only verified entries are not documented ([US Taxes: Federal](https://help.dayforce.com/r/documents/Tax-and-Garnishment-Tables-Notice-2025-18/US-Taxes-Federal)).
 
 ## Related Patterns
 
