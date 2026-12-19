@@ -112,10 +112,23 @@ dotnet run --project Patterns.Runner -- CaseSlot.RealWorld
 
 Language models find the site index in [`llms.txt`](https://patterns.payrollengine.org/llms.txt) and the text of all pages in one file in [`llms-full.txt`](https://patterns.payrollengine.org/llms-full.txt).
 
-Agent skills apply the language to an existing system:
+### Skills
 
-- [`payroll-patterns-review`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review) — reviews the system for the anti-patterns ([Review an Existing System](start.md#review))
-- [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test) — writes its regression tests ([Test and Release Rule Changes](start.md#testing))
-- [`payroll-patterns-known-use`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-known-use) — drafts the report of a known use ([Maturity](index.md#maturity))
+Agent skills apply the language to the system at hand. Every skill belongs to exactly one [use case](methodology.md#use-cases): its workflow follows the steps of the use case, and it links the pages instead of copying them, so the agent needs web access.
+
+| Skill | Use case | The skill … |
+|:---|:---|:---|
+| [`payroll-patterns-composition`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-composition) | [Combine Statutory, Company and Customer Rules](usecases/CombineRules.md) | checks how rule layers, extension points and shared regulations are composed |
+| [`payroll-patterns-time`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-time) | [Model Values That Change Over Time](usecases/ModelChangingValues.md) | checks how values keep their valid time and their recording time |
+| [`payroll-patterns-calculation`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-calculation) | [Structure the Calculation of a Period](usecases/StructurePeriodCalculation.md) | checks the order of the steps, the accumulators and the proration |
+| [`payroll-patterns-data-entry`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-data-entry) | [Design the Data Entry](usecases/DesignDataEntry.md) | checks how the form follows the regulations and validates at entry |
+| [`payroll-patterns-correction`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-correction) | [Correct a Closed Period](usecases/CorrectClosedPeriod.md) | checks how a correction of a paid period is recalculated and settled |
+| [`payroll-patterns-forecast`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-forecast) | [Simulate a Forecast](usecases/SimulateForecast.md) | checks how forecasts run the regular calculation apart from production |
+| [`payroll-patterns-audit`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-audit) | [Audit a Past Payslip](usecases/AuditPastPayslip.md) | checks how an issued payslip is replayed and a difference explained |
+| [`payroll-patterns-test`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test) | [Test a Rule Change](usecases/TestRuleChange.md) | writes regression tests with pinned times and expected values from outside the system |
+| [`payroll-patterns-statutory-values`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-statutory-values) | [Keep Statutory Values Current](usecases/KeepStatutoryValuesCurrent.md) | checks how statutory values stay backed by verified sources |
+| [`payroll-patterns-ai`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-ai) | [Use AI Without Losing Auditable Results](usecases/UseAi.md) | checks how AI works from outside a deterministic calculation |
+| [`payroll-patterns-review`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review) | [Review an Existing System](usecases/ReviewExistingSystem.md) | reviews the system for the anti-patterns and links the refactored solutions |
+| [`payroll-patterns-known-use`](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-known-use) | [Report a Known Use](usecases/ReportKnownUse.md) | drafts the report of a known use from public sources |
 
 Copy the folder of a skill into the skill folder of your agent, for example `.cursor/skills/` or `.claude/skills/`.

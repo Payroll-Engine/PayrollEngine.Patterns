@@ -32,7 +32,7 @@ The citation metadata are in [`CITATION.cff`](https://github.com/Payroll-Engine/
 
 ## Contribute
 
-- **Known uses:** a system that applies a pattern or shows an anti-pattern is reported with the form [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml); a known use with a public source is added to the pattern page (see [Maturity](index.md#maturity))
+- **Known uses:** a system that applies a pattern or shows an anti-pattern is reported with the form [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml); a known use with a public source is added to the pattern page (see [Pattern Maturity](index.md#pattern-maturity))
 - **Corrections and suggestions:** an [issue](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues) or a pull request; a new pattern follows the steps in [*Adding a Pattern*](https://github.com/Payroll-Engine/PayrollEngine.Patterns#adding-a-pattern)
 
 ## Payroll Engine

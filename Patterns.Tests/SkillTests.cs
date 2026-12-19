@@ -4,7 +4,8 @@ using Xunit;
 namespace PayrollEngine.Patterns.Tests;
 
 /// <summary>
-/// The agent skills link existing pages only; the checklist skills list every anti-pattern
+/// The agent skills link existing pages only; the checklist skills list every anti-pattern;
+/// every use case has exactly one skill, and every skill belongs to exactly one use case
 /// </summary>
 public partial class SkillTests
 {
@@ -16,6 +17,9 @@ public partial class SkillTests
 
     private static readonly string[] Skills = Directory.GetDirectories(Path.Combine(Root, "skills"))
         .Select(Path.GetFileName).ToArray()!;
+
+    private static readonly string[] UseCases = Directory.GetFiles(Path.Combine(Root, "docs", "usecases"), "*.md")
+        .Select(Path.GetFileNameWithoutExtension).ToArray()!;
 
     public static TheoryData<string, string> SkillAntiPatterns
     {
@@ -37,6 +41,8 @@ public partial class SkillTests
     }
 
     public static TheoryData<string> SkillNames => new(Skills);
+
+    public static TheoryData<string> UseCaseNames => new(UseCases);
 
     [Fact]
     public void ChecklistSkills_Exist()
@@ -91,6 +97,42 @@ public partial class SkillTests
         Assert.Single(versions.Distinct());
     }
 
+    [Theory]
+    [MemberData(nameof(UseCaseNames))]
+    public void UseCase_Header_NamesExistingSkill(string useCase)
+    {
+        var skill = UseCaseSkill(useCase);
+
+        Assert.NotNull(skill);
+        Assert.Contains(skill, Skills);
+    }
+
+    [Theory]
+    [MemberData(nameof(SkillNames))]
+    public void Skill_BelongsToOneUseCase(string skill)
+    {
+        Assert.Single(UseCases, useCase => UseCaseSkill(useCase) == skill);
+    }
+
+    [Theory]
+    [MemberData(nameof(SkillNames))]
+    public void Skill_LinksItsUseCase(string skill)
+    {
+        var useCase = UseCases.FirstOrDefault(useCase => UseCaseSkill(useCase) == skill);
+
+        Assert.NotNull(useCase);
+        Assert.Contains($"]({SiteUrl}usecases/{useCase}/)", ReadSkill(skill));
+    }
+
+    internal static string ReadUseCase(string useCase) =>
+        File.ReadAllText(Path.Combine(Root, "docs", "usecases", useCase + ".md")).Replace("\r\n", "\n");
+
+    private static string? UseCaseSkill(string useCase)
+    {
+        var match = UseCaseHeader().Match(ReadUseCase(useCase));
+        return match.Success ? match.Groups[1].Value : null;
+    }
+
     private static string FrontMatter(string skill)
     {
         var text = ReadSkill(skill).Replace("\r\n", "\n");
@@ -110,9 +152,12 @@ public partial class SkillTests
         return directory?.FullName ?? throw new DirectoryNotFoundException("Repository root with mkdocs.yml not found");
     }
 
-    [GeneratedRegex(@"https://patterns\.payrollengine\.org/((?:patterns|antipatterns)/\w+|start)/")]
+    [GeneratedRegex(@"https://patterns\.payrollengine\.org/((?:patterns|antipatterns|usecases)/\w+|start)/")]
     private static partial Regex SiteLink();
 
     [GeneratedRegex(@"\nmetadata:\n  version: ""(\d+\.\d+\.\d+)""\n")]
     private static partial Regex SkillVersion();
+
+    [GeneratedRegex(@"^\*Group:\* .+ · \*Primary actor:\* .+ · \*Skill:\* \[`([\w-]+)`\]\(https://github\.com/Payroll-Engine/PayrollEngine\.Patterns/tree/main/skills/\1\)$", RegexOptions.Multiline)]
+    private static partial Regex UseCaseHeader();
 }

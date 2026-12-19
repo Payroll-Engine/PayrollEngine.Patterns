@@ -1,11 +1,12 @@
 """Sets the page description for search engines and link previews.
 
-Pattern pages take their intent, anti-pattern pages the first sentence of their causes.
+Pattern pages take their intent, anti-pattern pages the first sentence of their causes,
+use case pages their goal.
 """
 
 import re
 
-SECTIONS = (("Intent", False), ("Causes", True))
+SECTIONS = (("Intent", False), ("Causes", True), ("Goal", False))
 
 
 def plain(text):

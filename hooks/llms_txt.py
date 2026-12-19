@@ -1,8 +1,9 @@
 """Writes llms.txt, the site index for language models (https://llmstxt.org), and llms-full.txt.
 
 The pages are listed in navigation order with their page description — the intent of a pattern,
-the first sentence of the causes of an anti-pattern (see description.py) — and the marking of
-the pattern map. The counts in the summary are taken from the navigation.
+the first sentence of the causes of an anti-pattern, the goal of a use case (see description.py) —
+and the marking of the pattern map. The counts in the summary are taken from the navigation, the
+agent skills of the optional section from the header lines of the use case pages.
 
 llms-full.txt holds the Markdown of all pages in navigation order, with absolute links. The
 example outputs are inlined; the example code is linked to the repository, since it would
@@ -15,12 +16,14 @@ import re
 
 INTRO = """# Payroll Patterns
 
-> A pattern language for regulated periodic calculation, with payroll as its primary domain: applying effective-dated rules to effective-dated facts, period by period, with results that must be reproducible to the cent. {patterns} patterns in {categories} categories and {antipatterns} anti-patterns, each with runnable C# examples and tests.
+> A pattern language for regulated periodic calculation, with payroll as its primary domain: applying effective-dated rules to effective-dated facts, period by period, with results that must be reproducible to the cent. {patterns} patterns in {categories} categories and {antipatterns} anti-patterns, each with runnable C# examples and tests, and {usecases} use cases in {groups} groups that apply them step by step, each with an agent skill.
 
 Key facts for agents:
 
+- Kinds of pages: a use case is a goal an actor reaches with a payroll system, step by step; it states what a payroll does, its steps name the patterns that state how a system does it right and the anti-patterns they prevent. Every use case has exactly one agent skill, which applies it to the system at hand.
 - Foundation and roots: the single value, not the record, is the unit of storage (Addressable Value), and every value enters through a change set (Case Change). The language has three roots: time (Tritemporal Event Sourcing), composition (Layered Regulation) and pipeline (Ordinal Pipeline).
 - Time model: every value carries a transaction time and a valid time; the evaluation time is an input of the calculation, so that current results, retroactive corrections, audit replays and forecasts use one calculation path.
+- Use case page sections: Goal; Actors; Trigger; Preconditions; Postconditions; Flow (top-down flowchart); Steps, each with the patterns it applies and the anti-patterns it prevents; Extensions; Verification; Skill; Related Use Cases.
 - Pattern page sections: Intent; Context, Problem, Forces; Solution; Structure; Participants; Structural code (abstract roles); Real-world code (payroll scenario); Consequences; Known Uses; Related Patterns. Anti-pattern pages: Symptoms, Causes, Consequences, Refactored Solution, code of the anti-pattern and its solution, Detection, Related Patterns.
 - Markings in brackets below: novel = not covered by existing catalogs; payroll = a solution from payroll practice, in its payroll form; classic = payroll application of a classic pattern.
 - Maturity: Pattern = at least three independent known uses; most patterns are Proto-patterns (fewer than three).
@@ -32,13 +35,12 @@ FULL_NOTE = """
 This file contains the full text of all pages in navigation order; each page starts after a line `Source: <url>`. The example outputs are included; the example code is linked to the repository.
 """
 
-OPTIONAL = """## Optional
+OPTIONAL_HEAD = """## Optional
 
 - [Full text](https://patterns.payrollengine.org/llms-full.txt): All pages in one file — example outputs included, example code linked to the repository
-- [Agent skill payroll-patterns-review](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-review): Reviews a system for the anti-patterns — signals in code, confirmation with the page, findings with evidence, refactored solution and test
-- [Agent skill payroll-patterns-test](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-test): Writes regression tests with pinned times, expected values from outside the system, repeated runs and the test scenario of each anti-pattern
-- [Agent skill payroll-patterns-known-use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/tree/main/skills/payroll-patterns-known-use): Checks a system against a pattern page from public sources and drafts the known-use report for the issue form
-- [Payroll Engine](https://payrollengine.org/): The open-source payroll framework whose architecture the patterns describe
+"""
+
+OPTIONAL_TAIL = """- [Payroll Engine](https://payrollengine.org/): The open-source payroll framework whose architecture the patterns describe
 - [Payroll Engine llms.txt](https://payrollengine.org/llms.txt): Site index of the Payroll Engine documentation
 - [Report a known use](https://github.com/Payroll-Engine/PayrollEngine.Patterns/issues/new?template=known-use.yml): Issue form for systems that apply a pattern or show an anti-pattern
 - [Time Travel: A Pattern Language for Values That Change](http://manfred-lange.com/publications/TimeTravel.pdf): Earlier pattern language (EuroPLoP 1999) on values that change over time, with payroll as its running example
@@ -48,11 +50,13 @@ OPTIONAL = """## Optional
 SNIPPET = re.compile(r'^```(\w*)\n--8<-- "([^"]+)"\n```$', re.MULTILINE)
 FENCE = re.compile(r"^\s*(```|~~~)")
 LINK = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)")
+SKILL = re.compile(r"^\*Group:\* .+ · \*Skill:\* \[`?([\w-]+)`?\]\(([^)\s]+)\)", re.MULTILINE)
 
 _nav = None
 _files = None
 _pages = {}
 _markdown = {}
+_skills = {}
 
 
 def on_nav(nav, config, files):
@@ -64,6 +68,10 @@ def on_nav(nav, config, files):
 def on_page_markdown(markdown, page, config, files):
     _pages[page.file.src_uri] = (page.meta.get("description", ""), page.meta.get("status"))
     _markdown[page.file.src_uri] = markdown
+    if page.file.src_uri.startswith("usecases/"):
+        match = SKILL.search(markdown)
+        if match:
+            _skills[page.file.src_uri] = match.groups()
     return markdown
 
 
@@ -74,6 +82,15 @@ def _line(page, config):
     text = f"[{status}] {description}" if status else description
     link = f"- [{page.title}]({config.site_url or '/'}{page.url})"
     return f"{link}: {text}" if text else link
+
+
+def _skill_lines():
+    lines = []
+    for page in _nav.pages:
+        if page.file.src_uri in _skills:
+            name, url = _skills[page.file.src_uri]
+            lines.append(f"- [Agent skill {name}]({url}): Applies the use case {page.title}")
+    return "\n".join(lines) + "\n" if lines else ""
 
 
 def _snippet(match, config):
@@ -113,20 +130,27 @@ def _full_text(page, config):
 
 def on_post_build(config):
     start, sections = [], []
-    counts = {"patterns": 0, "categories": 0, "antipatterns": 0}
+    counts = {"patterns": 0, "categories": 0, "antipatterns": 0, "usecases": 0, "groups": 0}
     for item in _nav.items:
         if item.is_page:
             start.append(_line(item, config))
         elif item.is_section:
             pages = [child for child in item.children if child.is_page]
-            if pages[0].file.src_uri.startswith("antipatterns/"):
+            if not pages:
+                continue
+            uri = pages[0].file.src_uri
+            if uri.startswith("antipatterns/"):
                 counts["antipatterns"] += len(pages)
+            elif uri.startswith("usecases/"):
+                counts["usecases"] += len(pages)
+                counts["groups"] += 1
             else:
                 counts["patterns"] += len(pages)
                 counts["categories"] += 1
             sections.append(f"## {item.title}\n\n" + "\n".join(_line(page, config) for page in pages) + "\n")
     intro = INTRO.format(**counts)
-    text = intro + "\n## Start\n\n" + "\n".join(start) + "\n\n" + "\n".join(sections) + "\n" + OPTIONAL
+    optional = OPTIONAL_HEAD + _skill_lines() + OPTIONAL_TAIL
+    text = intro + "\n## Start\n\n" + "\n".join(start) + "\n\n" + "\n".join(sections) + "\n" + optional
     with open(os.path.join(config.site_dir, "llms.txt"), "w", encoding="utf-8", newline="\n") as file:
         file.write(text)
     full = intro + FULL_NOTE + "\n" + "\n".join(_full_text(page, config) for page in _nav.pages)

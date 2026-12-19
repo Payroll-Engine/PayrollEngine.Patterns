@@ -93,6 +93,22 @@ nav:
   - Methodology: methodology.md
   - Usage: usage.md
   - About: about.md
+  - Design Use Cases:
+    - Combine Statutory, Company and Customer Rules: usecases/CombineRules.md
+    - Model Values That Change Over Time: usecases/ModelChangingValues.md
+    - Structure the Calculation of a Period: usecases/StructurePeriodCalculation.md
+    - Design the Data Entry: usecases/DesignDataEntry.md
+  - Operation Use Cases:
+    - Correct a Closed Period: usecases/CorrectClosedPeriod.md
+    - Simulate a Forecast: usecases/SimulateForecast.md
+    - Audit a Past Payslip: usecases/AuditPastPayslip.md
+  - Assurance Use Cases:
+    - Test a Rule Change: usecases/TestRuleChange.md
+    - Keep Statutory Values Current: usecases/KeepStatutoryValuesCurrent.md
+    - Use AI Without Losing Auditable Results: usecases/UseAi.md
+    - Review an Existing System: usecases/ReviewExistingSystem.md
+  - Contribution Use Cases:
+    - Report a Known Use: usecases/ReportKnownUse.md
   - Data Foundation Patterns:
     - Addressable Value: patterns/AddressableValue.md
     - Case Change: patterns/CaseChange.md

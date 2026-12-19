@@ -20,7 +20,7 @@ The language complements the general catalogs — the Gang of Four ([*Design Pat
 
 ## Where to Start
 
-The map shows the whole language. To start from a problem, choose a path — [Where to Start](start.md) lists the patterns of each path in reading order, with the anti-patterns it prevents and the patterns to read next:
+The [map](#pattern-map) shows the whole language. To start from a problem, choose a path — [Where to Start](start.md) lists the patterns of each path in reading order, with the anti-patterns it prevents and the patterns to read next:
 
 | If you … | The path shows |
 |:---|:---|
@@ -34,6 +34,50 @@ The map shows the whole language. To start from a problem, choose a path — [Wh
 | [keep statutory values current](start.md#statutory-values) | how every statutory value stays backed by its source, through changes of the source and the turn of the year |
 | [use AI without losing auditable results](start.md#ai) | how AI works from outside the calculation and leaves rules, data and tests that can be verified |
 | [review an existing system](start.md#review) | which anti-patterns to look for, by their symptoms and how to detect them |
+
+## Use Cases
+
+A use case is a goal an actor reaches with a payroll system, step by step: each step names the patterns it applies and the anti-patterns it prevents, and an agent skill applies the use case to a system. The structure of a use case and its relation to patterns and skills are described in [Methodology](methodology.md#use-cases).
+
+### Design
+
+How a payroll is built: its rules, its values over time, its calculation and its data entry.
+
+| Use case | Primary actor | Skill |
+|:---|:---|:---|
+| [Combine Statutory, Company and Customer Rules](usecases/CombineRules.md) | Payroll designer | `payroll-patterns-composition` |
+| [Model Values That Change Over Time](usecases/ModelChangingValues.md) | Payroll designer | `payroll-patterns-time` |
+| [Structure the Calculation of a Period](usecases/StructurePeriodCalculation.md) | Payroll designer | `payroll-patterns-calculation` |
+| [Design the Data Entry](usecases/DesignDataEntry.md) | Payroll designer | `payroll-patterns-data-entry` |
+
+### Operation
+
+How a payroll is run: corrections of paid periods, forecasts and audits.
+
+| Use case | Primary actor | Skill |
+|:---|:---|:---|
+| [Correct a Closed Period](usecases/CorrectClosedPeriod.md) | Payroll administrator | `payroll-patterns-correction` |
+| [Simulate a Forecast](usecases/SimulateForecast.md) | Planner | `payroll-patterns-forecast` |
+| [Audit a Past Payslip](usecases/AuditPastPayslip.md) | Auditor | `payroll-patterns-audit` |
+
+### Assurance
+
+How a payroll stays correct and verifiable: tests, statutory values, AI and reviews.
+
+| Use case | Primary actor | Skill |
+|:---|:---|:---|
+| [Test a Rule Change](usecases/TestRuleChange.md) | Test author | `payroll-patterns-test` |
+| [Keep Statutory Values Current](usecases/KeepStatutoryValuesCurrent.md) | Data maintainer | `payroll-patterns-statutory-values` |
+| [Use AI Without Losing Auditable Results](usecases/UseAi.md) | AI agent | `payroll-patterns-ai` |
+| [Review an Existing System](usecases/ReviewExistingSystem.md) | Reviewer | `payroll-patterns-review` |
+
+### Contribution
+
+How the pattern language grows: known uses of its patterns.
+
+| Use case | Primary actor | Skill |
+|:---|:---|:---|
+| [Report a Known Use](usecases/ReportKnownUse.md) | Contributor | `payroll-patterns-known-use` |
 
 ## Pattern Map
 
@@ -154,7 +198,7 @@ The language rests on a data foundation — the single value, not the record, is
 
 The time root in detail: [Tritemporal Event Sourcing: The Missing Time Axis in Your Event Store](https://giannoudis.hashnode.dev/tritemporal-event-sourcing-the-missing-time-axis-in-your-event-store).
 
-## Maturity
+## Pattern Maturity
 
 | Level | Meaning |
 |:---|:---|

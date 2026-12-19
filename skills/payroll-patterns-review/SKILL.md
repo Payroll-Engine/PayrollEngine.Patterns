@@ -9,7 +9,7 @@ metadata:
 
 # Payroll Patterns Review
 
-The [Payroll Patterns](https://patterns.payrollengine.org/) are a pattern language for regulated periodic calculation. Its anti-patterns describe recurring design errors with symptoms, causes, a *Detection* section (tests, checks, reviews) and a refactored solution. This skill uses them as a review checklist.
+The [Payroll Patterns](https://patterns.payrollengine.org/) are a pattern language for regulated periodic calculation. Its anti-patterns describe recurring design errors with symptoms, causes, a *Detection* section (tests, checks, reviews) and a refactored solution. This skill uses them as a review checklist; it applies the use case [Review an Existing System](https://patterns.payrollengine.org/usecases/ReviewExistingSystem/).
 
 The pages are the source. Read the page of an anti-pattern before reporting it; do not report from the table below alone. All pages in one file: https://patterns.payrollengine.org/llms-full.txt — page index: https://patterns.payrollengine.org/llms.txt
 
@@ -62,4 +62,4 @@ Order the findings by consequence: wrong amounts paid first, then lost auditabil
 
 ## Design questions
 
-When the user designs a system instead of reviewing one, start from the problem with the reading paths of [Where to Start](https://patterns.payrollengine.org/start/): corrections of closed periods, values that change over time, combining statutory and company rules, the calculation of a period, data entry, simulation and audit, testing, keeping statutory values current, and AI. Each path names three patterns in reading order and the anti-patterns it prevents.
+When the user designs a system instead of reviewing one, start from the problem with the reading paths of [Where to Start](https://patterns.payrollengine.org/start/): corrections of closed periods, values that change over time, combining statutory and company rules, the calculation of a period, data entry, simulation and audit, testing, keeping statutory values current, and AI. Each path names three patterns in reading order and the anti-patterns it prevents, and links its use case — the steps of the goal, each with its patterns, applied by a skill of its own (`payroll-patterns-correction`, `payroll-patterns-time`, `payroll-patterns-composition`, `payroll-patterns-calculation`, `payroll-patterns-data-entry`, `payroll-patterns-forecast`, `payroll-patterns-audit`, `payroll-patterns-statutory-values`, `payroll-patterns-ai`).

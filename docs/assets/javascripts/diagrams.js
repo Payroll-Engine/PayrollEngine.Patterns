@@ -131,6 +131,16 @@
 
   async function render() {
     const blocks = document.querySelectorAll('pre.pe-diagram');
+    if (!blocks.length) {
+      return;
+    }
+    // Mermaid sizes the nodes by the measured label width; measured before the web font loads, labels are clipped
+    try {
+      await document.fonts.load('16px "DM Sans"');
+      await document.fonts.ready;
+    } catch (error) {
+      // render with the fallback font
+    }
     let index = 0;
     for (const block of blocks) {
       const { svg } = await mermaid.render('pe-diagram-' + index++, block.textContent);

@@ -9,7 +9,7 @@ metadata:
 
 # Payroll Patterns Known Use
 
-A pattern of the [Payroll Patterns](https://patterns.payrollengine.org/) reaches the maturity *Pattern* with at least three independent known uses; below three it is a *Proto-pattern*. A known use is a system that applies the pattern, documented by a public source. This skill checks a candidate against the pattern page and drafts the report; the maintainers decide whether it is added to the page.
+A pattern of the [Payroll Patterns](https://patterns.payrollengine.org/) reaches the maturity *Pattern* with at least three independent known uses; below three it is a *Proto-pattern*. A known use is a system that applies the pattern, documented by a public source. This skill checks a candidate against the pattern page and drafts the report; the maintainers decide whether it is added to the page. It applies the use case [Report a Known Use](https://patterns.payrollengine.org/usecases/ReportKnownUse/).
 
 The pages are the source. Page index: https://patterns.payrollengine.org/llms.txt — all pages in one file: https://patterns.payrollengine.org/llms-full.txt
 

@@ -8,14 +8,14 @@ Start with the [overview](docs/index.md): why a pattern language, the pattern ma
 
 | Folder | Content |
 |:---|:---|
-| `docs` | Pattern and anti-pattern pages (MkDocs Material) |
-| `hooks` | MkDocs hooks: page description from the intent or the causes, build date on the home page, `llms.txt` site index and `llms-full.txt` full text for language models |
-| `skills` | Agent skills ([Agent Skills](https://agentskills.io) format): `payroll-patterns-review` reviews a system for the anti-patterns and links the refactored solutions, `payroll-patterns-test` writes its regression tests, `payroll-patterns-known-use` drafts a known-use report — copy the folder of a skill into the skills folder of your agent |
+| `docs` | Use case, pattern and anti-pattern pages (MkDocs Material) |
+| `hooks` | MkDocs hooks: page description from the intent, the causes or the goal, header line of a page, build date on the home page, `llms.txt` site index and `llms-full.txt` full text for language models |
+| `skills` | Agent skills ([Agent Skills](https://agentskills.io) format), one per use case: `payroll-patterns-review` reviews a system for the anti-patterns and links the refactored solutions, `payroll-patterns-test` writes its regression tests, `payroll-patterns-known-use` drafts a known-use report, and one skill per further use case walks its steps against a system — copy the folder of a skill into the skills folder of your agent |
 | `overrides` | Theme override with the link preview tags (Open Graph, `docs/assets/images/social-card.png`) |
 | `assets-src` | Source of the social card (`social-card.html`), outside `docs` so that it is not published |
 | `Patterns.Examples` | Example code, one folder per pattern or anti-pattern; `*.output.txt` holds the expected output, `README.md` links the page |
 | `Patterns.Runner` | Console that runs a single example |
-| `Patterns.Tests` | Asserts that every example writes exactly its expected output; unit tests per pattern cover the edge cases the examples do not show; `SkillTests` keep the skills in line with the anti-pattern pages |
+| `Patterns.Tests` | Asserts that every example writes exactly its expected output; unit tests per pattern cover the edge cases the examples do not show; `SkillTests` keep the skills in line with the anti-pattern and use case pages; `UseCaseTests` keep the flow of each use case in line with its steps and extensions |
 
 The pages include the example code and the expected output from `Patterns.Examples` — there is one source for code, test and documentation.
 
@@ -50,6 +50,13 @@ Start-Process "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe" -
 2. Register both examples in `ExampleCatalog`.
 3. Add `Patterns.Tests/<Pattern>Tests.cs` with unit tests for the edge cases the examples do not show.
 4. Add the page `docs/patterns/<Pattern>.md` and its navigation entry in `mkdocs.yml`. The header line below the title follows the existing pages (*Also known as*, *Category*, *Maturity*, or *Refactored solution* for an anti-pattern); `hooks/header.py` renders it and the strict build fails on a different line. Add `README.md` to the example folder with the intent and the links to the page, the examples and the tests. Anti-patterns follow the same steps; their pages go to `docs/antipatterns`, and their examples show the anti-pattern and its refactored solution side by side.
+
+## Adding a Use Case
+
+1. Add the page `docs/usecases/<UseCase>.md` with the sections described in `docs/methodology.md` (*Use Cases*) and its navigation entry in its group of `mkdocs.yml`. The header line below the title is ``*Group:* … · *Primary actor:* … · *Skill:* [`<skill>`](<skill folder URL>)``; `hooks/header.py` renders it together with the patterns and anti-patterns of the *Applies* and *Prevents* lines of the steps, and the strict build fails on a different line.
+2. Every step heading carries its anchor (`{ #step-1 }`), every step node of the flow links it (`click S1 href "#step-1" "…"`), and every extension of the table appears in the flow as an edge `(1a)`; `UseCaseTests` fails otherwise.
+3. Add the skill `skills/<skill>/SKILL.md`: its workflow follows the steps of the use case and it links the use case page. `SkillTests` fails when a use case has no skill, or a skill no use case.
+4. Add the use case to the home page (*Use Cases*), to *Skills* in `docs/usage.md` and, when it applies a path, to `docs/start.md`.
 
 ## Agent Skill Versions
 

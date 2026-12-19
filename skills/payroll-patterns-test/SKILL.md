@@ -9,7 +9,7 @@ metadata:
 
 # Payroll Patterns Test
 
-The [Payroll Patterns](https://patterns.payrollengine.org/) describe three verification patterns and, for each anti-pattern, a test that detects it. This skill turns them into regression tests for the system at hand, in its own test framework and data format.
+The [Payroll Patterns](https://patterns.payrollengine.org/) describe three verification patterns and, for each anti-pattern, a test that detects it. This skill turns them into regression tests for the system at hand, in its own test framework and data format; it applies the use case [Test a Rule Change](https://patterns.payrollengine.org/usecases/TestRuleChange/). The section *Verification* of every other use case names the scenarios of its tests.
 
 The pages are the source. Read the page of a pattern or anti-pattern before writing its test. All pages in one file: https://patterns.payrollengine.org/llms-full.txt — page index: https://patterns.payrollengine.org/llms.txt
 

@@ -147,6 +147,25 @@
   text-align: right;
 }
 
+.md-typeset .pe-header--use-case {
+  grid-template-columns: auto;
+  justify-content: end;
+}
+
+.md-typeset .pe-header--use-case .pe-header__box--facts,
+.md-typeset .pe-header__box--uses + .pe-header__box--facts {
+  max-width: 28rem;
+}
+
+.pe-header__box--uses {
+  display: grid;
+  align-content: start;
+}
+
+.pe-header__box--uses > .pe-header__label ~ .pe-header__label {
+  margin-top: 0.4em;
+}
+
 .pe-header__label {
   color: var(--md-default-fg-color--light);
   font-size: 0.6rem;
@@ -252,8 +271,9 @@
 
 /* ── Navigation: pattern categories ──────────────────────────── */
 
-/* separators before the first pattern category and before the anti-patterns, the last section */
+/* separators before the first use case group, before the first pattern category and before the anti-patterns, the last section */
 .md-nav--primary > .md-nav__list > .md-nav__item:not(.md-nav__item--nested) + .md-nav__item--nested,
+.md-nav--primary > .md-nav__list > .md-nav__item--nested:has(a[href*="usecases/"]) + .md-nav__item--nested:not(:has(a[href*="usecases/"])),
 .md-nav--primary > .md-nav__list > .md-nav__item--nested:last-child {
   margin-top: 0.9em;
   border-top: 1px solid var(--md-default-fg-color--lighter);
